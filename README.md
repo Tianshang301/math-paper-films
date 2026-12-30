@@ -1,0 +1,32 @@
+# math-paper-films · 纸上数学 · 论文讲解
+
+把 [openai/math](https://github.com/openai/math) 中的数学手稿做成**同风格的纸上纪录片式讲解片**：无配音、中英双语字幕、1920×1080 Canvas 逐帧确定性渲染，可拖动、可按章节跳转。
+
+- 展映厅：https://tianshang301.github.io/math-paper-films/
+- 第 003 期 · 准黎曼猜想：https://tianshang301.github.io/math-paper-films/episodes/003.html
+- 第 004 期 · Q 上的希尔伯特第十问题：https://tianshang301.github.io/math-paper-films/episodes/004.html
+
+## 结构
+
+```
+index.html            展映厅
+episodes/003.html     第 003 期播放页
+episodes/004.html     第 004 期播放页
+stories/003.js        分镜脚本（章节、双语字幕、Canvas 场景）
+stories/004.js
+assets/paper.css      纸面视觉皮肤
+assets/engine.js      通用渲染引擎与图解组件
+assets/player.js      通用播放器（进度、章节刻度、字幕切换、讲稿跳转）
+build.py              把单期页面内联为可离线双击打开的单文件
+preview/              单文件离线版（自动生成）
+```
+
+## 新增一期
+
+1. 复制 `stories/003.js` 为 `stories/00X.js`，按论文原文改写 `chapters / cues / scenes / beats`。
+2. 复制 `episodes/003.html` 为 `episodes/00X.html`，替换标题、脚本引用与原文链接。
+3. `python build.py 00X` 生成单文件离线版；本地验证后提交推送即可。
+
+## 内容声明
+
+内容依据 openai/math 一手手稿整理。原仓库说明这些手稿属于「原始研究数据」而非同行评议论文，部分未形式化结果可能存在问题；署名与优先权以数学社群为准。原仓库采用 Apache-2.0 许可，本站点为非官方讲解与展示。

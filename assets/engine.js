@@ -1,6 +1,6 @@
 /* ============================================================
    纸上数学纪录片 · 通用渲染引擎
-   承袭 F:/Video/1.html 的纸面视觉系统与确定性 render(t)
+   纸面视觉系统 + 确定性 render(t) 时间函数
    ============================================================ */
 "use strict";
 const W = 1920, H = 1080;
@@ -225,21 +225,34 @@ function drawSubtitle(t,story){
   ctx.save();ctx.globalAlpha=al;
   rect(90,792,W-180,180,{fill:'rgba(241,232,215,.94)',stroke:C.line,lw:1});
   rect(90,792,5,180,{fill:C.accent});
-  const zh=(mode==='both'||mode==='zh')?wrapLines(cue.zh,1640,31,600):[];
-  const en=(mode==='both'||mode==='en')?wrapLines(cue.en,1640,21,400):[];
-  const zl=zh.length,el=en.length;
+  // 自适应字号：优先单行，过长再降字号，仍过长才换行
+  function fit(str,maxW,sizes,weight){
+    for(const s of sizes){setF(s,weight);if(ctx.measureText(str).width<=maxW)return s;}
+    return sizes[sizes.length-1];
+  }
+  let zs=31,zh=[];
+  if(mode==='both'||mode==='zh'){
+    zs=fit(cue.zh,1660,[31,30,29,28,27,26],600);
+    zh=wrapLines(cue.zh,1660,zs,600);
+  }
+  let es=21,en=[];
+  if(mode==='both'||mode==='en'){
+    es=fit(cue.en,1660,[21,20,19,18],400);
+    en=wrapLines(cue.en,1660,es,400);
+  }
+  const zl=zh.length,el=en.length,zGap=Math.round(zs*1.24),eGap=Math.round(es*1.3);
   if(zl){
     const zy=el?(zl>1?838:864):(zl>1?854:884);
-    zh.forEach((s,i)=>txt(s,W/2,zy+i*38,{size:31,weight:600,align:'center'}));
+    zh.forEach((s,i)=>txt(s,W/2,zy+i*zGap,{size:zs,weight:600,align:'center'}));
   }
   if(el){
-    const ey=zl?838+zl*38+18:(el>1?862:890);
-    en.forEach((s,i)=>txt(s,W/2,ey+i*27,{size:21,color:C.soft,align:'center',f:FONT}));
+    const ey=zl?838+(zl-1)*zGap+zGap+16:(el>1?862:890);
+    en.forEach((s,i)=>txt(s,W/2,ey+i*eGap,{size:es,color:C.soft,align:'center',f:FONT}));
   }
   ctx.restore();
 }
 
-/* ---------- 章节大标题板（承袭 1.html chapterPlate） ---------- */
+/* ---------- 章节大标题板 ---------- */
 function chapterPlate(lt,ch){
   const bx=860;
   ctx.save();ctx.globalAlpha=.15*fadeIn(lt,.1,1);
