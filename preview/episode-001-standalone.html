@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>001 · Milne 有理猜想 · 论文讲解</title>
+<style>
+/* 纸上数学纪录片 · 视觉皮肤 */
+:root{
+  --bg:#E5D8BE; --card:#F6EFDF; --ink:#2E2721; --soft:rgba(46,39,33,.62);
+  --line:rgba(46,39,33,.25); --accent:#B5482C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);
+  font-family:Georgia,'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0 0.10 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{color:var(--accent);border-color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 22px 60px}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.masthead h1{font-size:30px;font-weight:900;letter-spacing:2px}
+.masthead h1 em{font-style:normal;color:var(--accent)}
+.masthead .sub{font-size:14px;color:var(--soft);letter-spacing:1px;text-align:right;line-height:1.8}
+.nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;letter-spacing:1.5px;color:var(--soft)}
+.nav a:hover{color:var(--accent);border-color:var(--accent)}
+.nav .cur{color:var(--ink);font-weight:700;border-bottom:1px solid var(--ink)}
+.frame{background:var(--card);border:1px solid var(--line);padding:14px;
+  box-shadow:0 30px 70px -40px rgba(60,45,20,.45)}
+.stage{position:relative}
+canvas{display:block;width:100%;height:auto;background:#F1E8D7}
+.controls{display:flex;align-items:center;gap:16px;padding-top:14px;flex-wrap:wrap}
+.pbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink);
+  transition:transform .15s ease, background .15s ease}
+.pbtn:hover{transform:scale(1.07)}
+.pbtn:active{transform:scale(.96)}
+.pbtn svg{width:18px;height:18px;fill:currentColor}
+.time{font-family:Consolas,Menlo,monospace;font-size:15px;letter-spacing:.5px;flex:none}
+.time.dim{color:var(--soft)}
+.track{position:relative;flex:1;height:34px;cursor:pointer;min-width:220px}
+.track::before{content:'';position:absolute;left:0;right:0;top:15px;height:5px;background:rgba(46,39,33,.16);border-radius:3px}
+.track-fill{position:absolute;left:0;top:15px;height:5px;background:var(--ink);border-radius:3px;width:0%}
+.track-thumb{position:absolute;top:11px;width:13px;height:13px;border-radius:50%;background:var(--card);
+  border:2.5px solid var(--ink);margin-left:-7px;left:0%;transition:transform .12s}
+.track:hover .track-thumb{transform:scale(1.25)}
+.tick{position:absolute;top:9px;width:3px;height:17px;background:rgba(46,39,33,.55);cursor:pointer;border-radius:1px}
+.tick:hover{background:var(--accent)}
+.chap-label{font-size:14px;color:var(--soft);letter-spacing:1.5px;flex:none;min-width:190px;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);padding:22px 26px;margin-top:26px}
+.card h2{font-size:17px;font-weight:900;letter-spacing:3px;margin-bottom:4px}
+.card h2::before{content:'◈ ';color:var(--accent)}
+.card .hint{font-size:13px;color:var(--soft);line-height:1.8;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.row+.row{margin-top:14px}
+.lab{font-size:14px;letter-spacing:2px;color:var(--soft);flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);overflow:hidden}
+.seg button{border:none;background:transparent;color:var(--soft);padding:8px 16px;font-size:13px;
+  letter-spacing:1px;cursor:pointer;font-family:inherit;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--ink);color:var(--card)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 20px;
+  font-size:13px;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.script-list{list-style:none;margin-top:10px}
+.script-list li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:12px 0;
+  border-bottom:1px dashed var(--line);cursor:pointer}
+.script-list li:hover{color:var(--accent)}
+.script-list .ts{font-family:Consolas,Menlo,monospace;font-size:13px;color:var(--soft);padding-top:3px}
+.script-list .zh{font-size:15px;line-height:1.75}
+.script-list .en{font-size:13px;color:var(--soft);line-height:1.65;margin-top:4px;font-family:Georgia,serif}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.meta-item{border:1px solid var(--line);padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--soft)}
+.meta-item b{display:block;color:var(--ink);font-size:14px;letter-spacing:1px;margin-bottom:4px}
+.episode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:20px}
+.ep-card{background:var(--card);border:1px solid var(--line);padding:22px 24px;display:block;
+  box-shadow:0 18px 40px -34px rgba(60,45,20,.5);transition:transform .18s,border-color .18s}
+.ep-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.ep-card .tag{color:var(--accent);font-size:12px;letter-spacing:3px;font-weight:700}
+.ep-card h3{font-size:22px;margin:8px 0 6px;letter-spacing:1px}
+.ep-card .en{color:var(--soft);font-size:13px;letter-spacing:1px;margin-bottom:12px}
+.ep-card p{font-size:14px;line-height:1.8;color:var(--soft)}
+.ep-card .foot{margin-top:14px;font-size:12px;color:var(--soft);letter-spacing:1px;border-top:1px dashed var(--line);padding-top:10px}
+.disclaimer{margin-top:24px;padding:14px 18px;border-left:3px solid var(--accent);background:rgba(181,72,44,.05);
+  font-size:12.5px;line-height:1.9;color:var(--soft)}
+footer{margin-top:26px;font-size:12.5px;color:var(--soft);line-height:2;letter-spacing:.5px}
+kbd{border:1px solid var(--line);padding:1px 7px;font-family:Consolas,Menlo,monospace;font-size:11.5px;background:rgba(46,39,33,.05)}
+@media(max-width:640px){
+  .masthead h1{font-size:23px}
+  .masthead .sub{text-align:left}
+  .chap-label{min-width:0;text-align:left}
+  .script-list li{grid-template-columns:56px 1fr;gap:10px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 001 Milne 有理猜想</h1>
+    <div class="sub">纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 3 分 00 秒</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a class="cur" href="001.html">第 001 期 · Milne 有理猜想</a>
+    <a href="002.html">第 002 期</a>
+    <a href="003.html">第 003 期</a>
+    <a href="004.html">第 004 期</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">03:00</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音，以中英双语字幕作为讲解正文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片内容依据下列一手材料整理；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>主论文 · Milne 有理猜想</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Milnes-rationality-conjecture-for-abelian-varieties-October-7-2026/paper.pdf" target="_blank" rel="noopener">Milne’s rationality conjecture for abelian varieties ↗</a>
+        <br>2026 年 10 月 7 日 · Theorem 1.1 · §1.3 证明概览
+      </div>
+      <div class="meta-item"><b>相关结果 · 032</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">032. The rational Hodge conjecture for CM abelian varieties ↗</a>
+        <br>Corollary 6.4 结合 032 得到同时的有理代数圈表示
+      </div>
+      <div class="meta-item"><b>目录与形式化状态</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 001 ↗</a>
+        <br>截至当前 formalization.yaml，未见 001 对应的 Lean 声明（032 已形式化）
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本讲解片仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script>
+/* ============================================================
+   第 001 期 · Milne 有理猜想（Milne's rationality conjecture）
+   依据：openai/math · preprints/Milnes-rationality-conjecture-for-abelian-varieties-October-7-2026/paper.pdf
+   ============================================================ */
+window.STORY = {
+  id:'001',
+  duration:180,
+  hudTitle:'论文讲解 · 001',
+  hudEn:'PAPER EXPLAINER · ARITHMETIC GEOMETRY',
+  hudMarks:[[0,'Hodge'],[12,'A → A₀'],[34,'q ∈ Q'],[58,'new divisors'],[82,'4 stages'],[108,'U = ?'],[134,'Lemma 5.4'],[156,'p = 2 ✓']],
+  chapters:[
+    {t:0,   tag:'序幕',  roman:'',   title:'',              en:'',                           meta:'',                            line1:''},
+    {t:12,  tag:'第一幕', roman:'I',  title:'问题',           en:'THE QUESTION',               meta:'A/Q → A₀/F̄_p · γ ∈ H²ʳ',      line1:'好约化之后，配对还是有理数吗'},
+    {t:34,  tag:'第二幕', roman:'II', title:'主定理',         en:'THEOREM 1.1',                meta:'所有 ℓ ≠ p 与 crystalline',   line1:'同一个 q ∈ Q'},
+    {t:58,  tag:'第三幕', roman:'III',title:'为什么难',       en:'WHY IT IS NOT TRIVIAL',      meta:'新除子 · 有理性 vs 代数性',   line1:'不能提升的除子，与 Tate 类理论'},
+    {t:82,  tag:'第四幕', roman:'IV', title:'四步证明',       en:'FOUR STAGES',                meta:'CM 传输 → Weil 类 → 滤过 → 提升', line1:'从一般 Hodge 类到可计算的 Weil 类'},
+    {t:108, tag:'第五幕', roman:'V',  title:'核心二分法',     en:'THE BALANCED-WEIL DICHOTOMY',meta:'Proposition 5.2',             line1:'U 中是否存在可逆元'},
+    {t:134, tag:'第六幕', roman:'VI', title:'提升与恒等式',   en:'LIFT & COEFFICIENT EXTRACTION', meta:'B/K · a_fl : Z₀ᵐ → B₀',     line1:'把 Betti Weil 类写成除子多项式'},
+    {t:156, tag:'尾声',  roman:'VII',title:'结论与边界',     en:'CONCLUSION',                 meta:'含 p = 2 · 与 032 结合',      line1:'每个实现中同时表示'}
+  ],
+  beats:[[1,960,540,48],[12.3,960,540,56],[34.3,960,540,56],[58.3,960,540,48],
+         [82.3,960,540,48],[108.3,960,540,56],[134.3,960,540,48],[156.3,960,540,56]],
+  cues:[
+    {t:0.6,end:5.6,zh:'在特征零的簇上，有理代数圈与互补除子乘积的交数是有理数，而且每个上同调理论算出的都是同一个数。',
+     en:'On a characteristic-zero variety, the intersection number of a rational algebraic cycle with a complementary product of divisors is rational, and the same in every cohomology theory.'},
+    {t:5.8,end:11.6,zh:'Milne 的猜想问：若只知道原来的类是「有理 Hodge 类」，在好约化之后，这种有理性是否仍然成立？',
+     en:'Milne’s conjecture asks whether this rationality persists after good reduction when the original class is only known to be a rational Hodge class.'},
+
+    {t:15.8,end:21.8,zh:'设定：A/Q 是 d 维奇阿贝尔簇，在 p-adic 位 w 处有好约化 A0/F̄_p；记 F = F̄_p，K0 = Frac W(F)，Cw = Q̂w。',
+     en:'Setup: A/Q is an abelian variety of dimension d with good reduction A0/F̄_p at the p-adic place w; write F = F̄_p, K0 = Frac W(F), Cw = Q̂w.'},
+    {t:22.0,end:27.6,zh:'取 0 ≤ r ≤ d 与有理 Hodge 类 γ ∈ H^{2r}(A(C), Q(r))，再取约化上的任意 d−r 个 Cartier 除子 D₁, …, D_{d−r}。',
+     en:'Take 0 ≤ r ≤ d, a rational Hodge class γ ∈ H^{2r}(A(C), Q(r)), and any d−r Cartier divisors D₁, …, D_{d−r} on the reduction.'},
+    {t:27.8,end:33.6,zh:'两种实现：素数 ℓ ≠ p 的 ℓ-adic 上同调，以及 de Rham–crystalline 上同调 H^{2r}_cris(A0/W(F))[1/p](r) ⊗ Cw。问题：它们的迹是否总是同一个有理数？',
+     en:'Two realizations: ℓ-adic cohomology for ℓ ≠ p, and de Rham–crystalline cohomology H^{2r}_cris(A0/W(F))[1/p](r) ⊗ Cw. Question: is the trace always one and the same rational number?'},
+
+    {t:37.8,end:44.0,zh:'Theorem 1.1：若 A 在 w 处好约化，则对任意有理 Hodge 类 γ 与任意 Cartier 除子 D₁, …, D_{d−r}，存在 q ∈ Q，使 crystalline 侧的迹等于 q ∈ Cw。',
+     en:'Theorem 1.1: if A has good reduction at w, then for every rational Hodge class γ and any Cartier divisors D₁, …, D_{d−r} there is q ∈ Q such that the crystalline trace equals q in Cw.'},
+    {t:44.2,end:50.2,zh:'同时，对所有 ℓ ≠ p，ℓ-adic 侧 γ0,ℓ 与 c1,ℓ(D₁)⋯c1,ℓ(D_{d−r}) 的迹也等于同一个 q ∈ Qℓ。',
+     en:'At the same time, for every ℓ ≠ p, the ℓ-adic trace of γ0,ℓ against c1,ℓ(D₁)⋯c1,ℓ(D_{d−r}) equals the same q ∈ Qℓ.'},
+    {t:50.4,end:56.4,zh:'迹取最高 Tate 扭曲，把零圈类送到它的次数；r = d 时除子乘积规定为 1。由线性性，结论对任意有理 Lefschetz 类成立。',
+     en:'The trace uses the top Tate twist and sends a zero-cycle class to its degree; for r = d the divisor product is 1. By linearity the conclusion holds for every rational Lefschetz class.'},
+    {t:56.6,end:59.6,zh:'q 对固定数据同时适用于所有实现，不需要跨约化位比较。',
+     en:'The number q is common to all realizations for the fixed data; no comparison between reduction places is needed.'},
+
+    {t:63.8,end:70.0,zh:'为什么不是显然的？好约化会长出新除子：A0 上的除子未必能提升回 A。Deligne 的绝对 Hodge 定理给出兼容的实现，却不识别它与新除子的配对是有理圈次数。',
+     en:'Why not trivial? Good reduction can create new divisors: a divisor on A0 need not lift to A. Deligne’s absolute Hodge theorem gives compatible realizations but does not identify the pairing with them as a degree of a rational cycle.'},
+    {t:70.2,end:76.4,zh:'这也把「有理性」与更强的「代数性」分开。Milne 原先问的是弱版本：特化的 CM Hodge 类若在每个实现都落在除子乘积的局部张成里，是否来自同一个有理 Lefschetz 类？',
+     en:'This also separates rationality from stronger algebraicity. Milne first asked a weak version: if a specialized CM Hodge class lies in the local span of divisor products in every realization, does it come from one rational Lefschetz class?'},
+    {t:76.6,end:83.8,zh:'背景是特征 p 的阿贝尔动机与「有理 Tate 类」理论：每个簇上一个分次 Q-代数，其标量扩张给出 Tate 代数，对拉回、推前稳定，并包含除子类与 CM Hodge 类的特化。',
+     en:'The setting is abelian motives in characteristic p and a good theory of rational Tate classes: a graded Q-algebra on each variety whose scalar extensions give the Tate algebras, stable under pullback and pushforward, containing divisors and specializations of CM Hodge classes.'},
+
+    {t:86.8,end:93.0,zh:'证明分四个阶段。第一，传输到 CM 簇：Corollary 3.4 构造 CM 阿贝尔簇 C/Q、特殊纤维上的有理代数同态 a_CM: A0^n → C0 与有理 Hodge 类 κ，使 γ0 = (a_CM∘j)^* κ0 在每个实现中同时成立。',
+     en:'Four stages. First, transport to a CM variety: Corollary 3.4 builds a CM abelian variety C/Q, a rational algebraic homomorphism a_CM: A0^n → C0 on special fibers, and a rational Hodge class κ with γ0 = (a_CM∘j)^* κ0 in every realization at once.'},
+    {t:93.2,end:99.2,zh:'这里用 Kisin–Zhou 的特殊点提升定理；归一化靠有理除子交数之比，把所有局部相似标量统一成同一个有理数，才能把类一起传过去。',
+     en:'This uses the Kisin–Zhou special-point lifting theorem; normalization by ratios of rational divisor intersections makes all similitude scalars the same rational number, so the class transports simultaneously.'},
+    {t:99.4,end:107.8,zh:'第二，把 CM 类归约到平衡 Weil 类：Lemma 6.1 构造实际幂的有理幂等因子，同调在每个共轭嵌入处签名 (s, s)，Weil 类的拉回张成原 CM Hodge 类。剩下只需处理平衡 Weil 类。',
+     en:'Second, reduce CM classes to balanced Weil classes: Lemma 6.1 builds rational-idempotent factors of actual powers, with signatures (s, s) at every embedding; pullbacks of Weil classes span the CM class. It remains to treat balanced Weil classes.'},
+
+    {t:111.8,end:118.2,zh:'第三，核心二分法。对平衡 Weil 簇 Z，记约化上的 Rosati 对合为 †，考虑 U = { u ∈ End0(Z0) : u† = u, ue = ēu 对所有 e ∈ E }。Proposition 5.2 按 U 是否含可逆元分两种情形。',
+     en:'Third, the central dichotomy. For a balanced Weil variety Z, let † be Rosati on the reduction and set U = {u ∈ End0(Z0): u† = u, ue = ēu for all e ∈ E}. Proposition 5.2 splits on whether U contains an invertible element.'},
+    {t:118.4,end:124.6,zh:'若 U 没有可逆元：特化 Weil 类的所有互补 Lefschetz 配对全为 0，此时定理中的 q 直接取 0。',
+     en:'If U has no invertible element, every complementary Lefschetz pairing of the specialized Weil class vanishes, and one takes q = 0.'},
+    {t:124.8,end:134.0,zh:'若有可逆元 u：特化 Weil 类本身就是同时的有理 Lefschetz 类——同一个有理除子多项式在所有实现中给出它的类。u 造出除子 D_u，在每个 E-特征空间上非退化；再由 Theorem 4.1 构造保持 E、u 与极化的弱可容许平衡滤过。',
+     en:'If U has an invertible u, the specialized Weil class is itself a simultaneous rational Lefschetz class: one rational polynomial in divisors gives it in every realization. u yields a divisor D_u nondegenerate on each E-eigenspace, and Theorem 4.1 builds a weakly admissible balanced filtration preserving E, u, and the polarization.'},
+
+    {t:137.8,end:144.2,zh:'第四，第二个辅助簇 B 定义在 K/K0 的有限扩张上，带标记准同源 a_fl: Z0^m → B0。指定旗标让第一直和项投影、代数 E-作用与传输除子都可滤，这些映射提升到 B。',
+     en:'Fourth, a second auxiliary abelian variety B over a finite extension K/K0 with a marked quasi-isogeny a_fl: Z0^m → B0. The prescribed flag makes the first-summand projector, its algebraic E-action, and the transported divisor filtered; these maps lift to B.'},
+    {t:144.4,end:150.2,zh:'选定 B 的一个抽象复实现，用多项式系数提取，把 Betti Weil 类写成除子乘积的有理线性组合——Lemma 5.4。',
+     en:'Choosing an abstract complex realization of B, polynomial coefficient extraction writes the Betti Weil class as a rational linear combination of divisor products — Lemma 5.4.'},
+    {t:150.4,end:156.0,zh:'同一个有理恒等式在每个实现中特化，再经拉回送回 Z0。有可逆元的情形完成，四个阶段合成主定理。',
+     en:'The same rational identity specializes in every realization and pulls back to Z0, completing the invertible case and, through all four stages, the main theorem.'},
+
+    {t:159.8,end:165.8,zh:'结论：Milne 有理猜想对任意剩余特征 p 成立，包括 p = 2；推论 6.3 还说明每个好约化阿贝尔簇上的有理 Hodge 类唯一地特化进一个固定的好的 Tate 类理论。',
+     en:'Conclusion: Milne’s rationality conjecture holds in every residue characteristic, including p = 2; Corollary 6.3 also shows every rational Hodge class on a good-reduction abelian variety specializes uniquely into one fixed good theory of Tate classes.'},
+    {t:166.0,end:171.8,zh:'再叠加结果 032 的 CM 有理 Hodge 猜想（Corollary 6.4）：每个特化的 Hodge 类都由同一个有理代数圈，在全部 ℓ-adic 与 crystalline 实现中同时表示。',
+     en:'Combining with result 032, the rational Hodge conjecture for CM abelian varieties, Corollary 6.4 represents each specialized Hodge class by one rational algebraic cycle simultaneously in all ℓ-adic and crystalline realizations.'},
+    {t:172.0,end:179.8,zh:'来源：openai/math · 原始研究数据，非同行评议；截至当前 formalization.yaml，未见 001 的 Lean 形式化声明（032 已形式化）。',
+     en:'Source: openai/math · raw research data, not peer-reviewed; as of the current formalization.yaml no Lean formalization is listed for 001 (032 is formalized).'}
+  ],
+  scenes:[
+    /* 序幕 */
+    {t0:0,draw(lt){
+      ctx.save();ctx.globalAlpha=.14*fadeIn(lt,0,.7);
+      ctx.font=`italic 400 380px ${NUMF}`;ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText('γ',420,540);ctx.restore();
+      txt('论文讲解 · 001',960,286,{size:22,color:C.accent,weight:700,ls:8,align:'center'});
+      line(760,318,1160,318,1,C.ink,.35*fadeIn(lt,.2,.7));
+      titleRise('Milne 有理猜想',960,458,96,lt,.15,{ls:.05});
+      txt2('MILNE’S RATIONALITY CONJECTURE',960,526,{size:22,color:C.soft,ls:5,align:'center',alpha:fadeIn(lt,.4,.6)});
+      const mp=fadeIn(lt,.8,.6);
+      rect(600,578,720,58,{stroke:C.ink,lw:1.2,alpha:mp});
+      txt2('001 · 算术几何 · 阿贝尔簇的好约化 · 2026-10-07',960,617,{size:22,align:'center',alpha:mp});
+      txt2('好约化之后，有理 Hodge 类的配对仍是有理数',960,712,{size:29,color:C.soft,align:'center',alpha:fadeIn(lt,1.2,.6)});
+    }},
+    /* 第一幕 · 问题 */
+    {t0:12,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
+      const cl=lt-3.6;
+      // 约化图
+      rect(150,200,420,120,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,.3,.5)});
+      txt2('A / Q',360,250,{size:34,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.3,.5)});
+      txt2('d 维阿贝尔簇',360,288,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,.3,.5)});
+      arrow(360,320,360,368,cl,.7,{color:C.accent});
+      txt2('好约化 at w · p',380,352,{size:18,color:C.accent,alpha:fadeIn(cl,.9,.5)});
+      rect(150,372,420,120,{fill:'rgba(246,239,223,.85)',stroke:C.accent,lw:1.6,alpha:fadeIn(cl,.8,.5)});
+      txt2('A₀ / F̄_p',360,422,{size:34,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.8,.5)});
+      txt2('F = F̄_p · K0 = Frac W(F) · Cw = Q̂w',360,462,{size:16,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
+      // 数据
+      rect(640,200,1130,90,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,1.1,.5)});
+      txt2('γ ∈ H²ʳ(A(C), Q(r))',680,258,{size:32,weight:700,f:NUMF,alpha:fadeIn(cl,1.1,.5)});
+      txt2('有理 Hodge 类 · 0 ≤ r ≤ d',1130,256,{size:19,color:C.soft,alpha:fadeIn(cl,1.1,.5)});
+      rect(640,310,1130,90,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,1.4,.5)});
+      txt2('D₁, …, D_{d−r}  Cartier 除子 on A₀',680,368,{size:28,weight:700,alpha:fadeIn(cl,1.4,.5)});
+      txt2('任意选取',1640,366,{size:19,color:C.soft,align:'right',alpha:fadeIn(cl,1.4,.5)});
+      // 两种实现
+      const boxes=[['ℓ-adic 实现','H²ʳ(A₀, Qℓ(r))   ℓ ≠ p'],['crystalline 实现','H²ʳ_cris(A₀/W(F))[1/p](r) ⊗ Cw']];
+      boxes.forEach((b,i)=>{
+        const x=150+i*830,a=fadeIn(cl,2.1+i*.4,.5);
+        rect(x,506,790,100,{fill:'rgba(246,239,223,.8)',stroke:C.line,lw:1.2,alpha:a});
+        txt2(b[0],x+30,548,{size:23,weight:700,color:C.accent,alpha:a});
+        txt2(b[1],x+30,584,{size:20,f:MONOF,color:C.soft,alpha:a});
+      });
+      txt2('同一个 q ∈ Q ？',960,686,{size:44,weight:900,color:C.accent,align:'center',alpha:fadeIn(cl,3.3,.5)});
+      txt2('不需要跨约化位比较 · 只需固定数据的配对相同',960,744,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,3.7,.5)});
+    }},
+    /* 第二幕 · 主定理 */
+    {t0:34,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[2]);return;}
+      const cl=lt-3.6;
+      cardFrame(160,170,1600,250,cl,.3,{accent:true,label:'THEOREM 1.1'});
+      txt2('Trₚ ( γ₀,ₚ · c₁,cris(D₁) ⋯ c₁,cris(D_{d−r}) )  =  q   ∈ Cw',200,290,
+        {size:34,weight:700,f:NUMF,alpha:fadeIn(cl,.5,.5)});
+      txt2('Trₗ ( γ₀,ₗ · c₁,ₗ(D₁) ⋯ c₁,ₗ(D_{d−r}) )  =  q   ∈ Qₗ      (ℓ ≠ p)',200,358,
+        {size:32,weight:700,f:NUMF,alpha:fadeIn(cl,1.0,.5)});
+      txt2('同一个 q ∈ Q · 对固定数据同时适用于所有实现',200,404,{size:20,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
+      const cards=[
+        ['迹与次数','取最高 Tate 扭曲；零圈类送到它的次数'],
+        ['退化情形','r = d 时除子乘积规定为 1'],
+        ['线性推广','对任意有理 Lefschetz 类同样成立']
+      ];
+      cards.forEach((c,i)=>{
+        const x=160+i*540,a=fadeIn(cl,2.0+i*.35,.5);
+        rect(x,460,500,150,{fill:'rgba(246,239,223,.8)',stroke:C.line,lw:1.2,alpha:a});
+        rect(x,460,5,150,{fill:C.accent,alpha:a});
+        txt2(c[0],x+26,516,{size:26,weight:700,alpha:a});
+        const ls=wrapLines(c[1],448,19);
+        ls.forEach((s,j)=>txt(s,x+26,562+j*28,{size:19,color:C.soft,alpha:a}));
+      });
+      txt2('所有剩余特征 p · 包括 p = 2 · 不要求比较不同约化位',960,688,{size:24,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.6,.5)});
+    }},
+    /* 第三幕 · 为什么难 */
+    {t0:58,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[3]);return;}
+      const cl=lt-3.6;
+      cardFrame(160,180,770,440,cl,.3,{label:'WHY IT IS NOT TRIVIAL'});
+      txt2('好约化长出新除子',190,268,{size:30,weight:700,alpha:fadeIn(cl,.5,.5)});
+      const lines1=wrapLines('A₀ 上的除子未必能提升回 A；Deligne 绝对 Hodge 定理给出兼容实现，却不识别它与新除子的配对是有理圈次数。',700,21);
+      lines1.forEach((s,i)=>txt(s,190,324+i*32,{size:21,color:C.soft,alpha:fadeIn(cl,.8,.5)}));
+      rect(190,450,700,130,{fill:'rgba(181,72,44,.06)',stroke:C.accent,lw:1.2,alpha:fadeIn(cl,1.4,.5)});
+      txt2('有理性  ≠  代数性',220,510,{size:30,weight:700,color:C.accent,alpha:fadeIn(cl,1.5,.5)});
+      txt2('后者要求 Hodge 类本身来自代数圈',220,552,{size:19,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
+      cardFrame(970,180,790,440,cl,1.2,{accent:true,label:'MILNE’S SETTING'});
+      txt2('弱有理性 · Tate 类理论',1000,268,{size:28,weight:700,alpha:fadeIn(cl,1.4,.5)});
+      const lines2=wrapLines('特化的 CM Hodge 类若在每个实现都落在除子乘积的局部张成内，是否来自同一个有理 Lefschetz 类？',730,21);
+      lines2.forEach((s,i)=>txt(s,1000,324+i*32,{size:21,color:C.soft,alpha:fadeIn(cl,1.7,.5)}));
+      txt2('好的有理 Tate 类理论需要：',1000,460,{size:21,weight:700,alpha:fadeIn(cl,2.2,.5)});
+      const bullets=['每个簇上一个分次 Q-代数','标量扩张给出 ℓ-adic 与 crystalline Tate 代数','对拉回、推前稳定','包含除子类与 CM Hodge 类的特化'];
+      bullets.forEach((b,i)=>{
+        txt2('— '+b,1000,502+i*28,{size:18,color:C.soft,alpha:fadeIn(cl,2.4+i*.15,.5)});
+      });
+    }},
+    /* 第四幕 · 四步证明 */
+    {t0:82,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[4]);return;}
+      const cl=lt-3.6;
+      const steps=[
+        ['①','传输到 CM 簇','γ₀ = (a_CM ∘ j)^* κ₀ · 每个实现中同时成立','Cor 3.4 · Kisin–Zhou 提升 · 有理交数比归一化'],
+        ['②','CM → 平衡 Weil 类','有理幂等因子 · 签名 (s, s) · Weil 类拉回张成','Lemma 6.1'],
+        ['③','二分：U 中可逆元','没有：所有配对 = 0　有：Weil 类是有理 Lefschetz 类','Proposition 5.2'],
+        ['④','提升与系数提取','Betti Weil 类 = 除子乘积的有理组合','Lemma 5.4 · 同一恒等式在所有实现特化']
+      ];
+      steps.forEach((s,i)=>{
+        const x=160+(i%2)*820,y=180+Math.floor(i/2)*240,a=fadeIn(cl,.4+i*.5,.5);
+        rect(x,y,780,200,{fill:'rgba(246,239,223,.85)',stroke:i===3?C.accent:C.line,lw:i===3?1.8:1.2,alpha:a});
+        rect(x,y,5,200,{fill:C.accent,alpha:a});
+        txt2(s[0],x+26,y+54,{size:30,color:C.accent,weight:700,f:NUMF,alpha:a});
+        txt2(s[1],x+76,y+54,{size:28,weight:700,alpha:a});
+        txt2(s[2],x+26,y+108,{size:21,alpha:a});
+        txt2(s[3],x+26,y+152,{size:18,color:C.soft,alpha:a});
+      });
+      txt2('目标始终是：对平衡 Weil 类证明「互补 Lefschetz 配对是有理数」',960,692,{size:23,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.0,.5)});
+    }},
+    /* 第五幕 · 核心二分法 */
+    {t0:108,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
+      const cl=lt-3.6;
+      rect(240,170,1440,96,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
+      txt2('U = { u ∈ End₀(Z₀) : u† = u,  u·e = ē·u  ∀e ∈ E }',960,232,{size:34,weight:700,align:'center',f:NUMF,alpha:fadeIn(cl,.4,.5)});
+      txt2('† = 约化上的 Rosati 对合   ·   Proposition 5.2 二分',960,300,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
+      cardFrame(160,340,760,230,cl,1.2,{label:'CASE 1 · NO UNIT'});
+      txt2('U 无可逆元',190,432,{size:32,weight:700,alpha:fadeIn(cl,1.4,.5)});
+      txt2('所有互补 Lefschetz 配对 = 0',190,494,{size:28,weight:700,color:C.accent,alpha:fadeIn(cl,1.6,.5)});
+      txt2('此时直接取 q = 0',190,544,{size:20,color:C.soft,alpha:fadeIn(cl,1.8,.5)});
+      cardFrame(990,340,760,230,cl,1.6,{accent:true,label:'CASE 2 · UNIT u EXISTS'});
+      txt2('U 有可逆元 u',1020,432,{size:32,weight:700,alpha:fadeIn(cl,1.8,.5)});
+      txt2('特化 Weil 类本身 = 同时的有理 Lefschetz 类',1020,494,{size:23,weight:700,color:C.accent,alpha:fadeIn(cl,2.0,.5)});
+      txt2('同一个除子多项式在所有实现中给出它的类',1020,544,{size:19,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
+      arrow(345,580,345,616,cl,2.4);
+      arrow(1360,580,1360,616,cl,2.4,{color:C.accent});
+      rect(160,626,760,100,{fill:'rgba(241,232,215,.8)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,2.6,.5)});
+      txt2('配对全零 ⇒ 定理成立（q = 0）',540,688,{size:22,weight:700,align:'center',alpha:fadeIn(cl,2.7,.5)});
+      rect(990,626,760,100,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.6,alpha:fadeIn(cl,2.8,.5)});
+      txt2('u 给出除子 D_u（E-特征空间上非退化）',1370,668,{size:21,weight:700,align:'center',alpha:fadeIn(cl,2.9,.5)});
+      txt2('Theorem 4.1：弱可容许平衡滤过，保持 E、u、极化',1370,702,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,3.1,.5)});
+    }},
+    /* 第六幕 · 提升与恒等式 */
+    {t0:134,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[6]);return;}
+      const cl=lt-3.6;
+      rect(170,190,430,120,{fill:'rgba(246,239,223,.9)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,.3,.5)});
+      txt2('Z₀ᵐ',385,254,{size:36,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.3,.5)});
+      txt2('平衡 Weil 簇的约化',385,288,{size:17,color:C.soft,align:'center',alpha:fadeIn(cl,.3,.5)});
+      arrow(600,250,740,250,cl,.8,{color:C.accent});
+      txt2('a_fl 标记准同源',670,232,{size:18,color:C.accent,align:'center',alpha:fadeIn(cl,1.0,.5)});
+      rect(750,190,500,120,{fill:'rgba(246,239,223,.9)',stroke:C.accent,lw:1.6,alpha:fadeIn(cl,.9,.5)});
+      txt2('B / K',1000,250,{size:34,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.9,.5)});
+      txt2('K/K0 有限扩张 · 局部辅助阿贝尔簇',1000,286,{size:17,color:C.soft,align:'center',alpha:fadeIn(cl,.9,.5)});
+      txt2('指定旗标 ⇒ 可滤对象',1300,232,{size:22,weight:700,alpha:fadeIn(cl,1.4,.5)});
+      const filt=['第一直和项投影','代数 E-作用','传输除子 D_u'];
+      filt.forEach((f,i)=>{
+        const a=fadeIn(cl,1.6+i*.2,.5);
+        rect(1300,258+i*46,440,38,{stroke:C.line,lw:1,alpha:a});
+        txt2(f,1322,284+i*46,{size:19,alpha:a});
+      });
+      txt2('这些代数映射提升到 B',960,360,{size:22,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,2.2,.5)});
+      rect(170,410,1580,120,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,2.6,.5)});
+      txt2('选定 B 的抽象复实现  →  多项式系数提取  →  Betti Weil 类 = 除子乘积的有理线性组合',960,482,
+        {size:27,weight:700,align:'center',alpha:fadeIn(cl,2.8,.5)});
+      txt2('Lemma 5.4',960,512,{size:17,color:C.accent,align:'center',f:MONOF,alpha:fadeIn(cl,2.8,.5)});
+      txt2('同一个有理恒等式在每个实现中特化  →  经拉回送回 Z₀  →  主定理',960,608,
+        {size:25,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.4,.5)});
+      txt2('q 是同一个有理数 · 不依赖 ℓ、不依赖 p',960,666,{size:21,color:C.soft,align:'center',alpha:fadeIn(cl,3.8,.5)});
+    }},
+    /* 尾声 · 结论与边界 */
+    {t0:156,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[7]);return;}
+      const cl=lt-3.6;
+      rect(240,170,1440,112,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,.3,.5)});
+      txt2('Milne 有理猜想：任意剩余特征 p，包括 p = 2',960,240,{size:40,weight:900,color:C.accent,align:'center',alpha:fadeIn(cl,.5,.5)});
+      const cards=[
+        ['Corollary 6.3','唯一好的 Tate 类理论','每个好约化阿贝尔簇上的有理 Hodge 类唯一地特化进一个固定的好理论'],
+        ['+ 结果 032','CM 有理 Hodge 猜想','Corollary 6.4：每个特化 Hodge 类由同一个有理代数圈在所有实现中同时表示'],
+        ['边界','有理性 ≠ 代数性','本定理独立于 032；所有实现的交数相同，但不单独断言圈存在']
+      ];
+      cards.forEach((c,i)=>{
+        const x=160+i*540,a=fadeIn(cl,1.0+i*.5,.5);
+        rect(x,320,510,230,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:a});
+        rect(x,320,5,230,{fill:i===2?C.ink:C.accent,alpha:a});
+        txt2(c[0],x+26,378,{size:21,color:i===2?C.ink:C.accent,weight:700,alpha:a});
+        txt2(c[1],x+26,424,{size:25,weight:700,alpha:a});
+        const ls=wrapLines(c[2],452,18);
+        ls.forEach((j,ii)=>txt(j,x+26,474+ii*28,{size:18,color:C.soft,alpha:a}));
+      });
+      txt2('openai/math · 001 · Milne’s rationality conjecture for abelian varieties',960,620,
+        {size:20,color:C.soft,align:'center',ls:1,alpha:fadeIn(cl,3.0,.5)});
+      txt2('截至当前 formalization.yaml，未见 001 的 Lean 形式化声明（032 已形式化）',960,668,
+        {size:19,color:C.soft,align:'center',alpha:fadeIn(cl,3.3,.5)});
+      txt2('原始研究数据 · 非同行评议 · 署名与优先权以数学社群为准',960,748,
+        {size:19,color:C.soft,align:'center',alpha:fadeIn(cl,3.6,.5)});
+    }}
+  ]
+};
+
+</script>
+<script>
+/* ============================================================
+   纸上数学纪录片 · 通用渲染引擎
+   纸面视觉系统 + 确定性 render(t) 时间函数
+   ============================================================ */
+"use strict";
+const W = 1920, H = 1080;
+const C = {
+  paper:'#F1E8D7', paperDeep:'#E4D6BB', paper2:'#EAE0C8',
+  ink:'#2E2721', soft:'rgba(46,39,33,.62)', faint:'rgba(46,39,33,.4)',
+  line:'rgba(46,39,33,.28)', accent:'#B5482C', teal:'#2E5A66', warm:'#C9822F'
+};
+const FONT = `Georgia,'Times New Roman','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif`;
+const NUMF = `Georgia,'Times New Roman',serif`;
+const MONOF = `Consolas,Menlo,'Courier New',monospace`;
+
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,p)=>a+(b-a)*p;
+const mod=(a,b)=>((a%b)+b)%b;
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+const easeOutCubic=p=>1-Math.pow(1-p,3);
+const easeInOutCubic=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const fadeIn=(lt,t0,dur)=>easeOutCubic(clamp((lt-t0)/dur,0,1));
+const segA=(lt,a,b,fi=.45,fo=.3)=>clamp((lt-a)/fi,0,1)*clamp((b-lt)/fo,0,1);
+const cu=(lt,t0,dur,target)=>Math.round(target*easeOutCubic(clamp((lt-t0)/dur,0,1)));
+
+let ctx=null;
+function initEngine(canvas){
+  ctx=canvas.getContext('2d');
+  makeNoise();makeVignette();
+  return ctx;
+}
+function setF(size,weight=400,f=FONT){ctx.font=`${weight} ${size}px ${f}`;}
+function tracked(str,x,y,ls,align='left'){
+  const chars=[...str],ws=chars.map(c=>ctx.measureText(c).width);
+  const total=ws.reduce((s,w)=>s+w,0)+ls*(chars.length-1);
+  let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+  chars.forEach((c,i)=>{ctx.fillText(c,cx,y);cx+=ws[i]+ls;});
+}
+function txt2(str,x,y,o={}){
+  const{size=28,weight=400,color=C.ink,align='left',ls=0,alpha=1,f=FONT}=o;
+  ctx.save();ctx.globalAlpha*=alpha;setF(size,weight,f);
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';
+  if(ls)tracked(str,x,y,ls,align);else ctx.fillText(str,x,y);
+  ctx.restore();
+}
+const txt=(str,x,y,o)=>txt2(str,x,y,o);
+function line(x1,y1,x2,y2,w=1,color=C.ink,alpha=1){
+  ctx.save();ctx.globalAlpha*=alpha;ctx.strokeStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+}
+function circle(x,y,r,o={}){
+  const{fill=null,stroke=null,lw=1,alpha=1}=o;
+  ctx.save();ctx.globalAlpha*=alpha;ctx.beginPath();ctx.arc(x,y,Math.max(0.1,r),0,7);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  ctx.restore();
+}
+function rrPath(x,y,w,h,r){
+  r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function rect(x,y,w,h,o={}){
+  const{fill=null,stroke=null,lw=1,alpha=1,r=0}=o;
+  ctx.save();ctx.globalAlpha*=alpha;rrPath(x,y,w,h,r);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  ctx.restore();
+}
+function num(val,x,y,size,o={}){
+  const{color=C.ink,align='center',weight=900,alpha=1,f=NUMF}=o;
+  ctx.save();ctx.globalAlpha*=alpha;ctx.font=`${weight} ${size}px ${f}`;
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';
+  ctx.fillText(val,x,y);ctx.restore();
+}
+function titleRise(str,x,y,size,lt,t0,o={}){
+  const{align='center',ls=.08,weight=900,color=C.ink,dur=.55,gap=.07}=o;
+  const base=ctx.globalAlpha;
+  const chars=[...str];setF(size,weight);
+  const ws=chars.map(c=>ctx.measureText(c).width);
+  const total=ws.reduce((a,b)=>a+b,0)+ls*size*(chars.length-1);
+  let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+  ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  chars.forEach((c,i)=>{
+    const p=clamp((lt-t0-i*gap)/dur,0,1);
+    if(p>0){const e=easeOutCubic(p);ctx.globalAlpha=base*e;ctx.fillText(c,cx,y+(1-e)*30);}
+    cx+=ws[i]+ls*size;
+  });
+  ctx.globalAlpha=base;
+}
+function block(lt,a,b,fn){
+  const al=segA(lt,a,b,.4,.25);
+  if(al<=0)return;ctx.save();ctx.globalAlpha=al;fn();ctx.restore();
+}
+
+/* ---------- 纸面 / 尘埃 / 暗角 ---------- */
+let noiseCv,vigCv;
+function makeNoise(){
+  noiseCv=document.createElement('canvas');noiseCv.width=noiseCv.height=512;
+  const g=noiseCv.getContext('2d'),id=g.createImageData(512,512);
+  for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;
+    id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}
+  g.putImageData(id,0,0);
+}
+function makeVignette(){
+  vigCv=document.createElement('canvas');vigCv.width=W;vigCv.height=H;
+  const g=vigCv.getContext('2d');
+  const rg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,H*.95);
+  rg.addColorStop(0,'rgba(96,74,44,0)');rg.addColorStop(1,'rgba(96,74,44,0.14)');
+  g.fillStyle=rg;g.fillRect(0,0,W,H);
+}
+function drawPaper(t){
+  ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=.05;
+  const ox=mod(t*7,512),oy=mod(t*3,512);
+  for(let y=-oy;y<H;y+=512)for(let x=-ox;x<W;x+=512)ctx.drawImage(noiseCv,x,y);
+  ctx.restore();ctx.drawImage(vigCv,0,0);
+}
+function drawDust(t){
+  ctx.save();ctx.fillStyle=C.ink;
+  for(let i=0;i<26;i++){
+    const sx=(hash(i*3.7)*1.2-.1)*W,sy=(hash(i*9.1)*1.2-.1)*H;
+    const vx=(hash(i*1.3)-.5)*22,vy=-(4+hash(i*2.9)*14);
+    const x=mod(sx+vx*t,W*1.2)-W*.1,y=mod(sy+vy*t,H*1.2)-H*.1;
+    ctx.globalAlpha=.05+hash(i*4.3)*.09;
+    ctx.beginPath();ctx.arc(x,y,.9+hash(i*6.1)*1.6,0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBeats(t,beats){
+  for(const[bt,bx,by,n]of beats||[]){
+    if(t<bt-.1||t>bt+2.3)continue;
+    for(let i=0;i<n;i++){
+      const r1=hash(i*13.7+bt*31),r2=hash(i*7.1+bt*17),r3=hash(i*3.3+bt*7),
+            r4=hash(i*11.9+bt*3),r5=hash(i*5.7+bt*29);
+      const birth=bt+r1*.16,life=.7+r2*.9,age=t-birth;
+      if(age<0||age>life)continue;
+      const k=age/life,ang=r3*Math.PI*2,d=(90+r4*330)*age*(1-.5*k);
+      const x=bx+Math.cos(ang)*d,y=by+Math.sin(ang)*d-30*k*k;
+      ctx.save();ctx.globalAlpha=Math.pow(1-k,1.7)*.85;
+      ctx.fillStyle=r5>.72?C.accent:C.ink;
+      ctx.beginPath();ctx.arc(x,y,(2+r5*3.4)*(1-.5*k),0,7);ctx.fill();ctx.restore();
+    }
+  }
+}
+function drawSweep(t,times){
+  for(const tc of times){
+    const a=tc-.85,b=tc+.55;
+    if(t<a||t>b)continue;
+    let x0=0,x1=W;
+    if(t<tc)x1=W*easeInOutCubic((t-a)/.85);
+    else x0=W*easeInOutCubic((t-tc)/.55);
+    if(x1<=x0)continue;
+    const ph=tc*7.3;
+    const wob=y=>34*Math.sin(y*.011+ph)+16*Math.sin(y*.037+ph*1.7);
+    ctx.save();ctx.globalAlpha=.97;ctx.fillStyle=C.paperDeep;
+    ctx.beginPath();ctx.moveTo(x0,-10);
+    for(let y=-10;y<=H+10;y+=26)ctx.lineTo(x1+wob(y),y);
+    for(let y=H+10;y>=-10;y-=26)ctx.lineTo(x0-wob(y)*.6,y);
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+}
+function curChapter(t,chapters){
+  let c=chapters[0];for(const ch of chapters)if(t>=ch.t)c=ch;return c;
+}
+function chapLabelOf(ch){return ch.title?`${ch.tag} · ${ch.title}`:ch.tag;}
+function drawHUD(t,story){
+  let a=fadeIn(t,.2,1.6);
+  if(t>story.duration-4)a*=clamp((story.duration-t)/4,0,1);
+  if(a<=.01)return;
+  ctx.save();ctx.globalAlpha=a;
+  line(90,88,W-90,88,1,C.ink,.3);line(90,H-88,W-90,H-88,1,C.ink,.3);
+  txt(story.hudTitle,90,62,{size:24,weight:900});
+  setF(24,900);const hudW=ctx.measureText(story.hudTitle).width;
+  txt2(story.hudEn,90+hudW+28,61,{size:13,color:C.soft,ls:3.5});
+  const mark=story.hudMarks||[];let idx=0;
+  for(let i=0;i<mark.length;i++)if(t>=mark[i][0])idx=i;
+  if(mark.length){
+    const[mt,label]=mark[idx];
+    ctx.save();ctx.beginPath();ctx.rect(W-620,8,530,80);ctx.clip();
+    ctx.font=`900 46px ${NUMF}`;ctx.fillStyle=C.ink;ctx.textAlign='right';ctx.textBaseline='alphabetic';
+    if(idx>0&&t-mt<.5){
+      const p=easeInOutCubic((t-mt)/.5);
+      ctx.globalAlpha=1-p;ctx.fillText(mark[idx-1][1],W-90,66-p*46);
+      ctx.globalAlpha=p;ctx.fillText(label,W-90,110-p*46);
+    }else{ctx.globalAlpha=1;ctx.fillText(label,W-90,66);}
+    ctx.restore();
+  }
+  const ch=curChapter(t,story.chapters);
+  txt(chapLabelOf(ch),90,H-52,{size:21,color:C.soft,ls:2});
+  const mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(Math.floor(t%60)).padStart(2,'0'),
+        ff=String(Math.floor((t%1)*30)).padStart(2,'0');
+  txt2(`${mm}:${ss}:${ff}`,W-90,H-52,{size:20,color:C.soft,align:'right',f:MONOF});
+  ctx.restore();
+}
+
+/* ---------- 中英双语字幕（内嵌于画面，属于影片本身） ---------- */
+function wrapLines(str,maxW,size,weight=400,f=FONT){
+  setF(size,weight,f);
+  const words=str.split(/(\s+)/);
+  const lines=[];let cur='';
+  const flush=()=>{if(cur.trim())lines.push(cur.trim());cur='';};
+  for(let w of words){
+    if(!w)continue;
+    const test=cur+w;
+    if(ctx.measureText(test).width<=maxW){cur=test;continue;}
+    if(cur.trim()){flush();if(/^\s+$/.test(w))continue;}
+    // 单个 token 超宽：逐字切分
+    if(ctx.measureText(w).width>maxW){
+      for(const ch of [...w]){
+        if(ctx.measureText(cur+ch).width>maxW){flush();cur=ch;}
+        else cur+=ch;
+      }
+    }else cur=w.trimStart();
+  }
+  flush();return lines;
+}
+function drawSubtitle(t,story){
+  let cue=null;
+  for(const c of story.cues)if(t>=c.t&&t<c.end)cue=c;
+  if(!cue)return;
+  const mode=window.__subMode||'both';
+  const al=clamp((t-cue.t)/.28,0,1)*clamp((cue.end-t)/.28,0,1);
+  if(al<=.01)return;
+  ctx.save();ctx.globalAlpha=al;
+  rect(90,792,W-180,180,{fill:'rgba(241,232,215,.94)',stroke:C.line,lw:1});
+  rect(90,792,5,180,{fill:C.accent});
+  // 自适应字号：优先单行，过长再降字号，仍过长才换行
+  function fit(str,maxW,sizes,weight){
+    for(const s of sizes){setF(s,weight);if(ctx.measureText(str).width<=maxW)return s;}
+    return sizes[sizes.length-1];
+  }
+  let zs=31,zh=[];
+  if(mode==='both'||mode==='zh'){
+    zs=fit(cue.zh,1660,[31,30,29,28,27,26],600);
+    zh=wrapLines(cue.zh,1660,zs,600);
+  }
+  let es=21,en=[];
+  if(mode==='both'||mode==='en'){
+    es=fit(cue.en,1660,[21,20,19,18],400);
+    en=wrapLines(cue.en,1660,es,400);
+  }
+  const zl=zh.length,el=en.length,zGap=Math.round(zs*1.24),eGap=Math.round(es*1.3);
+  if(zl){
+    const zy=el?(zl>1?838:864):(zl>1?854:884);
+    zh.forEach((s,i)=>txt(s,W/2,zy+i*zGap,{size:zs,weight:600,align:'center'}));
+  }
+  if(el){
+    const ey=zl?838+(zl-1)*zGap+zGap+16:(el>1?862:890);
+    en.forEach((s,i)=>txt(s,W/2,ey+i*eGap,{size:es,color:C.soft,align:'center',f:FONT}));
+  }
+  ctx.restore();
+}
+
+/* ---------- 章节大标题板 ---------- */
+function chapterPlate(lt,ch){
+  const bx=860;
+  ctx.save();ctx.globalAlpha=.15*fadeIn(lt,.1,1);
+  ctx.font=`400 400px ${NUMF}`;ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.strokeText(ch.roman,400,520);
+  ctx.restore();
+  txt(ch.tag,bx,300,{size:22,color:C.accent,weight:700,ls:7});
+  const lp=fadeIn(lt,.55,.8);
+  if(lp>0)line(bx,326,bx+300*easeOutCubic(lp),326,1,C.ink,.35);
+  titleRise(ch.title,bx,456,100,lt,.35,{align:'left',ls:.05});
+  txt2(ch.en,bx,516,{size:22,color:C.soft,ls:6});
+  const mp=fadeIn(lt,1.05,.6);
+  if(mp>0&&ch.meta){
+    ctx.save();ctx.globalAlpha=mp;setF(24);
+    const w=ctx.measureText(ch.meta).width+64;
+    rrPath(bx,550,w,56,4);ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.stroke();
+    ctx.restore();
+    txt2(ch.meta,bx+32,588,{size:24,alpha:mp});
+  }
+  const l2=fadeIn(lt,1.5,.7);
+  if(l2>0&&ch.line1)txt2(ch.line1,bx,672,{size:30,color:C.soft,alpha:l2});
+}
+
+/* ---------- 数学讲解专用图形组件 ---------- */
+function cardFrame(x,y,w,h,lt,t0,{accent=false,label=''}={}){
+  const a=fadeIn(lt,t0,.5);
+  if(a<=0)return;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.75)',stroke:C.line,lw:1.2,alpha:a});
+  if(accent)rect(x,y,5,h,{fill:C.accent,alpha:a});
+  if(label)txt2(label,x+26,y+42,{size:18,color:C.accent,weight:700,ls:3,alpha:a});
+}
+/* 复平面临界带：0 ≤ Re s ≤ 1 */
+function drawStrip(lt,{x=340,y=180,w=1240,h=540,boundary=null,boundaryLabel=null,showRH=true,showZeros=true,
+                      regionTop=null,regionLabel='',title=''}={}){
+  const a=fadeIn(lt,.2,.6);
+  ctx.save();ctx.globalAlpha=a;
+  const sx=v=>x+v*w, sy=v=>y+v*h;
+  rect(x,y,w,h,{fill:'rgba(228,214,187,.45)',stroke:C.line,lw:1.2});
+  // 带内浅色分区
+  rect(sx(.5),y,w*.5,h,{fill:'rgba(241,232,215,.6)'});
+  if(regionTop!==null){
+    const rw=(1-regionTop)*w;
+    rect(sx(regionTop),y,rw,h,{fill:'rgba(181,72,44,.09)'});
+    const p=fadeIn(lt,1.5,.7);
+    line(sx(regionTop),y,sx(regionTop),y+h*p,3,C.accent,p);
+    txt2(regionLabel||`Re s > ${regionTop}`,sx(1)-12,y+38,{size:17,color:C.accent,weight:700,align:'right',alpha:p});
+  }
+  if(boundary!==null){
+    const p=fadeIn(lt,1.2,.7);
+    line(sx(boundary),y,sx(boundary),y+h*p,2.5,C.accent,p);
+    txt2(`Re s = ${boundaryLabel||boundary}`,sx(boundary)-14,y+h-18,{size:22,color:C.accent,align:'right',weight:700,alpha:p});
+  }
+  if(showRH){
+    ctx.save();ctx.setLineDash([10,10]);
+    line(sx(.5),y,sx(.5),y+h,1.6,C.teal,.85);ctx.restore();
+    txt2('RH  Re s = 1/2',sx(.5)+14,y+38,{size:20,color:C.teal,weight:700});
+  }
+  line(sx(1),y,sx(1),y+h,2.2,C.ink,.75);
+  if(regionTop===null)txt2('Re s = 1',sx(1)-14,y+38,{size:20,align:'right',weight:700});
+  txt2('0',sx(0),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('1/2',sx(.5),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('1',sx(1),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('Im s ↑',x-22,y+34,{size:18,color:C.soft,align:'right'});
+  // 极点 s = 1
+  circle(sx(1),y+h*.5,7,{fill:C.ink,alpha:.8});
+  txt2('s = 1 极点',sx(1)-18,y+h*.5+30,{size:17,color:C.soft,align:'right'});
+  if(showZeros){
+    for(let i=0;i<20;i++){
+      const zx=.52+hash(i*3.1)*.46, zy=.12+hash(i*7.7)*.78;
+      const forbidden=boundary!==null&&zx>boundary;
+      const p=fadeIn(lt,1.8+i*.04,.45);
+      ctx.save();ctx.globalAlpha=a*p*(forbidden?.12:.65);
+      circle(sx(zx),sy(zy),5,{fill:forbidden?C.accent:C.ink});
+      ctx.restore();
+    }
+  }
+  if(title)txt2(title,x,y-28,{size:24,weight:700,ls:2});
+  ctx.restore();
+}
+/* 公式卡 */
+function formulaCard(x,y,w,h,main,sub,lt,t0,{accent=false,mainSize=64}={}){
+  const a=fadeIn(lt,t0,.6);
+  if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.9)',stroke:accent?C.accent:C.line,lw:accent?1.8:1.2});
+  if(accent)rect(x,y,w,5,{fill:C.accent});
+  num(main,x+w/2,y+h*.55,mainSize,{color:accent?C.accent:C.ink});
+  if(sub)txt2(sub,x+w/2,y+h-28,{size:20,color:C.soft,align:'center',ls:1});
+  ctx.restore();
+}
+/* 步骤卡 + 连线 */
+function stepCard(x,y,w,h,numStr,title,body,lt,t0,{accent=false}={}){
+  const a=fadeIn(lt,t0,.55);
+  if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.82)',stroke:C.line,lw:1.2});
+  rect(x,y,4,h,{fill:accent?C.accent:C.ink});
+  txt2(numStr,x+22,y+44,{size:22,color:C.accent,weight:700,f:NUMF});
+  txt2(title,x+22,y+84,{size:27,weight:700});
+  if(body){
+    const ls=wrapLines(body,w-44,20,400);
+    ls.forEach((s,i)=>txt(s,x+22,y+126+i*30,{size:20,color:C.soft}));
+  }
+  ctx.restore();
+}
+/* 箭头 */
+function arrow(x1,y1,x2,y2,lt,t0,{color=C.ink,lw=2}={}){
+  const p=fadeIn(lt,t0,.5);
+  if(p<=0)return;
+  const ex=lerp(x1,x2,p),ey=lerp(y1,y2,p);
+  ctx.save();ctx.globalAlpha=p;
+  line(x1,y1,ex,ey,lw,color,.8);
+  const ang=Math.atan2(y2-y1,x2-x1);
+  line(ex,ey,ex-14*Math.cos(ang-.45),ey-14*Math.sin(ang-.45),lw,color,.8);
+  line(ex,ey,ex-14*Math.cos(ang+.45),ey-14*Math.sin(ang+.45),lw,color,.8);
+  ctx.restore();
+}
+
+/* ---------- 总渲染入口 ---------- */
+function render(t,story){
+  t=clamp(t,0,story.duration);
+  drawPaper(t);drawDust(t);drawBeats(t,story.beats);
+  let sc=story.scenes[0];
+  for(const s of story.scenes)if(t>=s.t0)sc=s;
+  sc.draw(t-sc.t0,t);
+  drawSweep(t,story.chapters.slice(1).map(c=>c.t));
+  drawHUD(t,story);
+  drawSubtitle(t,story);
+}
+
+</script>
+<script>
+/* ============================================================
+   通用播放器 UI · 章节刻度 / 双语字幕切换 / 讲稿跳转
+   ============================================================ */
+"use strict";
+function mountPlayer(story){
+  const cv=document.getElementById('cv');
+  initEngine(cv);
+  const btnPlay=document.getElementById('btnPlay'),
+        icoPlay=document.getElementById('icoPlay'),icoPause=document.getElementById('icoPause'),
+        timeLabel=document.getElementById('timeLabel'),track=document.getElementById('track'),
+        trackFill=document.getElementById('trackFill'),trackThumb=document.getElementById('trackThumb'),
+        chapLabel=document.getElementById('chapLabel');
+  const D=story.duration;
+  document.getElementById('totalTime').textContent=fmtTime(D);
+  let tCur=0,playing=false,seeking=false,lastTs=performance.now();
+  function fmtTime(s){const m=String(Math.floor(s/60)).padStart(2,'0'),z=String(Math.floor(s%60)).padStart(2,'0');return `${m}:${z}`;}
+  function setPlaying(p){
+    playing=p;
+    icoPlay.style.display=p?'none':'block';
+    icoPause.style.display=p?'block':'none';
+  }
+  function syncUI(){
+    const p=tCur/D*100;
+    trackFill.style.width=p+'%';trackThumb.style.left=p+'%';
+    timeLabel.textContent=fmtTime(tCur);
+    chapLabel.textContent=chapLabelOf(curChapter(tCur,story.chapters));
+  }
+  function seek(v){tCur=clamp(v,0,D);render(tCur,story);syncUI();}
+  function frame(ts){
+    if(playing){
+      tCur+=Math.min(.05,(ts-lastTs)/1000);
+      if(tCur>=D){tCur=D;setPlaying(false);}
+      render(tCur,story);syncUI();
+    }
+    lastTs=ts;requestAnimationFrame(frame);
+  }
+  btnPlay.addEventListener('click',()=>{if(tCur>=D)tCur=0;setPlaying(!playing);});
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space'){e.preventDefault();if(tCur>=D)tCur=0;setPlaying(!playing);}
+    if(e.code==='ArrowLeft')seek(tCur-5);
+    if(e.code==='ArrowRight')seek(tCur+5);
+  });
+  function seekFromEvent(e){
+    const r=track.getBoundingClientRect();
+    seek(clamp((e.clientX-r.left)/r.width,0,1)*D);
+  }
+  track.addEventListener('pointerdown',e=>{seeking=true;track.setPointerCapture(e.pointerId);seekFromEvent(e);});
+  track.addEventListener('pointermove',e=>{if(seeking)seekFromEvent(e);});
+  track.addEventListener('pointerup',()=>seeking=false);
+  story.chapters.forEach(ch=>{
+    const tick=document.createElement('div');
+    tick.className='tick';tick.style.left=(ch.t/D*100)+'%';
+    tick.title=chapLabelOf(ch);
+    tick.addEventListener('pointerdown',e=>{e.stopPropagation();seek(ch.t+.01);});
+    track.appendChild(tick);
+  });
+  // 字幕模式
+  const seg=document.getElementById('segSub');
+  if(seg){
+    seg.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');window.__subMode=b.dataset.v;render(tCur,story);
+    });
+  }
+  // 讲稿列表
+  const list=document.getElementById('scriptList');
+  if(list){
+    story.cues.forEach(c=>{
+      const li=document.createElement('li');li.dataset.t=c.t;
+      li.innerHTML=`<span class="ts">${fmtTime(c.t)}</span><div><div class="zh"></div><div class="en"></div></div>`;
+      li.querySelector('.zh').textContent=c.zh;
+      li.querySelector('.en').textContent=c.en;
+      li.addEventListener('click',()=>{seek(c.t+.01);window.scrollTo({top:0,behavior:'smooth'});});
+      list.appendChild(li);
+    });
+  }
+  // 章节目录
+  const chList=document.getElementById('chapterList');
+  if(chList){
+    story.chapters.forEach(ch=>{
+      const li=document.createElement('li');li.dataset.t=ch.t;
+      li.innerHTML=`<span class="ts">${fmtTime(ch.t)}</span><div><div class="zh"></div><div class="en"></div></div>`;
+      li.querySelector('.zh').textContent=`${ch.tag} · ${ch.title}`;
+      li.querySelector('.en').textContent=`${ch.en} — ${ch.meta||''}`;
+      li.addEventListener('click',()=>{seek(ch.t+.01);window.scrollTo({top:0,behavior:'smooth'});});
+      chList.appendChild(li);
+    });
+  }
+  const qT=parseFloat(new URLSearchParams(location.search).get('t')||'0');
+  if(!isNaN(qT)&&qT>0)seek(qT);else{render(0,story);syncUI();}
+  requestAnimationFrame(frame);
+  // 暴露给外部调试
+  window.__player={seek,get t(){return tCur;}};
+}
+
+window.fmtTime=s=>{const m=String(Math.floor(s/60)).padStart(2,'0'),z=String(Math.floor(s%60)).padStart(2,'0');return `${m}:${z}`;};
+
+</script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>
