@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>002 · 完整 BSD 公式 · 论文讲解</title>
+<style>
+/* 纸上数学纪录片 · 视觉皮肤 */
+:root{
+  --bg:#E5D8BE; --card:#F6EFDF; --ink:#2E2721; --soft:rgba(46,39,33,.62);
+  --line:rgba(46,39,33,.25); --accent:#B5482C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);
+  font-family:Georgia,'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0 0.10 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{color:var(--accent);border-color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 22px 60px}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.masthead h1{font-size:30px;font-weight:900;letter-spacing:2px}
+.masthead h1 em{font-style:normal;color:var(--accent)}
+.masthead .sub{font-size:14px;color:var(--soft);letter-spacing:1px;text-align:right;line-height:1.8}
+.nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;letter-spacing:1.5px;color:var(--soft)}
+.nav a:hover{color:var(--accent);border-color:var(--accent)}
+.nav .cur{color:var(--ink);font-weight:700;border-bottom:1px solid var(--ink)}
+.frame{background:var(--card);border:1px solid var(--line);padding:14px;
+  box-shadow:0 30px 70px -40px rgba(60,45,20,.45)}
+.stage{position:relative}
+canvas{display:block;width:100%;height:auto;background:#F1E8D7}
+.controls{display:flex;align-items:center;gap:16px;padding-top:14px;flex-wrap:wrap}
+.pbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink);
+  transition:transform .15s ease, background .15s ease}
+.pbtn:hover{transform:scale(1.07)}
+.pbtn:active{transform:scale(.96)}
+.pbtn svg{width:18px;height:18px;fill:currentColor}
+.time{font-family:Consolas,Menlo,monospace;font-size:15px;letter-spacing:.5px;flex:none}
+.time.dim{color:var(--soft)}
+.track{position:relative;flex:1;height:34px;cursor:pointer;min-width:220px}
+.track::before{content:'';position:absolute;left:0;right:0;top:15px;height:5px;background:rgba(46,39,33,.16);border-radius:3px}
+.track-fill{position:absolute;left:0;top:15px;height:5px;background:var(--ink);border-radius:3px;width:0%}
+.track-thumb{position:absolute;top:11px;width:13px;height:13px;border-radius:50%;background:var(--card);
+  border:2.5px solid var(--ink);margin-left:-7px;left:0%;transition:transform .12s}
+.track:hover .track-thumb{transform:scale(1.25)}
+.tick{position:absolute;top:9px;width:3px;height:17px;background:rgba(46,39,33,.55);cursor:pointer;border-radius:1px}
+.tick:hover{background:var(--accent)}
+.chap-label{font-size:14px;color:var(--soft);letter-spacing:1.5px;flex:none;min-width:190px;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);padding:22px 26px;margin-top:26px}
+.card h2{font-size:17px;font-weight:900;letter-spacing:3px;margin-bottom:4px}
+.card h2::before{content:'◈ ';color:var(--accent)}
+.card .hint{font-size:13px;color:var(--soft);line-height:1.8;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.row+.row{margin-top:14px}
+.lab{font-size:14px;letter-spacing:2px;color:var(--soft);flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);overflow:hidden}
+.seg button{border:none;background:transparent;color:var(--soft);padding:8px 16px;font-size:13px;
+  letter-spacing:1px;cursor:pointer;font-family:inherit;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--ink);color:var(--card)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 20px;
+  font-size:13px;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.script-list{list-style:none;margin-top:10px}
+.script-list li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:12px 0;
+  border-bottom:1px dashed var(--line);cursor:pointer}
+.script-list li:hover{color:var(--accent)}
+.script-list .ts{font-family:Consolas,Menlo,monospace;font-size:13px;color:var(--soft);padding-top:3px}
+.script-list .zh{font-size:15px;line-height:1.75}
+.script-list .en{font-size:13px;color:var(--soft);line-height:1.65;margin-top:4px;font-family:Georgia,serif}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.meta-item{border:1px solid var(--line);padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--soft)}
+.meta-item b{display:block;color:var(--ink);font-size:14px;letter-spacing:1px;margin-bottom:4px}
+.episode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:20px}
+.ep-card{background:var(--card);border:1px solid var(--line);padding:22px 24px;display:block;
+  box-shadow:0 18px 40px -34px rgba(60,45,20,.5);transition:transform .18s,border-color .18s}
+.ep-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.ep-card .tag{color:var(--accent);font-size:12px;letter-spacing:3px;font-weight:700}
+.ep-card h3{font-size:22px;margin:8px 0 6px;letter-spacing:1px}
+.ep-card .en{color:var(--soft);font-size:13px;letter-spacing:1px;margin-bottom:12px}
+.ep-card p{font-size:14px;line-height:1.8;color:var(--soft)}
+.ep-card .foot{margin-top:14px;font-size:12px;color:var(--soft);letter-spacing:1px;border-top:1px dashed var(--line);padding-top:10px}
+.disclaimer{margin-top:24px;padding:14px 18px;border-left:3px solid var(--accent);background:rgba(181,72,44,.05);
+  font-size:12.5px;line-height:1.9;color:var(--soft)}
+footer{margin-top:26px;font-size:12.5px;color:var(--soft);line-height:2;letter-spacing:.5px}
+kbd{border:1px solid var(--line);padding:1px 7px;font-family:Consolas,Menlo,monospace;font-size:11.5px;background:rgba(46,39,33,.05)}
+@media(max-width:640px){
+  .masthead h1{font-size:23px}
+  .masthead .sub{text-align:left}
+  .chap-label{min-width:0;text-align:left}
+  .script-list li{grid-template-columns:56px 1fr;gap:10px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 002 完整 BSD 公式</h1>
+    <div class="sub">纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 3 分 00 秒</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a class="cur" href="002.html">第 002 期 · 完整 BSD 公式</a>
+    <a href="003.html">第 003 期</a>
+    <a href="004.html">第 004 期</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">03:00</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音，以中英双语字幕作为讲解正文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片内容依据下列一手材料整理；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>主论文 · 精确 BSD 公式</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf" target="_blank" rel="noopener">Exact Birch–Swinnerton-Dyer Formula from Low Selmer Corank ↗</a>
+        <br>2026 年 10 月 7 日 · Theorem 1.1 · §1.3–1.4
+      </div>
+      <div class="meta-item"><b>2-primary 手稿</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/paper.pdf" target="_blank" rel="noopener">The two-primary BSD formula in Selmer corank at most one ↗</a>
+        <br>2026 年 10 月 6 日 · 提供 p = 2 的公式
+      </div>
+      <div class="meta-item"><b>Selmer 逆命题手稿</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-Selmer-converse-for-elliptic-curves-at-every-prime-October-7-2026/main.pdf" target="_blank" rel="noopener">The Selmer converse for elliptic curves at every prime ↗</a>
+        <br>2026 年 10 月 7 日 · 秩相等与 Sha 有限 · 立方和推论
+      </div>
+      <div class="meta-item"><b>目录与形式化状态</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 002 ↗</a>
+        <br>截至当前 formalization.yaml，未见本家族对应的 Lean 声明
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本讲解片仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script>
+/* ============================================================
+   第 002 期 · 完整 BSD 公式（The Full Birch–Swinnerton-Dyer Formula）
+   依据：openai/math · 结果家族 002（三篇手稿）
+     - Exact-Birch-Swinnerton-Dyer-Formula-from-Low-Selmer-Corank-October-7-2026/exact-bsd-low-selmer-corank.pdf
+     - The-two-primary-Birch-Swinnerton-Dyer-formula-in-Selmer-corank-at-most-one-October-6-2026/paper.pdf
+     - The-Selmer-converse-for-elliptic-curves-at-every-prime-October-7-2026/main.pdf
+   ============================================================ */
+window.STORY = {
+  id:'002',
+  duration:180,
+  hudTitle:'论文讲解 · 002',
+  hudEn:'PAPER EXPLAINER · ARITHMETIC GEOMETRY',
+  hudMarks:[[0,'BSD'],[12,'s_q(E)'],[36,'0 or 1'],[60,'1965 — 2026'],[84,'X_p(E)'],[110,'R = Z_p[[t,u]]'],[134,'B/L ∈ R×'],[158,'X_p = 0']],
+  chapters:[
+    {t:0,   tag:'序幕',  roman:'',   title:'',             en:'',                              meta:'',                          line1:''},
+    {t:12,  tag:'第一幕', roman:'I',  title:'BSD 公式',     en:'THE FORMULA',                   meta:'首项系数 = 算术不变量之积',   line1:'秩之外，BSD 还预言了什么'},
+    {t:36,  tag:'第二幕', roman:'II', title:'主定理',       en:'THE MAIN THEOREM',              meta:'s_q(E) ∈ {0, 1}',            line1:'一个素数的余秩，锁定全部'},
+    {t:60,  tag:'第三幕', roman:'III',title:'难点与家族',   en:'WHY IT WAS HARD',               meta:'3 篇手稿 · 分工合作',        line1:'秩与有限性之外，还缺整性'},
+    {t:84,  tag:'第四幕', roman:'IV', title:'算术差异',     en:'THE ARITHMETIC DISCREPANCY',    meta:'X_p = v_p(Q_E) − v_p(#Sha)',  line1:'两条输出，夹出 X_p = 0'},
+    {t:110, tag:'第五幕', roman:'V',  title:'积分模型',     en:'INTEGRAL MODELS & KATO',        meta:'R = Z_p[[t, u₁, …, u_m]]',    line1:'把 Kato 模符号搬进上链图'},
+    {t:134, tag:'第六幕', roman:'VI', title:'配对与 Theta', en:'PAIR COMPARISON & THETA',       meta:'K = Q(√D) · p = w·w̄',        line1:'商成为单位：X_p(E)+X_p(E^D)=0'},
+    {t:158, tag:'尾声',  roman:'VII',title:'结论与推论',   en:'CONCLUSIONS',                   meta:'完整 BSD · 立方和',           line1:'每个素数处都成立'}
+  ],
+  beats:[[1,960,540,48],[12.3,960,540,56],[36.3,960,540,56],[60.3,960,540,48],
+         [84.3,960,540,56],[110.3,960,540,48],[134.3,960,540,48],[158.3,960,540,56]],
+  cues:[
+    {t:0.6,end:5.6,zh:'椭圆曲线 E: y² = x³ + Ax + B 上的有理点构成有限生成群。Birch 与 Swinnerton-Dyer 猜想：它的秩等于 L 函数在中心点 s = 1 的零点阶。',
+     en:'Rational points on an elliptic curve E: y² = x³ + Ax + B form a finitely generated group. Birch and Swinnerton-Dyer conjectured that its rank equals the order of vanishing of the L-function at the center s = 1.'},
+    {t:5.8,end:11.6,zh:'他们还猜首项系数等于一组算术不变量的乘积。六十年来，低秩的秩相等已被证明，首项系数的精确等式却一直卡在整性比较上。',
+     en:'They also conjectured that the leading coefficient equals a product of arithmetic invariants. For six decades the low-rank equality of ranks was settled, but the exact leading-term identity stalled on integral comparisons.'},
+
+    {t:15.8,end:22.2,zh:'先拆公式：左边是 L(E, s) 在 s = 1 的首个非零导数除以 r!；右边是实周期 Ω_E、调节子 Reg_E、Tate–Shafarevich 群阶、全部有限局部因子 c_ℓ(E)，再除以有理挠点群阶的平方。',
+     en:'Unpack the formula: on the left, the first nonzero derivative of L(E, s) at s = 1 divided by r!; on the right, the real period Ω_E, the regulator Reg_E, #Sha(E/Q), all finite local factors c_ℓ(E), divided by #E(Q)_tors².'},
+    {t:22.4,end:28.4,zh:'核心对象是 Selmer 群：对素数 q，满 q 幂 Selmer 群 Sel_{q^∞}(E/Q) 的 Z_q 余秩 s_q(E)，同时度量有理点秩与 Sha 中可被 q 无限整除的部分。',
+     en:'The key object is the Selmer group: for a prime q, the Z_q-corank s_q(E) of the full q-power Selmer group Sel_{q^∞}(E/Q) measures both the Mordell–Weil rank and any infinitely q-divisible part of Sha.'},
+    {t:28.6,end:35.6,zh:'本家族三篇手稿一起证明：只要某个素数 q 的余秩是 0 或 1，完整 BSD 首项公式就成立，且 Sha 有限。不同 q 的余秩可以不同，主论文对每个奇素数 p 独立证整性。',
+     en:'Three manuscripts together prove: whenever some prime q has corank 0 or 1, the full BSD leading-term formula holds and Sha is finite. Coranks at different q may differ; the main paper proves integrality at each odd prime p independently.'},
+
+    {t:39.8,end:45.2,zh:'Theorem 1.1：设 E/Q 为椭圆曲线，q 为任一素数。若 s_q(E) ∈ {0, 1}，则 r(E) = a(E) = s_q(E)，Sha(E/Q) 有限，且首项公式成立。',
+     en:'Theorem 1.1: let E/Q be an elliptic curve and q any prime. If s_q(E) ∈ {0, 1}, then r(E) = a(E) = s_q(E), #Sha(E/Q) < ∞, and the leading-term formula holds.'},
+    {t:45.4,end:50.4,zh:'公式里 r = r(E)：L 的 r 阶导数在 s = 1 的值除以 r!，等于 Ω_E · Reg_E · #Sha · ∏_ℓ c_ℓ(E) / #E(Q)_tors²。',
+     en:'With r = r(E): the r-th derivative of L at s = 1, divided by r!, equals Ω_E · Reg_E · #Sha(E/Q) · ∏_ℓ finite c_ℓ(E) / #E(Q)_tors².'},
+    {t:50.6,end:59.6,zh:'关键是无附加条件：对约化类型、有理挠、同源、复乘、剩余伽罗瓦表示都不设假设；也不预设 Sha 有限或两种秩相等——它们都是定理的结论。',
+     en:'Crucially, no extra hypotheses: none on reduction type, rational torsion, isogenies, complex multiplication, or residual Galois representations; neither Sha finiteness nor rank equality is assumed — both are conclusions.'},
+
+    {t:63.8,end:69.8,zh:'为什么难？模定理给出 L 的延拓；Gross–Zagier 高度公式与 Kolyvagin 的欧拉系统在解析秩 0 或 1 时给出秩相等与 Sha 有限——但它们不识别首项的每个素数赋值。',
+     en:'Why hard? Modularity gives continuation of L; Gross–Zagier and Kolyvagin’s Euler system give rank equality and Sha finiteness in analytic rank 0 or 1 — but they do not identify every prime valuation of the leading term.'},
+    {t:70.0,end:76.2,zh:'Iwasawa 理论能给出整性细化，却长期依赖剩余不可约、普通约化等假设。002 家族三篇分工：10 月 6 日解决 2-primary，10 月 7 日给出任意奇素数 p 的精确公式，另一篇证明每个素数处的 Selmer 逆命题。',
+     en:'Iwasawa theory gives integral refinements but long relied on residual irreducibility or ordinary reduction. Three manuscripts share the work: 6 October settles the 2-primary part, 7 October gives the exact formula at each odd prime p, and another proves the Selmer converse at every prime.'},
+    {t:76.4,end:83.6,zh:'再配合 006 号结果的二次扭转密度定理，就得到每个椭圆曲线的密度 1 二次扭转族上的完整 BSD，秩 0 与 1 各占一半。',
+     en:'Combined with the quadratic-twist density theorem of result 006, this yields full BSD on a density-one quadratic-twist family of every elliptic curve, ranks 0 and 1 each of density one half.'},
+
+    {t:87.8,end:93.8,zh:'证明的起点是「算术差异」：设 r = r(E) = a(E)，令 Q_E 等于 L 首项乘以挠点群阶平方，再除以周期、调节子与全部局部因子之积。',
+     en:'The proof starts from an arithmetic discrepancy: with r = r(E) = a(E), let Q_E be the leading term times torsion squared, divided by period, regulator, and all local factors.'},
+    {t:94.0,end:100.6,zh:'对奇素数 p 定义 X_p(E) = v_p(Q_E) − v_p(#Sha)。目标就是证明 X_p(E) = 0；做法分两步，各给一条输出。',
+     en:'For an odd prime p define X_p(E) = v_p(Q_E) − v_p(#Sha). The goal is X_p(E) = 0, obtained in two steps, each giving one output.'},
+    {t:100.8,end:109.6,zh:'第一步：非复乘且解析秩 ≤ 1 时 X_p(E) ≥ 0——单侧整性，只要求坐标整，不要求是单位。第二步：对合适的虚二次扭转 E^D，X_p(E) + X_p(E^D) = 0，且 a(E)+a(E^D)=1。两条曲线各用一次非负性，即得 X_p(E)=0。',
+     en:'First: for non-CM curves of analytic rank ≤ 1, X_p(E) ≥ 0 — one-sided integrality; the coordinate must be integral, not a unit. Second: for a suitable imaginary quadratic twist E^D, X_p(E) + X_p(E^D) = 0 with a(E)+a(E^D)=1. Applying nonnegativity to both gives X_p(E)=0.'},
+
+    {t:113.8,end:120.2,zh:'第一步怎么证？在 R = Z_p[[t, u₁, …, u_m]] 上构造有限自由的伽罗瓦上链图模型：t 是分圆或反分圆特征变量，u_i 是辅助素数处驯特征的极限。',
+     en:'How is step one proved? Build finite free models of Galois cochain diagrams over R = Z_p[[t, u₁, …, u_m]]: t is a cyclotomic or anticyclotomic character variable, and u_i are limits of tame characters at auxiliary primes.'},
+    {t:120.4,end:126.6,zh:'把 Kato 的模符号构造搬进这些图，用局部条件的互补比较证明归一化行列式坐标是整的；再在秩 0 用模符号、秩 1 用驯高度公式做精确校准。',
+     en:'Transfer Kato’s modular-symbol construction into these diagrams; complementary local-condition comparisons show the normalized determinant coordinate is integral; then calibrate against modular symbols in rank 0 and a tame height formula in rank 1.'},
+    {t:126.8,end:133.8,zh:'于是中心赋值恰等于 X_p(E)，得到单侧不等式。这一步不要求归一化坐标是单位——单位性留给第二步的配对比较。',
+     en:'The central valuation then equals X_p(E), giving the one-sided inequality. This step does not require the normalized coordinate to be a unit — unit-ness is left to the pair comparison in step two.'},
+
+    {t:137.8,end:144.2,zh:'第二步在 K = Q(√D) 上做，p 分裂为 w·w̄。在两个素位分别施以严格（零）与完全（无限制）局部条件，得到行列式级数 L_w、L_w̄；再由有界 CM 测度造出解析级数 B_w、B_w̄。',
+     en:'Step two works over K = Q(√D), where p splits as w·w̄. Imposing strict (zero) and full (unrestricted) local conditions at the two places gives determinant series L_w, L_w̄; bounded CM measures yield analytic series B_w, B_w̄.'},
+    {t:144.4,end:150.4,zh:'需要证明商 U_w = B_w / L_w（及其共轭）属于 R，而且属于单位群 R×。先证整除性：剩余上同调、局部比较与 Weierstrass 除法给出 L_w 整除 B_w；线性无关性给出 p 不整除 B_w。',
+     en:'One must prove U_w = B_w / L_w and its conjugate lie in R, and in fact in the unit group R×. Divisibility first: residual cohomology, local comparisons, and Weierstrass division give L_w | B_w; linear independence gives p ∤ B_w.'},
+    {t:150.6,end:157.6,zh:'其余不可约因子靠 theta 级数排除：在特征零的除子处，theta 到尖点形式的比较造出满足单侧严格条件的非零类，正 Fourier–Jacobi 系数阻止级数消失——商成为单位，得到 X_p(E)+X_p(E^D)=0。',
+     en:'Remaining irreducible factors are removed by theta series: at a characteristic-zero divisor, a theta-to-cusp comparison produces a nonzero class satisfying a one-sided strict condition, and a positive Fourier–Jacobi coefficient keeps the series alive — the quotient is a unit, giving X_p(E)+X_p(E^D)=0.'},
+
+    {t:161.8,end:167.6,zh:'结论：对所有满足 s_q(E) ∈ {0, 1} 的椭圆曲线，完整 BSD 首项公式在每个素数处成立；复乘的解析秩 1 情形由复乘秩 0 的 Burungale–Flach 定理收尾。',
+     en:'Conclusion: for every elliptic curve with s_q(E) ∈ {0, 1}, the full BSD leading-term formula holds at every prime; the CM rank-one case closes using the CM rank-zero theorem of Burungale–Flach.'},
+    {t:167.8,end:173.2,zh:'推论一：每个固定椭圆曲线的密度 1 二次扭转族满足完整 BSD（与 006 合作）。推论二：Selmer 逆命题在 p=3 给出，所有 ℓ ≡ 4, 7, 8 (mod 9) 的素数都是两个有理立方数之和。',
+     en:'Corollary one: a density-one quadratic-twist family of every fixed curve satisfies full BSD (with 006). Corollary two: the Selmer converse at p=3 shows every prime ℓ ≡ 4, 7, 8 (mod 9) is a sum of two rational cubes.'},
+    {t:173.4,end:179.8,zh:'来源：openai/math · 原始研究数据，非同行评议；截至当前 formalization.yaml，本家族尚未列入 Lean 形式化清单。',
+     en:'Source: openai/math · raw research data, not peer-reviewed; as of the current formalization.yaml this family is not yet in the Lean formalization catalogue.'}
+  ],
+  scenes:[
+    /* 序幕 */
+    {t0:0,draw(lt){
+      ctx.save();ctx.globalAlpha=.14*fadeIn(lt,0,.7);
+      ctx.font=`italic 400 300px ${NUMF}`;ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText('BSD',420,540);ctx.restore();
+      txt('论文讲解 · 002',960,286,{size:22,color:C.accent,weight:700,ls:8,align:'center'});
+      line(760,318,1160,318,1,C.ink,.35*fadeIn(lt,.2,.7));
+      titleRise('完整 BSD 公式',960,458,100,lt,.15,{ls:.05});
+      txt2('THE FULL BIRCH–SWINNERTON-DYER FORMULA',960,526,{size:21,color:C.soft,ls:5,align:'center',alpha:fadeIn(lt,.4,.6)});
+      const mp=fadeIn(lt,.8,.6);
+      rect(620,578,680,58,{stroke:C.ink,lw:1.2,alpha:mp});
+      txt2('002 · 数论 · Selmer 余秩 0 与 1 · 2026 年 10 月',960,617,{size:22,align:'center',alpha:mp});
+      txt2('当某个素数的 Selmer 余秩是 0 或 1',960,712,{size:30,color:C.soft,align:'center',alpha:fadeIn(lt,1.2,.6)});
+    }},
+    /* 第一幕 · BSD 公式 */
+    {t0:12,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
+      const cl=lt-3.6;
+      rect(160,170,1600,120,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
+      txt2('L⁽ʳ⁾(E, 1) / r!  =  Ω_E · Reg_E · #Sha(E/Q) · ∏ c_ℓ(E) / #E(Q)²_tors',960,243,
+        {size:35,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.4,.5)});
+      const chips=[
+        ['Ω_E','实周期','E(R) 上 Neron 微分之积分'],
+        ['Reg_E','调节子','有理点高度配对的行列式'],
+        ['#Sha','Tate–Shafarevich 群','局部处处平凡的主齐性空间'],
+        ['c_ℓ(E)','局部因子','导子素位处的分量群指数'],
+        ['#E(Q)_tors','有理挠点','自由部分之外的有限挠子群']
+      ];
+      chips.forEach((c,i)=>{
+        const x=150+i*328,a=fadeIn(cl,.9+i*.22,.5);
+        rect(x,330,300,150,{fill:'rgba(246,239,223,.78)',stroke:C.line,lw:1.2,alpha:a});
+        txt2(c[0],x+20,380,{size:25,weight:700,color:C.accent,alpha:a});
+        txt2(c[1],x+20,416,{size:18,alpha:a});
+        const ls=wrapLines(c[2],260,16);
+        ls.forEach((s,j)=>txt(s,x+20,450+j*22,{size:16,color:C.soft,alpha:a}));
+      });
+      txt2('Selmer 群：0 → E(Q)⊗Q_q/Z_q → Sel_{q^∞}(E/Q) → Sha(E/Q)[q^∞] → 0',960,560,
+        {size:23,weight:700,align:'center',f:NUMF,alpha:fadeIn(cl,2.4,.5)});
+      txt2('其 Z_q-余秩 s_q(E) 同时度量 Mordell–Weil 秩与 Sha 中可被 q 无限整除的部分',960,612,
+        {size:21,color:C.soft,align:'center',alpha:fadeIn(cl,2.7,.5)});
+      txt2('L(E, s) 的对称中心在 s = 1；a(E) = ord L(E, s)，r(E) = rank E(Q)',960,700,
+        {size:21,color:C.soft,align:'center',alpha:fadeIn(cl,3.1,.5)});
+    }},
+    /* 第二幕 · 主定理 */
+    {t0:36,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[2]);return;}
+      const cl=lt-3.6;
+      cardFrame(160,170,1600,250,cl,.3,{accent:true,label:'THEOREM 1.1'});
+      txt2('s_q(E) ∈ {0, 1}',200,286,{size:56,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,.5,.5)});
+      txt2('⇒',760,286,{size:52,weight:900,align:'center',alpha:fadeIn(cl,.8,.5)});
+      txt2('r(E) = a(E) = s_q(E)   ·   #Sha(E/Q) < ∞',860,282,{size:40,weight:700,alpha:fadeIn(cl,1.0,.5)});
+      txt2('L⁽ʳ⁾(E,1)/r! = Ω_E · Reg_E · #Sha(E/Q) · ∏_ℓ c_ℓ(E) / #E(Q)²_tors',200,372,
+        {size:27,align:'left',f:NUMF,alpha:fadeIn(cl,1.4,.5)});
+      txt2('q 为任一素数；一旦成立，对每个素数都成立',200,412,{size:19,color:C.soft,alpha:fadeIn(cl,1.7,.5)});
+      cardFrame(160,450,1600,300,cl,2.0,{label:'NO EXTRA HYPOTHESES'});
+      const tags=['约化类型','有理挠','同源','复乘 CM','剩余伽罗瓦表示'];
+      tags.forEach((tg,i)=>{
+        const x=210+i*298,a=fadeIn(cl,2.3+i*.25,.5);
+        rect(x,520,258,74,{fill:'rgba(241,232,215,.8)',stroke:C.line,lw:1.2,alpha:a});
+        txt2(tg,x+129,566,{size:22,align:'center',alpha:a});
+        line(x+22,556,x+236,556,2,C.accent,.8*fadeIn(cl,3.2+i*.2,.4));
+      });
+      txt2('也不预设 Sha 有限、或解析秩 = 代数秩：它们是结论',960,676,{size:24,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.4,.5)});
+      txt2('对每个奇素数 p 独立证明精确公式 · 2-primary 由 10 月 6 日手稿提供',960,718,{size:19,color:C.soft,align:'center',alpha:fadeIn(cl,3.7,.5)});
+    }},
+    /* 第三幕 · 难点与家族 */
+    {t0:60,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[3]);return;}
+      const cl=lt-3.6;
+      const proto=[
+        ['模定理','L(E,s) 的解析延拓与函数方程'],
+        ['Gross–Zagier + Kolyvagin','秩相等 · Sha 有限（解析秩 ≤ 1）'],
+        ['Iwasawa 理论','整性细化，但常带剩余/普通假设']
+      ];
+      proto.forEach((c,i)=>{
+        const a=fadeIn(cl,.3+i*.4,.5);
+        rect(160,180+i*92,760,74,{fill:'rgba(246,239,223,.8)',stroke:C.line,lw:1.2,alpha:a});
+        rect(160,180+i*92,5,74,{fill:C.ink,alpha:a});
+        txt2(c[0],190,216+i*92,{size:23,weight:700,alpha:a});
+        txt2(c[1],190,244+i*92,{size:16,color:C.soft,alpha:a});
+      });
+      txt2('缺口：首项系数的每个素数赋值',560,474,{size:23,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,1.8,.5)});
+      arrow(950,410,1040,410,cl,2.0,{color:C.accent,lw:3});
+      const fam=[
+        ['10–06','2-primary BSD','Selmer 余秩 ≤ 1 的 2 幂主公式'],
+        ['10–07','Exact BSD · 低余秩','每个奇素数 p 的精确整性比较'],
+        ['10–07','Selmer 逆命题','每个素数 p：秩相等 + Sha 有限']
+      ];
+      fam.forEach((c,i)=>{
+        const a=fadeIn(cl,2.2+i*.35,.5);
+        rect(1080,180+i*92,680,74,{fill:'rgba(246,239,223,.85)',stroke:i===1?C.accent:C.line,lw:i===1?1.8:1.2,alpha:a});
+        txt2(c[0],1100,226+i*92,{size:22,weight:700,color:C.accent,f:MONOF,alpha:a});
+        txt2(c[1],1210,226+i*92,{size:22,weight:700,alpha:a});
+        txt2(c[2],1210,254+i*92,{size:15,color:C.soft,alpha:a});
+      });
+      txt2('+ 006 二次扭转密度定理  ⇒  每个固定曲线的密度 1 扭转族满足完整 BSD（秩 0 / 1 各半）',960,520,
+        {size:22,color:C.accent,weight:700,align:'center',alpha:fadeIn(cl,3.6,.5)});
+    }},
+    /* 第四幕 · 算术差异 */
+    {t0:84,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[4]);return;}
+      const cl=lt-3.6;
+      formulaCard(260,170,1400,130,'Q_E = [L⁽ʳ⁾(E,1)/r!] · #E(Q)²_tors / [Ω_E · Reg_E · ∏ c_ℓ(E)]','r = r(E) = a(E) · 分析侧与算术侧的比值',cl,.3,{mainSize:40});
+      rect(360,330,1200,96,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,1.0,.5)});
+      num('X_p(E) = v_p(Q_E) − v_p(#Sha(E/Q))',960,394,42,{color:C.accent,alpha:fadeIn(cl,1.2,.5)});
+      txt2('目标：对每个奇素数 p 证明 X_p(E) = 0',960,466,{size:24,weight:700,align:'center',alpha:fadeIn(cl,1.6,.5)});
+      cardFrame(160,510,760,210,cl,2.0,{label:'OUTPUT 1 · ONE-SIDED'});
+      txt2('X_p(E) ≥ 0',190,614,{size:40,weight:900,alpha:fadeIn(cl,2.2,.5)});
+      txt2('非复乘且 a(E) ≤ 1 · 只要求归一化坐标整，不要求是单位',190,668,{size:18,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
+      cardFrame(990,510,760,210,cl,2.4,{label:'OUTPUT 2 · PAIR IDENTITY'});
+      txt2('X_p(E) + X_p(E^D) = 0',1020,614,{size:38,weight:900,alpha:fadeIn(cl,2.6,.5)});
+      txt2('合适虚二次扭转 · a(E) + a(E^D) = 1 · 需要商是单位',1020,668,{size:18,color:C.soft,alpha:fadeIn(cl,2.8,.5)});
+      txt2('两条曲线各用一次输出 1  ⇒  X_p(E) = 0',960,752,{size:23,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.3,.5)});
+    }},
+    /* 第五幕 · 积分模型 */
+    {t0:110,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
+      const cl=lt-3.6;
+      rect(360,170,1200,100,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
+      txt2('R = Z_p[[ t, u₁, …, u_m ]]',960,238,{size:44,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.4,.5)});
+      txt2('t：分圆 / 反分圆特征变量   ·   u_i：辅助素数处驯特征的极限',960,304,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
+      const steps=[
+        ['①','有限自由上链图模型','保留 T_pE、局部条件、配对与同伦'],
+        ['②','Kato 模符号 → 行列式坐标','互补局部条件比较 ⇒ 坐标是整的'],
+        ['③','精确校准','秩 0：模符号   ·   秩 1：驯高度公式']
+      ];
+      steps.forEach((s,i)=>{
+        const x=160+i*540,a=fadeIn(cl,1.2+i*.55,.5);
+        rect(x,360,500,160,{fill:'rgba(246,239,223,.82)',stroke:C.line,lw:1.2,alpha:a});
+        rect(x,360,5,160,{fill:C.accent,alpha:a});
+        txt2(s[0],x+24,406,{size:24,color:C.accent,weight:700,alpha:a});
+        txt2(s[1],x+24,448,{size:23,weight:700,alpha:a});
+        const ls=wrapLines(s[2],450,18);
+        ls.forEach((j,ii)=>txt(j,x+24,490+ii*26,{size:18,color:C.soft,alpha:a}));
+      });
+      txt2('中心赋值 = X_p(E)',960,618,{size:40,weight:900,color:C.accent,align:'center',alpha:fadeIn(cl,3.2,.5)});
+      txt2('这一步只给出单侧不等式；不要求坐标为单位的理由就在这里',960,674,{size:21,color:C.soft,align:'center',alpha:fadeIn(cl,3.6,.5)});
+    }},
+    /* 第六幕 · 配对与 Theta */
+    {t0:134,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[6]);return;}
+      const cl=lt-3.6;
+      txt2('K = Q(√D)，p 分裂为 w·w̄',960,182,{size:28,weight:700,align:'center',alpha:fadeIn(cl,.2,.5)});
+      stepCard(160,220,760,190,'①','行列式级数 L_w , L_w̄','在一个素位施严格（零）条件，另一个施完全（无限制）局部条件',cl,.5);
+      stepCard(990,220,760,190,'②','解析级数 B_w , B_w̄','由有界 CM 测度构造；目标：U_w = B_w / L_w ∈ R×',cl,.9,{accent:true});
+      arrow(920,315,990,315,cl,1.3);
+      rect(340,450,1240,100,{fill:'rgba(246,239,223,.9)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,1.8,.5)});
+      num('U_w = B_w / L_w  ∈  R   而且   U_w ∈ R×',960,514,40,{color:C.accent,alpha:fadeIn(cl,2.0,.5)});
+      const tools=[
+        ['剩余上同调','Weierstrass 除法给出 L_w | B_w'],
+        ['线性无关','p ∤ B_w'],
+        ['Theta 级数','特征零除子处造非零类'],
+        ['正 Fourier–Jacobi 系数','阻止 theta 级数消失']
+      ];
+      tools.forEach((c,i)=>{
+        const x=160+i*405,a=fadeIn(cl,2.6+i*.35,.5);
+        rect(x,580,385,136,{fill:'rgba(246,239,223,.8)',stroke:C.line,lw:1.2,alpha:a});
+        txt2(c[0],x+22,622,{size:21,weight:700,color:i===0?C.ink:C.accent,alpha:a});
+        const ls=wrapLines(c[1],340,17);
+        ls.forEach((j,ii)=>txt(j,x+22,660+ii*24,{size:17,color:C.soft,alpha:a}));
+      });
+      txt2('商成为单位  ⇒  X_p(E) + X_p(E^D) = 0',960,764,{size:23,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,4.2,.5)});
+    }},
+    /* 尾声 · 结论与推论 */
+    {t0:158,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[7]);return;}
+      const cl=lt-3.6;
+      rect(240,170,1440,120,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,.3,.5)});
+      txt2('完整 BSD 首项公式，在每个素数处成立',960,248,{size:42,weight:900,color:C.accent,align:'center',alpha:fadeIn(cl,.5,.5)});
+      const cards=[
+        ['推论一','密度 1 二次扭转族','每个固定椭圆曲线 · 与 006 合作 · 秩 0 / 1 各占一半'],
+        ['推论二','立方和问题','Selmer 逆命题 p = 3：ℓ ≡ 4, 7, 8 (mod 9) 的素数 ℓ 都是两个有理立方数之和'],
+        ['边界','CM 与低秩','CM 秩 1 由 Burungale–Flach 秩 0 定理收尾；不属于本范围的曲线仍开放']
+      ];
+      cards.forEach((c,i)=>{
+        const x=160+i*540,a=fadeIn(cl,1.0+i*.5,.5);
+        rect(x,330,510,230,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:a});
+        rect(x,330,5,230,{fill:i===2?C.ink:C.accent,alpha:a});
+        txt2(c[0],x+26,388,{size:22,color:i===2?C.ink:C.accent,weight:700,alpha:a});
+        txt2(c[1],x+26,434,{size:25,weight:700,alpha:a});
+        const ls=wrapLines(c[2],452,18);
+        ls.forEach((j,ii)=>txt(j,x+26,484+ii*28,{size:18,color:C.soft,alpha:a}));
+      });
+      txt2('openai/math · 002 · Exact BSD · Selmer converse · two-primary BSD',960,636,
+        {size:20,color:C.soft,align:'center',ls:1,alpha:fadeIn(cl,3.0,.5)});
+      txt2('截至当前 formalization.yaml，本家族尚未列入 Lean 形式化清单',960,684,
+        {size:19,color:C.soft,align:'center',alpha:fadeIn(cl,3.3,.5)});
+      txt2('原始研究数据 · 非同行评议 · 署名与优先权以数学社群为准',960,748,
+        {size:19,color:C.soft,align:'center',alpha:fadeIn(cl,3.6,.5)});
+    }}
+  ]
+};
+
+</script>
+<script>
+/* ============================================================
+   纸上数学纪录片 · 通用渲染引擎
+   纸面视觉系统 + 确定性 render(t) 时间函数
+   ============================================================ */
+"use strict";
+const W = 1920, H = 1080;
+const C = {
+  paper:'#F1E8D7', paperDeep:'#E4D6BB', paper2:'#EAE0C8',
+  ink:'#2E2721', soft:'rgba(46,39,33,.62)', faint:'rgba(46,39,33,.4)',
+  line:'rgba(46,39,33,.28)', accent:'#B5482C', teal:'#2E5A66', warm:'#C9822F'
+};
+const FONT = `Georgia,'Times New Roman','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif`;
+const NUMF = `Georgia,'Times New Roman',serif`;
+const MONOF = `Consolas,Menlo,'Courier New',monospace`;
+
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,p)=>a+(b-a)*p;
+const mod=(a,b)=>((a%b)+b)%b;
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+const easeOutCubic=p=>1-Math.pow(1-p,3);
+const easeInOutCubic=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const fadeIn=(lt,t0,dur)=>easeOutCubic(clamp((lt-t0)/dur,0,1));
+const segA=(lt,a,b,fi=.45,fo=.3)=>clamp((lt-a)/fi,0,1)*clamp((b-lt)/fo,0,1);
+const cu=(lt,t0,dur,target)=>Math.round(target*easeOutCubic(clamp((lt-t0)/dur,0,1)));
+
+let ctx=null;
+function initEngine(canvas){
+  ctx=canvas.getContext('2d');
+  makeNoise();makeVignette();
+  return ctx;
+}
+function setF(size,weight=400,f=FONT){ctx.font=`${weight} ${size}px ${f}`;}
+function tracked(str,x,y,ls,align='left'){
+  const chars=[...str],ws=chars.map(c=>ctx.measureText(c).width);
+  const total=ws.reduce((s,w)=>s+w,0)+ls*(chars.length-1);
+  let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+  chars.forEach((c,i)=>{ctx.fillText(c,cx,y);cx+=ws[i]+ls;});
+}
+function txt2(str,x,y,o={}){
+  const{size=28,weight=400,color=C.ink,align='left',ls=0,alpha=1,f=FONT}=o;
+  ctx.save();ctx.globalAlpha*=alpha;setF(size,weight,f);
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';
+  if(ls)tracked(str,x,y,ls,align);else ctx.fillText(str,x,y);
+  ctx.restore();
+}
+const txt=(str,x,y,o)=>txt2(str,x,y,o);
+function line(x1,y1,x2,y2,w=1,color=C.ink,alpha=1){
+  ctx.save();ctx.globalAlpha*=alpha;ctx.strokeStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+}
+function circle(x,y,r,o={}){
+  const{fill=null,stroke=null,lw=1,alpha=1}=o;
+  ctx.save();ctx.globalAlpha*=alpha;ctx.beginPath();ctx.arc(x,y,Math.max(0.1,r),0,7);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  ctx.restore();
+}
+function rrPath(x,y,w,h,r){
+  r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function rect(x,y,w,h,o={}){
+  const{fill=null,stroke=null,lw=1,alpha=1,r=0}=o;
+  ctx.save();ctx.globalAlpha*=alpha;rrPath(x,y,w,h,r);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  ctx.restore();
+}
+function num(val,x,y,size,o={}){
+  const{color=C.ink,align='center',weight=900,alpha=1,f=NUMF}=o;
+  ctx.save();ctx.globalAlpha*=alpha;ctx.font=`${weight} ${size}px ${f}`;
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';
+  ctx.fillText(val,x,y);ctx.restore();
+}
+function titleRise(str,x,y,size,lt,t0,o={}){
+  const{align='center',ls=.08,weight=900,color=C.ink,dur=.55,gap=.07}=o;
+  const base=ctx.globalAlpha;
+  const chars=[...str];setF(size,weight);
+  const ws=chars.map(c=>ctx.measureText(c).width);
+  const total=ws.reduce((a,b)=>a+b,0)+ls*size*(chars.length-1);
+  let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+  ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  chars.forEach((c,i)=>{
+    const p=clamp((lt-t0-i*gap)/dur,0,1);
+    if(p>0){const e=easeOutCubic(p);ctx.globalAlpha=base*e;ctx.fillText(c,cx,y+(1-e)*30);}
+    cx+=ws[i]+ls*size;
+  });
+  ctx.globalAlpha=base;
+}
+function block(lt,a,b,fn){
+  const al=segA(lt,a,b,.4,.25);
+  if(al<=0)return;ctx.save();ctx.globalAlpha=al;fn();ctx.restore();
+}
+
+/* ---------- 纸面 / 尘埃 / 暗角 ---------- */
+let noiseCv,vigCv;
+function makeNoise(){
+  noiseCv=document.createElement('canvas');noiseCv.width=noiseCv.height=512;
+  const g=noiseCv.getContext('2d'),id=g.createImageData(512,512);
+  for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;
+    id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}
+  g.putImageData(id,0,0);
+}
+function makeVignette(){
+  vigCv=document.createElement('canvas');vigCv.width=W;vigCv.height=H;
+  const g=vigCv.getContext('2d');
+  const rg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,H*.95);
+  rg.addColorStop(0,'rgba(96,74,44,0)');rg.addColorStop(1,'rgba(96,74,44,0.14)');
+  g.fillStyle=rg;g.fillRect(0,0,W,H);
+}
+function drawPaper(t){
+  ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=.05;
+  const ox=mod(t*7,512),oy=mod(t*3,512);
+  for(let y=-oy;y<H;y+=512)for(let x=-ox;x<W;x+=512)ctx.drawImage(noiseCv,x,y);
+  ctx.restore();ctx.drawImage(vigCv,0,0);
+}
+function drawDust(t){
+  ctx.save();ctx.fillStyle=C.ink;
+  for(let i=0;i<26;i++){
+    const sx=(hash(i*3.7)*1.2-.1)*W,sy=(hash(i*9.1)*1.2-.1)*H;
+    const vx=(hash(i*1.3)-.5)*22,vy=-(4+hash(i*2.9)*14);
+    const x=mod(sx+vx*t,W*1.2)-W*.1,y=mod(sy+vy*t,H*1.2)-H*.1;
+    ctx.globalAlpha=.05+hash(i*4.3)*.09;
+    ctx.beginPath();ctx.arc(x,y,.9+hash(i*6.1)*1.6,0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBeats(t,beats){
+  for(const[bt,bx,by,n]of beats||[]){
+    if(t<bt-.1||t>bt+2.3)continue;
+    for(let i=0;i<n;i++){
+      const r1=hash(i*13.7+bt*31),r2=hash(i*7.1+bt*17),r3=hash(i*3.3+bt*7),
+            r4=hash(i*11.9+bt*3),r5=hash(i*5.7+bt*29);
+      const birth=bt+r1*.16,life=.7+r2*.9,age=t-birth;
+      if(age<0||age>life)continue;
+      const k=age/life,ang=r3*Math.PI*2,d=(90+r4*330)*age*(1-.5*k);
+      const x=bx+Math.cos(ang)*d,y=by+Math.sin(ang)*d-30*k*k;
+      ctx.save();ctx.globalAlpha=Math.pow(1-k,1.7)*.85;
+      ctx.fillStyle=r5>.72?C.accent:C.ink;
+      ctx.beginPath();ctx.arc(x,y,(2+r5*3.4)*(1-.5*k),0,7);ctx.fill();ctx.restore();
+    }
+  }
+}
+function drawSweep(t,times){
+  for(const tc of times){
+    const a=tc-.85,b=tc+.55;
+    if(t<a||t>b)continue;
+    let x0=0,x1=W;
+    if(t<tc)x1=W*easeInOutCubic((t-a)/.85);
+    else x0=W*easeInOutCubic((t-tc)/.55);
+    if(x1<=x0)continue;
+    const ph=tc*7.3;
+    const wob=y=>34*Math.sin(y*.011+ph)+16*Math.sin(y*.037+ph*1.7);
+    ctx.save();ctx.globalAlpha=.97;ctx.fillStyle=C.paperDeep;
+    ctx.beginPath();ctx.moveTo(x0,-10);
+    for(let y=-10;y<=H+10;y+=26)ctx.lineTo(x1+wob(y),y);
+    for(let y=H+10;y>=-10;y-=26)ctx.lineTo(x0-wob(y)*.6,y);
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+}
+function curChapter(t,chapters){
+  let c=chapters[0];for(const ch of chapters)if(t>=ch.t)c=ch;return c;
+}
+function chapLabelOf(ch){return ch.title?`${ch.tag} · ${ch.title}`:ch.tag;}
+function drawHUD(t,story){
+  let a=fadeIn(t,.2,1.6);
+  if(t>story.duration-4)a*=clamp((story.duration-t)/4,0,1);
+  if(a<=.01)return;
+  ctx.save();ctx.globalAlpha=a;
+  line(90,88,W-90,88,1,C.ink,.3);line(90,H-88,W-90,H-88,1,C.ink,.3);
+  txt(story.hudTitle,90,62,{size:24,weight:900});
+  setF(24,900);const hudW=ctx.measureText(story.hudTitle).width;
+  txt2(story.hudEn,90+hudW+28,61,{size:13,color:C.soft,ls:3.5});
+  const mark=story.hudMarks||[];let idx=0;
+  for(let i=0;i<mark.length;i++)if(t>=mark[i][0])idx=i;
+  if(mark.length){
+    const[mt,label]=mark[idx];
+    ctx.save();ctx.beginPath();ctx.rect(W-620,8,530,80);ctx.clip();
+    ctx.font=`900 46px ${NUMF}`;ctx.fillStyle=C.ink;ctx.textAlign='right';ctx.textBaseline='alphabetic';
+    if(idx>0&&t-mt<.5){
+      const p=easeInOutCubic((t-mt)/.5);
+      ctx.globalAlpha=1-p;ctx.fillText(mark[idx-1][1],W-90,66-p*46);
+      ctx.globalAlpha=p;ctx.fillText(label,W-90,110-p*46);
+    }else{ctx.globalAlpha=1;ctx.fillText(label,W-90,66);}
+    ctx.restore();
+  }
+  const ch=curChapter(t,story.chapters);
+  txt(chapLabelOf(ch),90,H-52,{size:21,color:C.soft,ls:2});
+  const mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(Math.floor(t%60)).padStart(2,'0'),
+        ff=String(Math.floor((t%1)*30)).padStart(2,'0');
+  txt2(`${mm}:${ss}:${ff}`,W-90,H-52,{size:20,color:C.soft,align:'right',f:MONOF});
+  ctx.restore();
+}
+
+/* ---------- 中英双语字幕（内嵌于画面，属于影片本身） ---------- */
+function wrapLines(str,maxW,size,weight=400,f=FONT){
+  setF(size,weight,f);
+  const words=str.split(/(\s+)/);
+  const lines=[];let cur='';
+  const flush=()=>{if(cur.trim())lines.push(cur.trim());cur='';};
+  for(let w of words){
+    if(!w)continue;
+    const test=cur+w;
+    if(ctx.measureText(test).width<=maxW){cur=test;continue;}
+    if(cur.trim()){flush();if(/^\s+$/.test(w))continue;}
+    // 单个 token 超宽：逐字切分
+    if(ctx.measureText(w).width>maxW){
+      for(const ch of [...w]){
+        if(ctx.measureText(cur+ch).width>maxW){flush();cur=ch;}
+        else cur+=ch;
+      }
+    }else cur=w.trimStart();
+  }
+  flush();return lines;
+}
+function drawSubtitle(t,story){
+  let cue=null;
+  for(const c of story.cues)if(t>=c.t&&t<c.end)cue=c;
+  if(!cue)return;
+  const mode=window.__subMode||'both';
+  const al=clamp((t-cue.t)/.28,0,1)*clamp((cue.end-t)/.28,0,1);
+  if(al<=.01)return;
+  ctx.save();ctx.globalAlpha=al;
+  rect(90,792,W-180,180,{fill:'rgba(241,232,215,.94)',stroke:C.line,lw:1});
+  rect(90,792,5,180,{fill:C.accent});
+  // 自适应字号：优先单行，过长再降字号，仍过长才换行
+  function fit(str,maxW,sizes,weight){
+    for(const s of sizes){setF(s,weight);if(ctx.measureText(str).width<=maxW)return s;}
+    return sizes[sizes.length-1];
+  }
+  let zs=31,zh=[];
+  if(mode==='both'||mode==='zh'){
+    zs=fit(cue.zh,1660,[31,30,29,28,27,26],600);
+    zh=wrapLines(cue.zh,1660,zs,600);
+  }
+  let es=21,en=[];
+  if(mode==='both'||mode==='en'){
+    es=fit(cue.en,1660,[21,20,19,18],400);
+    en=wrapLines(cue.en,1660,es,400);
+  }
+  const zl=zh.length,el=en.length,zGap=Math.round(zs*1.24),eGap=Math.round(es*1.3);
+  if(zl){
+    const zy=el?(zl>1?838:864):(zl>1?854:884);
+    zh.forEach((s,i)=>txt(s,W/2,zy+i*zGap,{size:zs,weight:600,align:'center'}));
+  }
+  if(el){
+    const ey=zl?838+(zl-1)*zGap+zGap+16:(el>1?862:890);
+    en.forEach((s,i)=>txt(s,W/2,ey+i*eGap,{size:es,color:C.soft,align:'center',f:FONT}));
+  }
+  ctx.restore();
+}
+
+/* ---------- 章节大标题板 ---------- */
+function chapterPlate(lt,ch){
+  const bx=860;
+  ctx.save();ctx.globalAlpha=.15*fadeIn(lt,.1,1);
+  ctx.font=`400 400px ${NUMF}`;ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.strokeText(ch.roman,400,520);
+  ctx.restore();
+  txt(ch.tag,bx,300,{size:22,color:C.accent,weight:700,ls:7});
+  const lp=fadeIn(lt,.55,.8);
+  if(lp>0)line(bx,326,bx+300*easeOutCubic(lp),326,1,C.ink,.35);
+  titleRise(ch.title,bx,456,100,lt,.35,{align:'left',ls:.05});
+  txt2(ch.en,bx,516,{size:22,color:C.soft,ls:6});
+  const mp=fadeIn(lt,1.05,.6);
+  if(mp>0&&ch.meta){
+    ctx.save();ctx.globalAlpha=mp;setF(24);
+    const w=ctx.measureText(ch.meta).width+64;
+    rrPath(bx,550,w,56,4);ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.stroke();
+    ctx.restore();
+    txt2(ch.meta,bx+32,588,{size:24,alpha:mp});
+  }
+  const l2=fadeIn(lt,1.5,.7);
+  if(l2>0&&ch.line1)txt2(ch.line1,bx,672,{size:30,color:C.soft,alpha:l2});
+}
+
+/* ---------- 数学讲解专用图形组件 ---------- */
+function cardFrame(x,y,w,h,lt,t0,{accent=false,label=''}={}){
+  const a=fadeIn(lt,t0,.5);
+  if(a<=0)return;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.75)',stroke:C.line,lw:1.2,alpha:a});
+  if(accent)rect(x,y,5,h,{fill:C.accent,alpha:a});
+  if(label)txt2(label,x+26,y+42,{size:18,color:C.accent,weight:700,ls:3,alpha:a});
+}
+/* 复平面临界带：0 ≤ Re s ≤ 1 */
+function drawStrip(lt,{x=340,y=180,w=1240,h=540,boundary=null,boundaryLabel=null,showRH=true,showZeros=true,
+                      regionTop=null,regionLabel='',title=''}={}){
+  const a=fadeIn(lt,.2,.6);
+  ctx.save();ctx.globalAlpha=a;
+  const sx=v=>x+v*w, sy=v=>y+v*h;
+  rect(x,y,w,h,{fill:'rgba(228,214,187,.45)',stroke:C.line,lw:1.2});
+  // 带内浅色分区
+  rect(sx(.5),y,w*.5,h,{fill:'rgba(241,232,215,.6)'});
+  if(regionTop!==null){
+    const rw=(1-regionTop)*w;
+    rect(sx(regionTop),y,rw,h,{fill:'rgba(181,72,44,.09)'});
+    const p=fadeIn(lt,1.5,.7);
+    line(sx(regionTop),y,sx(regionTop),y+h*p,3,C.accent,p);
+    txt2(regionLabel||`Re s > ${regionTop}`,sx(1)-12,y+38,{size:17,color:C.accent,weight:700,align:'right',alpha:p});
+  }
+  if(boundary!==null){
+    const p=fadeIn(lt,1.2,.7);
+    line(sx(boundary),y,sx(boundary),y+h*p,2.5,C.accent,p);
+    txt2(`Re s = ${boundaryLabel||boundary}`,sx(boundary)-14,y+h-18,{size:22,color:C.accent,align:'right',weight:700,alpha:p});
+  }
+  if(showRH){
+    ctx.save();ctx.setLineDash([10,10]);
+    line(sx(.5),y,sx(.5),y+h,1.6,C.teal,.85);ctx.restore();
+    txt2('RH  Re s = 1/2',sx(.5)+14,y+38,{size:20,color:C.teal,weight:700});
+  }
+  line(sx(1),y,sx(1),y+h,2.2,C.ink,.75);
+  if(regionTop===null)txt2('Re s = 1',sx(1)-14,y+38,{size:20,align:'right',weight:700});
+  txt2('0',sx(0),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('1/2',sx(.5),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('1',sx(1),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('Im s ↑',x-22,y+34,{size:18,color:C.soft,align:'right'});
+  // 极点 s = 1
+  circle(sx(1),y+h*.5,7,{fill:C.ink,alpha:.8});
+  txt2('s = 1 极点',sx(1)-18,y+h*.5+30,{size:17,color:C.soft,align:'right'});
+  if(showZeros){
+    for(let i=0;i<20;i++){
+      const zx=.52+hash(i*3.1)*.46, zy=.12+hash(i*7.7)*.78;
+      const forbidden=boundary!==null&&zx>boundary;
+      const p=fadeIn(lt,1.8+i*.04,.45);
+      ctx.save();ctx.globalAlpha=a*p*(forbidden?.12:.65);
+      circle(sx(zx),sy(zy),5,{fill:forbidden?C.accent:C.ink});
+      ctx.restore();
+    }
+  }
+  if(title)txt2(title,x,y-28,{size:24,weight:700,ls:2});
+  ctx.restore();
+}
+/* 公式卡 */
+function formulaCard(x,y,w,h,main,sub,lt,t0,{accent=false,mainSize=64}={}){
+  const a=fadeIn(lt,t0,.6);
+  if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.9)',stroke:accent?C.accent:C.line,lw:accent?1.8:1.2});
+  if(accent)rect(x,y,w,5,{fill:C.accent});
+  num(main,x+w/2,y+h*.55,mainSize,{color:accent?C.accent:C.ink});
+  if(sub)txt2(sub,x+w/2,y+h-28,{size:20,color:C.soft,align:'center',ls:1});
+  ctx.restore();
+}
+/* 步骤卡 + 连线 */
+function stepCard(x,y,w,h,numStr,title,body,lt,t0,{accent=false}={}){
+  const a=fadeIn(lt,t0,.55);
+  if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.82)',stroke:C.line,lw:1.2});
+  rect(x,y,4,h,{fill:accent?C.accent:C.ink});
+  txt2(numStr,x+22,y+44,{size:22,color:C.accent,weight:700,f:NUMF});
+  txt2(title,x+22,y+84,{size:27,weight:700});
+  if(body){
+    const ls=wrapLines(body,w-44,20,400);
+    ls.forEach((s,i)=>txt(s,x+22,y+126+i*30,{size:20,color:C.soft}));
+  }
+  ctx.restore();
+}
+/* 箭头 */
+function arrow(x1,y1,x2,y2,lt,t0,{color=C.ink,lw=2}={}){
+  const p=fadeIn(lt,t0,.5);
+  if(p<=0)return;
+  const ex=lerp(x1,x2,p),ey=lerp(y1,y2,p);
+  ctx.save();ctx.globalAlpha=p;
+  line(x1,y1,ex,ey,lw,color,.8);
+  const ang=Math.atan2(y2-y1,x2-x1);
+  line(ex,ey,ex-14*Math.cos(ang-.45),ey-14*Math.sin(ang-.45),lw,color,.8);
+  line(ex,ey,ex-14*Math.cos(ang+.45),ey-14*Math.sin(ang+.45),lw,color,.8);
+  ctx.restore();
+}
+
+/* ---------- 总渲染入口 ---------- */
+function render(t,story){
+  t=clamp(t,0,story.duration);
+  drawPaper(t);drawDust(t);drawBeats(t,story.beats);
+  let sc=story.scenes[0];
+  for(const s of story.scenes)if(t>=s.t0)sc=s;
+  sc.draw(t-sc.t0,t);
+  drawSweep(t,story.chapters.slice(1).map(c=>c.t));
+  drawHUD(t,story);
+  drawSubtitle(t,story);
+}
+
+</script>
+<script>
+/* ============================================================
+   通用播放器 UI · 章节刻度 / 双语字幕切换 / 讲稿跳转
+   ============================================================ */
+"use strict";
+function mountPlayer(story){
+  const cv=document.getElementById('cv');
+  initEngine(cv);
+  const btnPlay=document.getElementById('btnPlay'),
+        icoPlay=document.getElementById('icoPlay'),icoPause=document.getElementById('icoPause'),
+        timeLabel=document.getElementById('timeLabel'),track=document.getElementById('track'),
+        trackFill=document.getElementById('trackFill'),trackThumb=document.getElementById('trackThumb'),
+        chapLabel=document.getElementById('chapLabel');
+  const D=story.duration;
+  document.getElementById('totalTime').textContent=fmtTime(D);
+  let tCur=0,playing=false,seeking=false,lastTs=performance.now();
+  function fmtTime(s){const m=String(Math.floor(s/60)).padStart(2,'0'),z=String(Math.floor(s%60)).padStart(2,'0');return `${m}:${z}`;}
+  function setPlaying(p){
+    playing=p;
+    icoPlay.style.display=p?'none':'block';
+    icoPause.style.display=p?'block':'none';
+  }
+  function syncUI(){
+    const p=tCur/D*100;
+    trackFill.style.width=p+'%';trackThumb.style.left=p+'%';
+    timeLabel.textContent=fmtTime(tCur);
+    chapLabel.textContent=chapLabelOf(curChapter(tCur,story.chapters));
+  }
+  function seek(v){tCur=clamp(v,0,D);render(tCur,story);syncUI();}
+  function frame(ts){
+    if(playing){
+      tCur+=Math.min(.05,(ts-lastTs)/1000);
+      if(tCur>=D){tCur=D;setPlaying(false);}
+      render(tCur,story);syncUI();
+    }
+    lastTs=ts;requestAnimationFrame(frame);
+  }
+  btnPlay.addEventListener('click',()=>{if(tCur>=D)tCur=0;setPlaying(!playing);});
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space'){e.preventDefault();if(tCur>=D)tCur=0;setPlaying(!playing);}
+    if(e.code==='ArrowLeft')seek(tCur-5);
+    if(e.code==='ArrowRight')seek(tCur+5);
+  });
+  function seekFromEvent(e){
+    const r=track.getBoundingClientRect();
+    seek(clamp((e.clientX-r.left)/r.width,0,1)*D);
+  }
+  track.addEventListener('pointerdown',e=>{seeking=true;track.setPointerCapture(e.pointerId);seekFromEvent(e);});
+  track.addEventListener('pointermove',e=>{if(seeking)seekFromEvent(e);});
+  track.addEventListener('pointerup',()=>seeking=false);
+  story.chapters.forEach(ch=>{
+    const tick=document.createElement('div');
+    tick.className='tick';tick.style.left=(ch.t/D*100)+'%';
+    tick.title=chapLabelOf(ch);
+    tick.addEventListener('pointerdown',e=>{e.stopPropagation();seek(ch.t+.01);});
+    track.appendChild(tick);
+  });
+  // 字幕模式
+  const seg=document.getElementById('segSub');
+  if(seg){
+    seg.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');window.__subMode=b.dataset.v;render(tCur,story);
+    });
+  }
+  // 讲稿列表
+  const list=document.getElementById('scriptList');
+  if(list){
+    story.cues.forEach(c=>{
+      const li=document.createElement('li');li.dataset.t=c.t;
+      li.innerHTML=`<span class="ts">${fmtTime(c.t)}</span><div><div class="zh"></div><div class="en"></div></div>`;
+      li.querySelector('.zh').textContent=c.zh;
+      li.querySelector('.en').textContent=c.en;
+      li.addEventListener('click',()=>{seek(c.t+.01);window.scrollTo({top:0,behavior:'smooth'});});
+      list.appendChild(li);
+    });
+  }
+  // 章节目录
+  const chList=document.getElementById('chapterList');
+  if(chList){
+    story.chapters.forEach(ch=>{
+      const li=document.createElement('li');li.dataset.t=ch.t;
+      li.innerHTML=`<span class="ts">${fmtTime(ch.t)}</span><div><div class="zh"></div><div class="en"></div></div>`;
+      li.querySelector('.zh').textContent=`${ch.tag} · ${ch.title}`;
+      li.querySelector('.en').textContent=`${ch.en} — ${ch.meta||''}`;
+      li.addEventListener('click',()=>{seek(ch.t+.01);window.scrollTo({top:0,behavior:'smooth'});});
+      chList.appendChild(li);
+    });
+  }
+  const qT=parseFloat(new URLSearchParams(location.search).get('t')||'0');
+  if(!isNaN(qT)&&qT>0)seek(qT);else{render(0,story);syncUI();}
+  requestAnimationFrame(frame);
+  // 暴露给外部调试
+  window.__player={seek,get t(){return tCur;}};
+}
+
+window.fmtTime=s=>{const m=String(Math.floor(s/60)).padStart(2,'0'),z=String(Math.floor(s%60)).padStart(2,'0');return `${m}:${z}`;};
+
+</script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>
