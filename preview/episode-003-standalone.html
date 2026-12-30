@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>003 · 准黎曼猜想 · 论文讲解</title>
+<style>
+/* 纸上数学纪录片 · 视觉皮肤（承袭 F:/Video/1.html） */
+:root{
+  --bg:#E5D8BE; --card:#F6EFDF; --ink:#2E2721; --soft:rgba(46,39,33,.62);
+  --line:rgba(46,39,33,.25); --accent:#B5482C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);
+  font-family:Georgia,'Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif;}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.55;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.15 0 0 0 0 0.10 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");}
+a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+a:hover{color:var(--accent);border-color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:34px 22px 60px}
+.masthead{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.masthead h1{font-size:30px;font-weight:900;letter-spacing:2px}
+.masthead h1 em{font-style:normal;color:var(--accent)}
+.masthead .sub{font-size:14px;color:var(--soft);letter-spacing:1px;text-align:right;line-height:1.8}
+.nav{display:flex;gap:22px;flex-wrap:wrap;margin-bottom:18px;font-size:14px;letter-spacing:1.5px;color:var(--soft)}
+.nav a:hover{color:var(--accent);border-color:var(--accent)}
+.nav .cur{color:var(--ink);font-weight:700;border-bottom:1px solid var(--ink)}
+.frame{background:var(--card);border:1px solid var(--line);padding:14px;
+  box-shadow:0 30px 70px -40px rgba(60,45,20,.45)}
+.stage{position:relative}
+canvas{display:block;width:100%;height:auto;background:#F1E8D7}
+.controls{display:flex;align-items:center;gap:16px;padding-top:14px;flex-wrap:wrap}
+.pbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink);
+  transition:transform .15s ease, background .15s ease}
+.pbtn:hover{transform:scale(1.07)}
+.pbtn:active{transform:scale(.96)}
+.pbtn svg{width:18px;height:18px;fill:currentColor}
+.time{font-family:Consolas,Menlo,monospace;font-size:15px;letter-spacing:.5px;flex:none}
+.time.dim{color:var(--soft)}
+.track{position:relative;flex:1;height:34px;cursor:pointer;min-width:220px}
+.track::before{content:'';position:absolute;left:0;right:0;top:15px;height:5px;background:rgba(46,39,33,.16);border-radius:3px}
+.track-fill{position:absolute;left:0;top:15px;height:5px;background:var(--ink);border-radius:3px;width:0%}
+.track-thumb{position:absolute;top:11px;width:13px;height:13px;border-radius:50%;background:var(--card);
+  border:2.5px solid var(--ink);margin-left:-7px;left:0%;transition:transform .12s}
+.track:hover .track-thumb{transform:scale(1.25)}
+.tick{position:absolute;top:9px;width:3px;height:17px;background:rgba(46,39,33,.55);cursor:pointer;border-radius:1px}
+.tick:hover{background:var(--accent)}
+.chap-label{font-size:14px;color:var(--soft);letter-spacing:1.5px;flex:none;min-width:190px;text-align:right}
+.card{background:var(--card);border:1px solid var(--line);padding:22px 26px;margin-top:26px}
+.card h2{font-size:17px;font-weight:900;letter-spacing:3px;margin-bottom:4px}
+.card h2::before{content:'◈ ';color:var(--accent)}
+.card .hint{font-size:13px;color:var(--soft);line-height:1.8;margin-bottom:16px}
+.row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.row+.row{margin-top:14px}
+.lab{font-size:14px;letter-spacing:2px;color:var(--soft);flex:none}
+.seg{display:inline-flex;border:1px solid var(--line);overflow:hidden}
+.seg button{border:none;background:transparent;color:var(--soft);padding:8px 16px;font-size:13px;
+  letter-spacing:1px;cursor:pointer;font-family:inherit;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:none}
+.seg button.on{background:var(--ink);color:var(--card)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 20px;
+  font-size:13px;letter-spacing:2px;cursor:pointer;font-family:inherit}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.script-list{list-style:none;margin-top:10px}
+.script-list li{display:grid;grid-template-columns:70px 1fr;gap:16px;padding:12px 0;
+  border-bottom:1px dashed var(--line);cursor:pointer}
+.script-list li:hover{color:var(--accent)}
+.script-list .ts{font-family:Consolas,Menlo,monospace;font-size:13px;color:var(--soft);padding-top:3px}
+.script-list .zh{font-size:15px;line-height:1.75}
+.script-list .en{font-size:13px;color:var(--soft);line-height:1.65;margin-top:4px;font-family:Georgia,serif}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
+.meta-item{border:1px solid var(--line);padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--soft)}
+.meta-item b{display:block;color:var(--ink);font-size:14px;letter-spacing:1px;margin-bottom:4px}
+.episode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;margin-top:20px}
+.ep-card{background:var(--card);border:1px solid var(--line);padding:22px 24px;display:block;
+  box-shadow:0 18px 40px -34px rgba(60,45,20,.5);transition:transform .18s,border-color .18s}
+.ep-card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.ep-card .tag{color:var(--accent);font-size:12px;letter-spacing:3px;font-weight:700}
+.ep-card h3{font-size:22px;margin:8px 0 6px;letter-spacing:1px}
+.ep-card .en{color:var(--soft);font-size:13px;letter-spacing:1px;margin-bottom:12px}
+.ep-card p{font-size:14px;line-height:1.8;color:var(--soft)}
+.ep-card .foot{margin-top:14px;font-size:12px;color:var(--soft);letter-spacing:1px;border-top:1px dashed var(--line);padding-top:10px}
+.disclaimer{margin-top:24px;padding:14px 18px;border-left:3px solid var(--accent);background:rgba(181,72,44,.05);
+  font-size:12.5px;line-height:1.9;color:var(--soft)}
+footer{margin-top:26px;font-size:12.5px;color:var(--soft);line-height:2;letter-spacing:.5px}
+kbd{border:1px solid var(--line);padding:1px 7px;font-family:Consolas,Menlo,monospace;font-size:11.5px;background:rgba(46,39,33,.05)}
+@media(max-width:640px){
+  .masthead h1{font-size:23px}
+  .masthead .sub{text-align:left}
+  .chap-label{min-width:0;text-align:left}
+  .script-list li{grid-template-columns:56px 1fr;gap:10px}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 003 准黎曼猜想</h1>
+    <div class="sub">纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 3 分 00 秒</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a class="cur" href="003.html">第 003 期 · 准黎曼猜想</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">03:00</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音，以中英双语字幕作为讲解正文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片内容依据下列一手材料整理；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>主论文 · 7/8 半平面</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf" target="_blank" rel="noopener">The Quasi-Riemann Hypothesis: A Zero-Free Half-Plane Re s &gt; 7/8 ↗</a>
+        <br>2026 年 9 月 30 日 · Theorem 1.1
+      </div>
+      <div class="meta-item"><b>伴随手稿 · 11/12 另证</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-Quasi-Riemann-Hypothesis-October-5-2026/paper2.pdf" target="_blank" rel="noopener">The Quasi-Riemann Hypothesis (alternate 11/12 proof) ↗</a>
+        <br>2026 年 10 月 5 日 · 有人工协助
+      </div>
+      <div class="meta-item"><b>目录与 Lean 形式化</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 003 ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/docs/003.md" target="_blank" rel="noopener">Lean 文档 ↗</a>
+        <br>声明：OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re 等
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本讲解片仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。<br>
+    视觉风格承袭《计算简史 · 从 ENIAC 到 Exascale》（F:/Video/1.html）。
+  </footer>
+</div>
+<script>
+/* ============================================================
+   第 003 期 · 准黎曼猜想（The Quasi-Riemann Hypothesis）
+   分镜脚本：每期只需替换本文件，复用 engine.js + player.js
+   依据：openai/math · The-Quasi-Riemann-Hypothesis-September-30-2026/paper.pdf
+   ============================================================ */
+window.STORY = {
+  id:'003',
+  duration:180,
+  hudTitle:'论文讲解 · 003',
+  hudEn:'PAPER EXPLAINER · NUMBER THEORY',
+  hudMarks:[[0,'1896'],[12,'1859 — 2026'],[32,'7/8'],[54,'β*'],[78,'c n³'],[102,'11/12'],[126,'7/8'],[152,'OPEN']],
+  chapters:[
+    {t:0,   tag:'序幕',  roman:'',   title:'',            en:'',                          meta:'',                   line1:''},
+    {t:12,  tag:'第一幕', roman:'I',  title:'问题从何而来', en:'THE QUESTION',              meta:'1859 — 2026 · 临界带', line1:'为什么需要一条统一的零点禁区'},
+    {t:32,  tag:'第二幕', roman:'II', title:'主定理',       en:'THE MAIN THEOREM',          meta:'Theorem 1.1 · Re s > 7/8', line1:'一整条固定半平面，被清空'},
+    {t:54,  tag:'第三幕', roman:'III',title:'共同原理',     en:'COMMON CONTINUATION',       meta:'Section 2 · 幂次节省', line1:'两个阶段共用的判别准则'},
+    {t:78,  tag:'第四幕', roman:'IV', title:'完整三次和',   en:'COMPLETED CUBIC SUM',       meta:'F = Q(√−3) · c n³',   line1:'两种精确表示，一个零点探测器'},
+    {t:102, tag:'第五幕', roman:'V',  title:'第一阶段',     en:'PART I · ELEVEN TWELFTHS',  meta:'Re s > 11/12',       line1:'平衡的尺度，首次固定半平面'},
+    {t:126, tag:'第六幕', roman:'VI', title:'第二阶段',     en:'PART II · SEVEN EIGHTHS',   meta:'Re s > 7/8',         line1:'素数补偿与两条矩估计'},
+    {t:152, tag:'尾声',  roman:'VII',title:'意义与边界',   en:'EPILOGUE',                  meta:'统一排除 · 仍未终结', line1:'它证明了什么，又没有证明什么'}
+  ],
+  beats:[[1,960,540,48],[12.3,960,540,56],[32.3,960,540,56],[54.3,960,540,48],
+         [78.3,960,540,48],[102.3,960,540,48],[126.3,960,540,56],[152.3,960,540,48]],
+  cues:[
+    {t:0.7,end:5.6,zh:'1896 年，Hadamard 与 de la Vallée Poussin 证明 ζ(s) 在 Re s = 1 上无零点，由此得到素数定理。',
+     en:'In 1896, Hadamard and de la Vallée Poussin proved ζ(s) ≠ 0 on Re s = 1, yielding the prime number theorem.'},
+    {t:5.8,end:11.6,zh:'但此后一百多年，没人能证明：在 1 的左侧，存在一条对所有高度统一成立的零点禁区。',
+     en:'For over a century, no one could exclude a fixed half-plane to the left of Re s = 1, uniformly at all heights.'},
+
+    {t:15.8,end:20.8,zh:'黎曼猜想说：ζ(s) 的非平凡零点全在 Re s = 1/2 上。它至今仍未解决。',
+     en:'The Riemann Hypothesis puts all nontrivial zeros on Re s = 1/2. It remains open.'},
+    {t:21.0,end:26.0,zh:'经典的无零点区域会随着导子与高度升高而贴近 Re s = 1，还可能允许一个例外实零点。',
+     en:'Classical zero-free regions shrink toward Re s = 1 as conductor or height grows, and may allow an exceptional real zero.'},
+    {t:26.2,end:31.6,zh:'准黎曼猜只想问一件更弱的事：是否存在某个 σ₀ < 1，使 ζ(s) 在 Re s > σ₀ 内没有零点？',
+     en:'The quasi-Riemann hypothesis asks something weaker: is there σ₀ < 1 with ζ(s) ≠ 0 for Re s > σ₀?'},
+
+    {t:35.8,end:40.6,zh:'这篇手稿给出肯定答案：σ₀ 可以取 7/8。',
+     en:'This manuscript answers yes: one may take σ₀ = 7/8.'},
+    {t:40.8,end:48.0,zh:'Theorem 1.1：Q(√−3) 上所有有限阶 Hecke L 函数、以及所有 Dirichlet L 函数（含 ζ），在 Re s > 7/8 无零点；主特征在 s = 1 的极点除外。',
+     en:'Theorem 1.1: every finite-order Hecke L-function over Q(√−3) and every Dirichlet L-function, including ζ, is zero-free for Re s > 7/8, apart from the principal pole at s = 1.'},
+    {t:48.2,end:53.6,zh:'注意边界：Re s = 7/8 不含在内；(7/8, 1) 中的例外实零点被排除；但黎曼猜想所要求的 1/2 仍远未触及。',
+     en:'The boundary Re s = 7/8 is excluded; exceptional real zeros in (7/8, 1) are ruled out; RH at Re s = 1/2 is still far away.'},
+
+    {t:57.8,end:63.8,zh:'设 β* 是 Re s ≥ 1/2 中所有 Hecke 特征零点实部的上确界。若 β* > σ₀，就要把目标函数 1/L(s, η) 统一向左延拓过一段正距离。',
+     en:'Let β* be the supremum of real parts of Hecke-character zeros in Re s ≥ 1/2. If β* > σ₀, every target 1/L(s, η) must continue left of β* by a uniform positive distance.'},
+    {t:64.0,end:70.0,zh:'第 2 节给出判别准则：比较一个归一化特征和，与一个含 1/L_F(s, η) 的 Mellin 积分；两者只需幂次节省的差。',
+     en:'Section 2 compares a normalized character sum with a Mellin integral containing 1/L_F(s, η), requiring only a power saving in their difference.'},
+    {t:70.2,end:77.6,zh:'两个阶段共用这条原理，但取不同的仿射幂：第一阶段 C_I(s) = s − 2/3，第二阶段 C_II(s) = s − 11/16。指数余量必须与目标特征无关。',
+     en:'Both stages share this principle with different affine powers: C_I(s) = s − 2/3 and C_II(s) = s − 11/16. The exponent margins must be independent of η.'},
+
+    {t:81.8,end:88.0,zh:'取 F = Q(√−3)，整数环 O。证明使用六次剩余特征，并把三次 theta 系数的指标补全为 c n³，保留完整的立方因子 n³。',
+     en:'For F = Q(√−3) with ring of integers O, sextic residue characters complete cubic theta coefficients to indices c n³, keeping the full cubic factor n³.'},
+    {t:88.2,end:94.2,zh:'这个完整和恰有两种表示：反射变换处理 theta 系数并保留特征的零值；Poisson 求和把非零频率变成 u a⁶，其中 u 无六次因子。',
+     en:'The completed sum has two exact representations: reflection transforms theta coefficients while retaining character zeros; Poisson summation yields frequencies u a⁶ with u sixth-power-free.'},
+    {t:94.4,end:101.6,zh:'最关键的一行是 u = 1：对应的 Hecke L 函数商中，正好出现目标函数的倒数 1/L_F(s, η)——这就是零点探测器。',
+     en:'For the principal row u = 1, the quotient of Hecke L-functions contains precisely 1/L_F(s, η) — the zero detector.'},
+
+    {t:105.8,end:112.0,zh:'第一阶段两个平均尺度都取 Z^{1/2}。反射侧用二次大筛法、平面可加大筛法与 Cauchy–Schwarz 得到低估计。',
+     en:'In Part I both averaging scales are Z^{1/2}. The reflected side yields the low estimate via quadratic and planar additive large sieves with Cauchy–Schwarz.'},
+    {t:112.2,end:118.6,zh:'Poisson 侧：若某行对应的有限特征族在探测底线上方有零点，零点探测器就给出两个大的 Dirichlet 多项式，再用六次大筛法限制这类行的数量。',
+     en:'On the Poisson side, any row whose finite character family has a zero above the detector floor produces two large Dirichlet polynomials; a sextic large sieve bounds such rows.'},
+    {t:118.8,end:125.6,zh:'主行单独处理，其留数给出目标 Mellin 积分的非零常数倍。于是先证出固定半平面 Re s > 11/12。',
+     en:'The principal row is treated separately and gives a nonzero scalar multiple of the target Mellin integral. This first establishes the fixed half-plane Re s > 11/12.'},
+
+    {t:129.8,end:136.0,zh:'第二阶段不改变支撑与算术恒等式，而是引入素数补偿，消去一个多余的 Euler 因子，并把两个平均尺度改为不对称。',
+     en:'Part II keeps the support and arithmetic identities, but adds prime compensation to cancel an unwanted Euler factor and makes the two scales asymmetric.'},
+    {t:136.2,end:142.6,zh:'高估计现在需要用到零点探测器提供的两个多项式：带理想 Möbius 系数的逆多项式，以及不带系数的普通多项式。',
+     en:'The high estimate now uses both polynomials from the detector: an inverse polynomial with ideal Möbius coefficients and a plain polynomial without them.'},
+    {t:142.8,end:151.6,zh:'两条矩估计分别需要独立归纳：带素因子的二阶矩、短素因子的四阶矩。最终把边界从 11/12 推到 7/8。',
+     en:'Two separate inductions bound the second and fourth moments with prime factors, pushing the boundary from 11/12 to 7/8.'},
+
+    {t:155.8,end:162.0,zh:'为什么重要：这是对全部高度与导子统一成立的排除，直接排除了 Landau–Siegel 例外实零点，并影响算术级数中的素数分布。',
+     en:'Why it matters: the exclusion is uniform in height and conductor, ruling out Landau–Siegel exceptional zeros and bearing on primes in arithmetic progressions.'},
+    {t:162.2,end:168.0,zh:'同一家族还有一篇 11/12 的替代证明（有人工协助），以及关于一致排除 Landau–Siegel 零点的伴随手稿。',
+     en:'The family also contains an alternate, human-assisted proof of the 11/12 half-plane and a companion manuscript on uniform exclusion of Landau–Siegel zeros.'},
+    {t:168.2,end:175.2,zh:'这篇 7/8 结果已有 Lean 形式化，覆盖 ζ、Dirichlet L 函数与 Hecke 族；但黎曼猜想本身依然开放。',
+     en:'The 7/8 result has Lean formalizations for ζ, Dirichlet L-functions, and the Hecke family; the Riemann Hypothesis itself remains open.'},
+    {t:175.4,end:179.8,zh:'来源：openai/math · 原始研究数据，未经同行评议。署名与优先权以数学社群为准。',
+     en:'Source: openai/math · raw research data, not peer-reviewed. Credit and precedence are deferred to the mathematical community.'}
+  ],
+  scenes:[
+    /* 序幕 */
+    {t0:0,draw(lt){
+      ctx.save();ctx.globalAlpha=.16*fadeIn(lt,0,.7);
+      ctx.font=`400 420px ${NUMF}`;ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;
+      ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText('7/8',420,540);ctx.restore();
+      txt('论文讲解 · 003',960,286,{size:22,color:C.accent,weight:700,ls:8,align:'center'});
+      const p=fadeIn(lt,.2,.7);
+      line(760,318,1160,318,1,C.ink,.35*p);
+      titleRise('准黎曼猜想',960,460,104,lt,.15,{ls:.06});
+      txt2('THE QUASI-RIEMANN HYPOTHESIS',960,528,{size:24,color:C.soft,ls:6,align:'center',alpha:fadeIn(lt,.4,.6)});
+      const mp=fadeIn(lt,.8,.6);
+      rect(680,580,560,58,{stroke:C.ink,lw:1.2,alpha:mp});
+      txt2('数论 · Theorem 1.1 · 2026 年 9 月 30 日',960,619,{size:23,align:'center',alpha:mp});
+      txt2('从 Re s = 1 到 Re s > 7/8',960,714,{size:30,color:C.soft,align:'center',alpha:fadeIn(lt,1.2,.6)});
+    }},
+    /* 第一幕 · 问题 */
+    {t0:12,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
+      const cl=lt-3.6;
+      drawStrip(cl,{x:280,y:170,w:1120,h:520,title:'临界带  0 ≤ Re s ≤ 1'});
+      // 经典无零点区域：随高度贴向 Re s = 1
+      ctx.save();const p=fadeIn(cl,1.0,.8);ctx.globalAlpha=p;
+      const sx=v=>280+v*1120;
+      ctx.beginPath();ctx.moveTo(sx(1),170);
+      for(let i=0;i<=40;i++){
+        const yy=170+i/40*520, hs=clamp(1-.16/Math.log(2+i*.5),.72,.99);
+        ctx.lineTo(sx(hs),yy);
+      }
+      ctx.lineTo(sx(1),690);ctx.closePath();
+      ctx.fillStyle='rgba(46,90,102,.10)';ctx.fill();
+      ctx.strokeStyle=C.teal;ctx.lineWidth=2;ctx.stroke();
+      txt2('经典无零点区域随高度贴向 Re s = 1',sx(.56),272,{size:20,color:C.teal,weight:700});
+      circle(sx(.985),330,7,{fill:C.accent,alpha:.8});
+      txt2('可能的例外实零点',sx(.985)-20,312,{size:17,color:C.accent,align:'right'});
+      ctx.restore();
+      cardFrame(1440,240,390,210,cl,2.6,{accent:true,label:'QUASI-RIEMANN'});
+      txt2('∃ σ₀ < 1 ?',1635,372,{size:56,color:C.accent,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,3.0,.6)});
+      txt2('对所有高度统一成立',1635,418,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,3.5,.6)});
+    }},
+    /* 第二幕 · 主定理 */
+    {t0:32,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[2]);return;}
+      const cl=lt-3.6;
+      drawStrip(cl,{x:170,y:170,w:1080,h:520,boundary:7/8,boundaryLabel:'7/8',regionTop:7/8,
+        regionLabel:'零禁止区 · Re s > 7/8',title:'Theorem 1.1 · 零点的统一禁区'});
+      cardFrame(1310,170,460,520,cl,1.4,{accent:true,label:'THREE FAMILIES'});
+      const items=[
+        ['ζ(s)','Riemann zeta 函数'],
+        ['L(s, χ)','所有 Dirichlet L 函数'],
+        ['L_F(s, η)','Q(√−3) 上有限阶 Hecke L 函数']
+      ];
+      items.forEach((it,i)=>{
+        const a=fadeIn(cl,1.8+i*.65,.55);
+        txt2(it[0],1340,270+i*118,{size:40,color:C.accent,weight:700,f:NUMF,alpha:a});
+        txt2(it[1],1340,308+i*118,{size:19,color:C.soft,alpha:a});
+        if(i<2)line(1340,340+i*118,1730,340+i*118,1,C.line,1,a);
+      });
+      txt2('主特征在 s = 1 的极点除外',1340,626,{size:18,color:C.soft,alpha:fadeIn(cl,4.0,.6)});
+      txt2('边界 7/8 不含 · 例外实零点被排除 · RH (1/2) 仍开放',960,748,
+        {size:22,color:C.accent,align:'center',alpha:fadeIn(cl,4.6,.6)});
+    }},
+    /* 第三幕 · 共同原理 */
+    {t0:54,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[3]);return;}
+      const cl=lt-3.6;
+      txt2('设 β* = sup { Re ρ : L_F(ρ, η) = 0,  Re ρ ≥ 1/2 }',960,190,
+        {size:32,weight:700,align:'center',alpha:fadeIn(cl,.3,.6)});
+      rect(220,240,1480,200,{fill:'rgba(246,239,223,.75)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,.8,.6)});
+      line(300,340,1620,340,2,C.ink,.6,fadeIn(cl,1,.6));
+      const bx=1240, p=fadeIn(cl,1.4,.7);
+      line(bx,250,bx,430,3,C.accent,p);
+      txt2('β*',bx,240,{size:30,color:C.accent,weight:900,align:'center',alpha:p});
+      arrow(bx-20,340,420,340,cl,2.0,{color:C.accent,lw:3});
+      txt2('统一向左延拓过一段正距离',820,306,{size:22,color:C.accent,weight:700,align:'center',alpha:fadeIn(cl,2.4,.6)});
+      txt2('目标：1 / L_F(s, η) 的解析延拓',1460,390,{size:21,color:C.soft,align:'center',alpha:fadeIn(cl,2.4,.6)});
+      formulaCard(220,480,680,190,'C_I(s) = s − 2/3','Part I · 第一阶段幂次',cl,1.9);
+      formulaCard(1020,480,680,190,'C_II(s) = s − 11/16','Part II · 第二阶段幂次',cl,2.4,{accent:true});
+      txt2('归一化特征和  ≈  含 1/L_F(s, η) 的 Mellin 积分  ·  只需幂次节省，指数余量独立于 η',960,740,
+        {size:22,color:C.soft,align:'center',alpha:fadeIn(cl,4.4,.6)});
+    }},
+    /* 第四幕 · 完整三次和 */
+    {t0:78,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[4]);return;}
+      const cl=lt-3.6;
+      rect(710,160,500,104,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
+      txt2('完整三次和 · 指标 c n³',960,224,{size:34,weight:900,align:'center',alpha:fadeIn(cl,.3,.5)});
+      arrow(800,275,480,360,cl,1.1);
+      arrow(1120,275,1440,360,cl,1.1);
+      cardFrame(160,360,660,210,cl,1.5,{label:'REPRESENTATION A'});
+      txt2('反射 / Reflection',190,442,{size:30,weight:700,alpha:fadeIn(cl,1.8,.5)});
+      txt2('变换 theta 系数，保留特征零值',190,492,{size:21,color:C.soft,alpha:fadeIn(cl,2.1,.5)});
+      txt2('导出二次型能量与反射行界',190,528,{size:21,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
+      cardFrame(1100,360,660,210,cl,1.5,{label:'REPRESENTATION B'});
+      txt2('Poisson 求和',1130,442,{size:30,weight:700,alpha:fadeIn(cl,1.8,.5)});
+      txt2('非零频率形如 u a⁶',1130,492,{size:21,color:C.soft,alpha:fadeIn(cl,2.1,.5)});
+      txt2('u 为无六次因子的行参数',1130,528,{size:21,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
+      rect(510,630,900,120,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,3.2,.6)});
+      rect(510,630,6,120,{fill:C.accent,alpha:fadeIn(cl,3.2,.6)});
+      num('u = 1  →  1 / L_F(s, η)',960,694,46,{color:C.accent,alpha:fadeIn(cl,3.5,.6)});
+      txt2('主行 · 零点探测器',960,736,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,3.8,.6)});
+    }},
+    /* 第五幕 · 第一阶段 */
+    {t0:102,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
+      const cl=lt-3.6;
+      stepCard(160,190,760,370,'01','反射侧 · Reflected',
+        '两个平均尺度同为 Z^{1/2}。反射行分离为完整 theta 行与可加多项式；二次大筛法与平面可加大筛法控制均方，Cauchy–Schwarz 合成低估计。',cl,.3);
+      stepCard(1000,190,760,370,'02','Poisson 侧 · Poisson',
+        '零点探测器在底线上方选出大逆多项式；去掉素因子平方部分后，对无平方因子部分施加六次大筛法，限制「坏行」数量。',cl,.9);
+      arrow(920,375,1000,375,cl,1.8);
+      rect(560,610,800,130,{fill:'rgba(246,239,223,.9)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,2.6,.6)});
+      num('Re s > 11/12',960,684,66,{color:C.accent,alpha:fadeIn(cl,2.9,.6)});
+      txt2('主行留数 = 非零常数 × 目标 Mellin 积分',960,724,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,3.2,.6)});
+    }},
+    /* 第六幕 · 第二阶段 */
+    {t0:126,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[6]);return;}
+      const cl=lt-3.6;
+      txt2('从 11/12 推进到 7/8',960,175,{size:28,weight:700,align:'center',alpha:fadeIn(cl,.2,.5)});
+      line(280,232,1640,232,3,C.ink,.5,fadeIn(cl,.4,.6));
+      const a11=280+(1-11/12)/.5*1360, a78=280+(1-7/8)/.5*1360;
+      line(a78,232,a11,232,10,C.accent,fadeIn(cl,.9,.6));
+      txt2('11/12',a11,210,{size:24,color:C.soft,align:'center'});
+      txt2('7/8',a78,210,{size:24,color:C.accent,weight:700,align:'center'});
+      arrow(a11,268,a78,268,cl,1.2,{color:C.accent,lw:2});
+      cardFrame(160,330,620,290,cl,1.5,{accent:true,label:'KEY CHANGE'});
+      txt2('素数补偿 · 不对称尺度',190,420,{size:29,weight:700,alpha:fadeIn(cl,1.8,.5)});
+      const ls=wrapLines('选取特定素因子做局部补偿，消去多余 Euler 因子；Mellin 幂次改为 C_II(s) = s − 11/16。',560,20);
+      ls.forEach((s,i)=>txt(s,190,472+i*32,{size:20,color:C.soft,alpha:fadeIn(cl,2.0,.5)}));
+      stepCard(840,330,450,290,'A','二阶矩','逆多项式 × 互不相交素集求和；两次有限 Poisson 变换缩短行区间。',cl,2.0,{accent:true});
+      stepCard(1320,330,450,290,'B','四阶矩','短素因子的四阶矩估计；与二阶矩各自独立归纳。',cl,2.6);
+      rect(560,655,800,110,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,3.6,.6)});
+      num('Re s > 7/8',960,726,62,{color:C.accent,alpha:fadeIn(cl,3.9,.6)});
+    }},
+    /* 尾声 */
+    {t0:152,draw(lt){
+      if(lt<3.6){chapterPlate(lt,STORY.chapters[7]);return;}
+      const cl=lt-3.6;
+      txt2('所有高度与导子统一成立',960,180,{size:30,weight:700,align:'center',alpha:fadeIn(cl,.2,.5)});
+      // 三条水平位置条
+      const rows=[['1/2','黎曼猜想 · 仍未证明',1/2,C.teal],
+                  ['7/8','本文主定理 · 已证明',7/8,C.accent],
+                  ['1','经典无零点线 · 1896',1,C.ink]];
+      rows.forEach((r,i)=>{
+        const y=235+i*74,a=fadeIn(cl,.5+i*.35,.5);
+        txt2(r[0],300,y+8,{size:30,weight:900,color:r[3],align:'right',f:NUMF,alpha:a});
+        line(340,y,1640,y,1,C.line,1,a);
+        const px=340+(1-r[2])/.5*1300;
+        circle(px,y,8,{fill:r[3],alpha:a});
+        txt2(r[1],px+(i===2?18:18),y-12,{size:19,color:C.soft,align:'left',alpha:a});
+      });
+      const boxes=[['统一排除','排除 Landau–Siegel 例外实零点，适用于全部高度与导子'],
+                   ['Lean 形式化','OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re 等三项声明'],
+                   ['研究边界','原始研究数据，非同行评议；黎曼猜想本身依然开放']];
+      boxes.forEach((b,i)=>{
+        const x=160+i*540;
+        cardFrame(x,490,510,190,cl,2.0+i*.35,{accent:i===1});
+        txt2(b[0],x+28,552,{size:27,weight:700,alpha:fadeIn(cl,2.2+i*.35,.5)});
+        const ls=wrapLines(b[1],454,19);
+        ls.forEach((s,j)=>txt(s,x+28,600+j*30,{size:19,color:C.soft,alpha:fadeIn(cl,2.4+i*.35,.5)}));
+      });
+      txt2('openai/math  ·  003 · The Quasi-Riemann Hypothesis',960,748,
+        {size:20,color:C.soft,align:'center',ls:2,alpha:fadeIn(cl,3.6,.6)});
+    }}
+  ]
+};
+
+</script>
+<script>
+/* ============================================================
+   纸上数学纪录片 · 通用渲染引擎
+   承袭 F:/Video/1.html 的纸面视觉系统与确定性 render(t)
+   ============================================================ */
+"use strict";
+const W = 1920, H = 1080;
+const C = {
+  paper:'#F1E8D7', paperDeep:'#E4D6BB', paper2:'#EAE0C8',
+  ink:'#2E2721', soft:'rgba(46,39,33,.62)', faint:'rgba(46,39,33,.4)',
+  line:'rgba(46,39,33,.28)', accent:'#B5482C', teal:'#2E5A66', warm:'#C9822F'
+};
+const FONT = `Georgia,'Times New Roman','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif`;
+const NUMF = `Georgia,'Times New Roman',serif`;
+const MONOF = `Consolas,Menlo,'Courier New',monospace`;
+
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const lerp=(a,b,p)=>a+(b-a)*p;
+const mod=(a,b)=>((a%b)+b)%b;
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s);};
+const easeOutCubic=p=>1-Math.pow(1-p,3);
+const easeInOutCubic=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const fadeIn=(lt,t0,dur)=>easeOutCubic(clamp((lt-t0)/dur,0,1));
+const segA=(lt,a,b,fi=.45,fo=.3)=>clamp((lt-a)/fi,0,1)*clamp((b-lt)/fo,0,1);
+const cu=(lt,t0,dur,target)=>Math.round(target*easeOutCubic(clamp((lt-t0)/dur,0,1)));
+
+let ctx=null;
+function initEngine(canvas){
+  ctx=canvas.getContext('2d');
+  makeNoise();makeVignette();
+  return ctx;
+}
+function setF(size,weight=400,f=FONT){ctx.font=`${weight} ${size}px ${f}`;}
+function tracked(str,x,y,ls,align='left'){
+  const chars=[...str],ws=chars.map(c=>ctx.measureText(c).width);
+  const total=ws.reduce((s,w)=>s+w,0)+ls*(chars.length-1);
+  let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+  chars.forEach((c,i)=>{ctx.fillText(c,cx,y);cx+=ws[i]+ls;});
+}
+function txt2(str,x,y,o={}){
+  const{size=28,weight=400,color=C.ink,align='left',ls=0,alpha=1,f=FONT}=o;
+  ctx.save();ctx.globalAlpha*=alpha;setF(size,weight,f);
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';
+  if(ls)tracked(str,x,y,ls,align);else ctx.fillText(str,x,y);
+  ctx.restore();
+}
+const txt=(str,x,y,o)=>txt2(str,x,y,o);
+function line(x1,y1,x2,y2,w=1,color=C.ink,alpha=1){
+  ctx.save();ctx.globalAlpha*=alpha;ctx.strokeStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
+}
+function circle(x,y,r,o={}){
+  const{fill=null,stroke=null,lw=1,alpha=1}=o;
+  ctx.save();ctx.globalAlpha*=alpha;ctx.beginPath();ctx.arc(x,y,Math.max(0.1,r),0,7);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  ctx.restore();
+}
+function rrPath(x,y,w,h,r){
+  r=Math.min(r,Math.abs(w)/2,Math.abs(h)/2);ctx.beginPath();
+  ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();
+}
+function rect(x,y,w,h,o={}){
+  const{fill=null,stroke=null,lw=1,alpha=1,r=0}=o;
+  ctx.save();ctx.globalAlpha*=alpha;rrPath(x,y,w,h,r);
+  if(fill){ctx.fillStyle=fill;ctx.fill();}
+  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw;ctx.stroke();}
+  ctx.restore();
+}
+function num(val,x,y,size,o={}){
+  const{color=C.ink,align='center',weight=900,alpha=1,f=NUMF}=o;
+  ctx.save();ctx.globalAlpha*=alpha;ctx.font=`${weight} ${size}px ${f}`;
+  ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';
+  ctx.fillText(val,x,y);ctx.restore();
+}
+function titleRise(str,x,y,size,lt,t0,o={}){
+  const{align='center',ls=.08,weight=900,color=C.ink,dur=.55,gap=.07}=o;
+  const base=ctx.globalAlpha;
+  const chars=[...str];setF(size,weight);
+  const ws=chars.map(c=>ctx.measureText(c).width);
+  const total=ws.reduce((a,b)=>a+b,0)+ls*size*(chars.length-1);
+  let cx=align==='center'?x-total/2:align==='right'?x-total:x;
+  ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  chars.forEach((c,i)=>{
+    const p=clamp((lt-t0-i*gap)/dur,0,1);
+    if(p>0){const e=easeOutCubic(p);ctx.globalAlpha=base*e;ctx.fillText(c,cx,y+(1-e)*30);}
+    cx+=ws[i]+ls*size;
+  });
+  ctx.globalAlpha=base;
+}
+function block(lt,a,b,fn){
+  const al=segA(lt,a,b,.4,.25);
+  if(al<=0)return;ctx.save();ctx.globalAlpha=al;fn();ctx.restore();
+}
+
+/* ---------- 纸面 / 尘埃 / 暗角 ---------- */
+let noiseCv,vigCv;
+function makeNoise(){
+  noiseCv=document.createElement('canvas');noiseCv.width=noiseCv.height=512;
+  const g=noiseCv.getContext('2d'),id=g.createImageData(512,512);
+  for(let i=0;i<id.data.length;i+=4){const v=Math.random()*255;
+    id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}
+  g.putImageData(id,0,0);
+}
+function makeVignette(){
+  vigCv=document.createElement('canvas');vigCv.width=W;vigCv.height=H;
+  const g=vigCv.getContext('2d');
+  const rg=g.createRadialGradient(W/2,H/2,H*.42,W/2,H/2,H*.95);
+  rg.addColorStop(0,'rgba(96,74,44,0)');rg.addColorStop(1,'rgba(96,74,44,0.14)');
+  g.fillStyle=rg;g.fillRect(0,0,W,H);
+}
+function drawPaper(t){
+  ctx.fillStyle=C.paper;ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalAlpha=.05;
+  const ox=mod(t*7,512),oy=mod(t*3,512);
+  for(let y=-oy;y<H;y+=512)for(let x=-ox;x<W;x+=512)ctx.drawImage(noiseCv,x,y);
+  ctx.restore();ctx.drawImage(vigCv,0,0);
+}
+function drawDust(t){
+  ctx.save();ctx.fillStyle=C.ink;
+  for(let i=0;i<26;i++){
+    const sx=(hash(i*3.7)*1.2-.1)*W,sy=(hash(i*9.1)*1.2-.1)*H;
+    const vx=(hash(i*1.3)-.5)*22,vy=-(4+hash(i*2.9)*14);
+    const x=mod(sx+vx*t,W*1.2)-W*.1,y=mod(sy+vy*t,H*1.2)-H*.1;
+    ctx.globalAlpha=.05+hash(i*4.3)*.09;
+    ctx.beginPath();ctx.arc(x,y,.9+hash(i*6.1)*1.6,0,7);ctx.fill();
+  }
+  ctx.restore();
+}
+function drawBeats(t,beats){
+  for(const[bt,bx,by,n]of beats||[]){
+    if(t<bt-.1||t>bt+2.3)continue;
+    for(let i=0;i<n;i++){
+      const r1=hash(i*13.7+bt*31),r2=hash(i*7.1+bt*17),r3=hash(i*3.3+bt*7),
+            r4=hash(i*11.9+bt*3),r5=hash(i*5.7+bt*29);
+      const birth=bt+r1*.16,life=.7+r2*.9,age=t-birth;
+      if(age<0||age>life)continue;
+      const k=age/life,ang=r3*Math.PI*2,d=(90+r4*330)*age*(1-.5*k);
+      const x=bx+Math.cos(ang)*d,y=by+Math.sin(ang)*d-30*k*k;
+      ctx.save();ctx.globalAlpha=Math.pow(1-k,1.7)*.85;
+      ctx.fillStyle=r5>.72?C.accent:C.ink;
+      ctx.beginPath();ctx.arc(x,y,(2+r5*3.4)*(1-.5*k),0,7);ctx.fill();ctx.restore();
+    }
+  }
+}
+function drawSweep(t,times){
+  for(const tc of times){
+    const a=tc-.85,b=tc+.55;
+    if(t<a||t>b)continue;
+    let x0=0,x1=W;
+    if(t<tc)x1=W*easeInOutCubic((t-a)/.85);
+    else x0=W*easeInOutCubic((t-tc)/.55);
+    if(x1<=x0)continue;
+    const ph=tc*7.3;
+    const wob=y=>34*Math.sin(y*.011+ph)+16*Math.sin(y*.037+ph*1.7);
+    ctx.save();ctx.globalAlpha=.97;ctx.fillStyle=C.paperDeep;
+    ctx.beginPath();ctx.moveTo(x0,-10);
+    for(let y=-10;y<=H+10;y+=26)ctx.lineTo(x1+wob(y),y);
+    for(let y=H+10;y>=-10;y-=26)ctx.lineTo(x0-wob(y)*.6,y);
+    ctx.closePath();ctx.fill();ctx.restore();
+  }
+}
+function curChapter(t,chapters){
+  let c=chapters[0];for(const ch of chapters)if(t>=ch.t)c=ch;return c;
+}
+function chapLabelOf(ch){return ch.title?`${ch.tag} · ${ch.title}`:ch.tag;}
+function drawHUD(t,story){
+  let a=fadeIn(t,.2,1.6);
+  if(t>story.duration-4)a*=clamp((story.duration-t)/4,0,1);
+  if(a<=.01)return;
+  ctx.save();ctx.globalAlpha=a;
+  line(90,88,W-90,88,1,C.ink,.3);line(90,H-88,W-90,H-88,1,C.ink,.3);
+  txt(story.hudTitle,90,62,{size:24,weight:900});
+  setF(24,900);const hudW=ctx.measureText(story.hudTitle).width;
+  txt2(story.hudEn,90+hudW+28,61,{size:13,color:C.soft,ls:3.5});
+  const mark=story.hudMarks||[];let idx=0;
+  for(let i=0;i<mark.length;i++)if(t>=mark[i][0])idx=i;
+  if(mark.length){
+    const[mt,label]=mark[idx];
+    ctx.save();ctx.beginPath();ctx.rect(W-620,8,530,80);ctx.clip();
+    ctx.font=`900 46px ${NUMF}`;ctx.fillStyle=C.ink;ctx.textAlign='right';ctx.textBaseline='alphabetic';
+    if(idx>0&&t-mt<.5){
+      const p=easeInOutCubic((t-mt)/.5);
+      ctx.globalAlpha=1-p;ctx.fillText(mark[idx-1][1],W-90,66-p*46);
+      ctx.globalAlpha=p;ctx.fillText(label,W-90,110-p*46);
+    }else{ctx.globalAlpha=1;ctx.fillText(label,W-90,66);}
+    ctx.restore();
+  }
+  const ch=curChapter(t,story.chapters);
+  txt(chapLabelOf(ch),90,H-52,{size:21,color:C.soft,ls:2});
+  const mm=String(Math.floor(t/60)).padStart(2,'0'),ss=String(Math.floor(t%60)).padStart(2,'0'),
+        ff=String(Math.floor((t%1)*30)).padStart(2,'0');
+  txt2(`${mm}:${ss}:${ff}`,W-90,H-52,{size:20,color:C.soft,align:'right',f:MONOF});
+  ctx.restore();
+}
+
+/* ---------- 中英双语字幕（内嵌于画面，属于影片本身） ---------- */
+function wrapLines(str,maxW,size,weight=400,f=FONT){
+  setF(size,weight,f);
+  const words=str.split(/(\s+)/);
+  const lines=[];let cur='';
+  const flush=()=>{if(cur.trim())lines.push(cur.trim());cur='';};
+  for(let w of words){
+    if(!w)continue;
+    const test=cur+w;
+    if(ctx.measureText(test).width<=maxW){cur=test;continue;}
+    if(cur.trim()){flush();if(/^\s+$/.test(w))continue;}
+    // 单个 token 超宽：逐字切分
+    if(ctx.measureText(w).width>maxW){
+      for(const ch of [...w]){
+        if(ctx.measureText(cur+ch).width>maxW){flush();cur=ch;}
+        else cur+=ch;
+      }
+    }else cur=w.trimStart();
+  }
+  flush();return lines;
+}
+function drawSubtitle(t,story){
+  let cue=null;
+  for(const c of story.cues)if(t>=c.t&&t<c.end)cue=c;
+  if(!cue)return;
+  const mode=window.__subMode||'both';
+  const al=clamp((t-cue.t)/.28,0,1)*clamp((cue.end-t)/.28,0,1);
+  if(al<=.01)return;
+  ctx.save();ctx.globalAlpha=al;
+  rect(90,792,W-180,180,{fill:'rgba(241,232,215,.94)',stroke:C.line,lw:1});
+  rect(90,792,5,180,{fill:C.accent});
+  const zh=(mode==='both'||mode==='zh')?wrapLines(cue.zh,1640,31,600):[];
+  const en=(mode==='both'||mode==='en')?wrapLines(cue.en,1640,21,400):[];
+  const zl=zh.length,el=en.length;
+  if(zl){
+    const zy=el?(zl>1?838:864):(zl>1?854:884);
+    zh.forEach((s,i)=>txt(s,W/2,zy+i*38,{size:31,weight:600,align:'center'}));
+  }
+  if(el){
+    const ey=zl?838+zl*38+18:(el>1?862:890);
+    en.forEach((s,i)=>txt(s,W/2,ey+i*27,{size:21,color:C.soft,align:'center',f:FONT}));
+  }
+  ctx.restore();
+}
+
+/* ---------- 章节大标题板（承袭 1.html chapterPlate） ---------- */
+function chapterPlate(lt,ch){
+  const bx=860;
+  ctx.save();ctx.globalAlpha=.15*fadeIn(lt,.1,1);
+  ctx.font=`400 400px ${NUMF}`;ctx.strokeStyle=C.ink;ctx.lineWidth=2.5;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.strokeText(ch.roman,400,520);
+  ctx.restore();
+  txt(ch.tag,bx,300,{size:22,color:C.accent,weight:700,ls:7});
+  const lp=fadeIn(lt,.55,.8);
+  if(lp>0)line(bx,326,bx+300*easeOutCubic(lp),326,1,C.ink,.35);
+  titleRise(ch.title,bx,456,100,lt,.35,{align:'left',ls:.05});
+  txt2(ch.en,bx,516,{size:22,color:C.soft,ls:6});
+  const mp=fadeIn(lt,1.05,.6);
+  if(mp>0&&ch.meta){
+    ctx.save();ctx.globalAlpha=mp;setF(24);
+    const w=ctx.measureText(ch.meta).width+64;
+    rrPath(bx,550,w,56,4);ctx.strokeStyle=C.ink;ctx.lineWidth=1.2;ctx.stroke();
+    ctx.restore();
+    txt2(ch.meta,bx+32,588,{size:24,alpha:mp});
+  }
+  const l2=fadeIn(lt,1.5,.7);
+  if(l2>0&&ch.line1)txt2(ch.line1,bx,672,{size:30,color:C.soft,alpha:l2});
+}
+
+/* ---------- 数学讲解专用图形组件 ---------- */
+function cardFrame(x,y,w,h,lt,t0,{accent=false,label=''}={}){
+  const a=fadeIn(lt,t0,.5);
+  if(a<=0)return;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.75)',stroke:C.line,lw:1.2,alpha:a});
+  if(accent)rect(x,y,5,h,{fill:C.accent,alpha:a});
+  if(label)txt2(label,x+26,y+42,{size:18,color:C.accent,weight:700,ls:3,alpha:a});
+}
+/* 复平面临界带：0 ≤ Re s ≤ 1 */
+function drawStrip(lt,{x=340,y=180,w=1240,h=540,boundary=null,boundaryLabel=null,showRH=true,showZeros=true,
+                      regionTop=null,regionLabel='',title=''}={}){
+  const a=fadeIn(lt,.2,.6);
+  ctx.save();ctx.globalAlpha=a;
+  const sx=v=>x+v*w, sy=v=>y+v*h;
+  rect(x,y,w,h,{fill:'rgba(228,214,187,.45)',stroke:C.line,lw:1.2});
+  // 带内浅色分区
+  rect(sx(.5),y,w*.5,h,{fill:'rgba(241,232,215,.6)'});
+  if(regionTop!==null){
+    const rw=(1-regionTop)*w;
+    rect(sx(regionTop),y,rw,h,{fill:'rgba(181,72,44,.09)'});
+    const p=fadeIn(lt,1.5,.7);
+    line(sx(regionTop),y,sx(regionTop),y+h*p,3,C.accent,p);
+    txt2(regionLabel||`Re s > ${regionTop}`,sx(1)-12,y+38,{size:17,color:C.accent,weight:700,align:'right',alpha:p});
+  }
+  if(boundary!==null){
+    const p=fadeIn(lt,1.2,.7);
+    line(sx(boundary),y,sx(boundary),y+h*p,2.5,C.accent,p);
+    txt2(`Re s = ${boundaryLabel||boundary}`,sx(boundary)-14,y+h-18,{size:22,color:C.accent,align:'right',weight:700,alpha:p});
+  }
+  if(showRH){
+    ctx.save();ctx.setLineDash([10,10]);
+    line(sx(.5),y,sx(.5),y+h,1.6,C.teal,.85);ctx.restore();
+    txt2('RH  Re s = 1/2',sx(.5)+14,y+38,{size:20,color:C.teal,weight:700});
+  }
+  line(sx(1),y,sx(1),y+h,2.2,C.ink,.75);
+  if(regionTop===null)txt2('Re s = 1',sx(1)-14,y+38,{size:20,align:'right',weight:700});
+  txt2('0',sx(0),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('1/2',sx(.5),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('1',sx(1),y+h+34,{size:20,color:C.soft,align:'center'});
+  txt2('Im s ↑',x-22,y+34,{size:18,color:C.soft,align:'right'});
+  // 极点 s = 1
+  circle(sx(1),y+h*.5,7,{fill:C.ink,alpha:.8});
+  txt2('s = 1 极点',sx(1)-18,y+h*.5+30,{size:17,color:C.soft,align:'right'});
+  if(showZeros){
+    for(let i=0;i<20;i++){
+      const zx=.52+hash(i*3.1)*.46, zy=.12+hash(i*7.7)*.78;
+      const forbidden=boundary!==null&&zx>boundary;
+      const p=fadeIn(lt,1.8+i*.04,.45);
+      ctx.save();ctx.globalAlpha=a*p*(forbidden?.12:.65);
+      circle(sx(zx),sy(zy),5,{fill:forbidden?C.accent:C.ink});
+      ctx.restore();
+    }
+  }
+  if(title)txt2(title,x,y-28,{size:24,weight:700,ls:2});
+  ctx.restore();
+}
+/* 公式卡 */
+function formulaCard(x,y,w,h,main,sub,lt,t0,{accent=false,mainSize=64}={}){
+  const a=fadeIn(lt,t0,.6);
+  if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.9)',stroke:accent?C.accent:C.line,lw:accent?1.8:1.2});
+  if(accent)rect(x,y,w,5,{fill:C.accent});
+  num(main,x+w/2,y+h*.55,mainSize,{color:accent?C.accent:C.ink});
+  if(sub)txt2(sub,x+w/2,y+h-28,{size:20,color:C.soft,align:'center',ls:1});
+  ctx.restore();
+}
+/* 步骤卡 + 连线 */
+function stepCard(x,y,w,h,numStr,title,body,lt,t0,{accent=false}={}){
+  const a=fadeIn(lt,t0,.55);
+  if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;
+  rect(x,y,w,h,{fill:'rgba(246,239,223,.82)',stroke:C.line,lw:1.2});
+  rect(x,y,4,h,{fill:accent?C.accent:C.ink});
+  txt2(numStr,x+22,y+44,{size:22,color:C.accent,weight:700,f:NUMF});
+  txt2(title,x+22,y+84,{size:27,weight:700});
+  if(body){
+    const ls=wrapLines(body,w-44,20,400);
+    ls.forEach((s,i)=>txt(s,x+22,y+126+i*30,{size:20,color:C.soft}));
+  }
+  ctx.restore();
+}
+/* 箭头 */
+function arrow(x1,y1,x2,y2,lt,t0,{color=C.ink,lw=2}={}){
+  const p=fadeIn(lt,t0,.5);
+  if(p<=0)return;
+  const ex=lerp(x1,x2,p),ey=lerp(y1,y2,p);
+  ctx.save();ctx.globalAlpha=p;
+  line(x1,y1,ex,ey,lw,color,.8);
+  const ang=Math.atan2(y2-y1,x2-x1);
+  line(ex,ey,ex-14*Math.cos(ang-.45),ey-14*Math.sin(ang-.45),lw,color,.8);
+  line(ex,ey,ex-14*Math.cos(ang+.45),ey-14*Math.sin(ang+.45),lw,color,.8);
+  ctx.restore();
+}
+
+/* ---------- 总渲染入口 ---------- */
+function render(t,story){
+  t=clamp(t,0,story.duration);
+  drawPaper(t);drawDust(t);drawBeats(t,story.beats);
+  let sc=story.scenes[0];
+  for(const s of story.scenes)if(t>=s.t0)sc=s;
+  sc.draw(t-sc.t0,t);
+  drawSweep(t,story.chapters.slice(1).map(c=>c.t));
+  drawHUD(t,story);
+  drawSubtitle(t,story);
+}
+
+</script>
+<script>
+/* ============================================================
+   通用播放器 UI · 章节刻度 / 双语字幕切换 / 讲稿跳转
+   ============================================================ */
+"use strict";
+function mountPlayer(story){
+  const cv=document.getElementById('cv');
+  initEngine(cv);
+  const btnPlay=document.getElementById('btnPlay'),
+        icoPlay=document.getElementById('icoPlay'),icoPause=document.getElementById('icoPause'),
+        timeLabel=document.getElementById('timeLabel'),track=document.getElementById('track'),
+        trackFill=document.getElementById('trackFill'),trackThumb=document.getElementById('trackThumb'),
+        chapLabel=document.getElementById('chapLabel');
+  const D=story.duration;
+  document.getElementById('totalTime').textContent=fmtTime(D);
+  let tCur=0,playing=false,seeking=false,lastTs=performance.now();
+  function fmtTime(s){const m=String(Math.floor(s/60)).padStart(2,'0'),z=String(Math.floor(s%60)).padStart(2,'0');return `${m}:${z}`;}
+  function setPlaying(p){
+    playing=p;
+    icoPlay.style.display=p?'none':'block';
+    icoPause.style.display=p?'block':'none';
+  }
+  function syncUI(){
+    const p=tCur/D*100;
+    trackFill.style.width=p+'%';trackThumb.style.left=p+'%';
+    timeLabel.textContent=fmtTime(tCur);
+    chapLabel.textContent=chapLabelOf(curChapter(tCur,story.chapters));
+  }
+  function seek(v){tCur=clamp(v,0,D);render(tCur,story);syncUI();}
+  function frame(ts){
+    if(playing){
+      tCur+=Math.min(.05,(ts-lastTs)/1000);
+      if(tCur>=D){tCur=D;setPlaying(false);}
+      render(tCur,story);syncUI();
+    }
+    lastTs=ts;requestAnimationFrame(frame);
+  }
+  btnPlay.addEventListener('click',()=>{if(tCur>=D)tCur=0;setPlaying(!playing);});
+  document.addEventListener('keydown',e=>{
+    if(e.code==='Space'){e.preventDefault();if(tCur>=D)tCur=0;setPlaying(!playing);}
+    if(e.code==='ArrowLeft')seek(tCur-5);
+    if(e.code==='ArrowRight')seek(tCur+5);
+  });
+  function seekFromEvent(e){
+    const r=track.getBoundingClientRect();
+    seek(clamp((e.clientX-r.left)/r.width,0,1)*D);
+  }
+  track.addEventListener('pointerdown',e=>{seeking=true;track.setPointerCapture(e.pointerId);seekFromEvent(e);});
+  track.addEventListener('pointermove',e=>{if(seeking)seekFromEvent(e);});
+  track.addEventListener('pointerup',()=>seeking=false);
+  story.chapters.forEach(ch=>{
+    const tick=document.createElement('div');
+    tick.className='tick';tick.style.left=(ch.t/D*100)+'%';
+    tick.title=chapLabelOf(ch);
+    tick.addEventListener('pointerdown',e=>{e.stopPropagation();seek(ch.t+.01);});
+    track.appendChild(tick);
+  });
+  // 字幕模式
+  const seg=document.getElementById('segSub');
+  if(seg){
+    seg.addEventListener('click',e=>{
+      const b=e.target.closest('button');if(!b)return;
+      seg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');window.__subMode=b.dataset.v;render(tCur,story);
+    });
+  }
+  // 讲稿列表
+  const list=document.getElementById('scriptList');
+  if(list){
+    story.cues.forEach(c=>{
+      const li=document.createElement('li');li.dataset.t=c.t;
+      li.innerHTML=`<span class="ts">${fmtTime(c.t)}</span><div><div class="zh"></div><div class="en"></div></div>`;
+      li.querySelector('.zh').textContent=c.zh;
+      li.querySelector('.en').textContent=c.en;
+      li.addEventListener('click',()=>{seek(c.t+.01);window.scrollTo({top:0,behavior:'smooth'});});
+      list.appendChild(li);
+    });
+  }
+  // 章节目录
+  const chList=document.getElementById('chapterList');
+  if(chList){
+    story.chapters.forEach(ch=>{
+      const li=document.createElement('li');li.dataset.t=ch.t;
+      li.innerHTML=`<span class="ts">${fmtTime(ch.t)}</span><div><div class="zh"></div><div class="en"></div></div>`;
+      li.querySelector('.zh').textContent=`${ch.tag} · ${ch.title}`;
+      li.querySelector('.en').textContent=`${ch.en} — ${ch.meta||''}`;
+      li.addEventListener('click',()=>{seek(ch.t+.01);window.scrollTo({top:0,behavior:'smooth'});});
+      chList.appendChild(li);
+    });
+  }
+  const qT=parseFloat(new URLSearchParams(location.search).get('t')||'0');
+  if(!isNaN(qT)&&qT>0)seek(qT);else{render(0,story);syncUI();}
+  requestAnimationFrame(frame);
+  // 暴露给外部调试
+  window.__player={seek,get t(){return tCur;}};
+}
+
+window.fmtTime=s=>{const m=String(Math.floor(s/60)).padStart(2,'0'),z=String(Math.floor(s%60)).padStart(2,'0');return `${m}:${z}`;};
+
+</script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>
