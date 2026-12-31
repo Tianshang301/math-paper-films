@@ -7,6 +7,7 @@
 - 第 002 期 · 完整 BSD 公式：https://tianshang301.github.io/math-paper-films/episodes/002.html
 - 第 003 期 · 准黎曼猜想：https://tianshang301.github.io/math-paper-films/episodes/003.html
 - 第 004 期 · Q 上的希尔伯特第十问题：https://tianshang301.github.io/math-paper-films/episodes/004.html
+- 第 005 期 · Catalan 常数无理：https://tianshang301.github.io/math-paper-films/episodes/005.html：https://tianshang301.github.io/math-paper-films/episodes/004.html
 
 ## 结构
 
@@ -16,10 +17,12 @@ episodes/001.html     第 001 期播放页
 episodes/002.html     第 002 期播放页
 episodes/003.html     第 003 期播放页
 episodes/004.html     第 004 期播放页
+episodes/005.html     第 005 期播放页
 stories/001.js        分镜脚本（章节、双语字幕、Canvas 场景）
 stories/002.js
 stories/003.js
 stories/004.js
+stories/005.js
 assets/paper.css      纸面视觉皮肤
 assets/engine.js      通用渲染引擎与图解组件
 assets/player.js      通用播放器（进度、章节刻度、字幕切换、讲稿跳转）
