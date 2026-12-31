@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>291 · Toms–Winter and equivariant Jiang–Su stability · 论文自动讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 291 Toms–Winter and equivariant Jiang–Su stability</h1>
+    <div class="sub">自动讲解版 · 纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 1–2 分钟</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="../catalog.html">全部影片</a>
+    <a href="290.html">上一期 290</a>
+    <a class="cur" href="291.html">291 · Toms–Winter and equivariant Jiang…</a>
+    <a href="292.html">下一期 292</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">--:--</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音。中文为导读提示，英文为手稿摘要原文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片由目录条目与原文摘要自动生成；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>手稿 1 / 4 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Equivariant-Jiang-Su-Stability-for-Amenable-Actions-in-the-Unital-Stably-Finite-Case-October-5-2026/paper.pdf" target="_blank" rel="noopener">Equivariant Jiang–Su Stability for Amenable Actions in the Unital Stably Finite Case ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 2 / 4 · 2026-09-23</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026/paper.pdf" target="_blank" rel="noopener">Cuntz comparison and absorption ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 3 / 4 · 2026-09-23</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026/paper.pdf" target="_blank" rel="noopener">Nuclear dimension and Jiang–Su stability ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 4 / 4 · 2026-09-23</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Tracial-projection-methods-and-uniform-property-Gamma-September-23-2026/paper.pdf" target="_blank" rel="noopener">Uniform property Γ ↗</a>
+      </div>
+      <div class="meta-item"><b>目录与形式化</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 291 ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener">formalization.yaml ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/docs/291.md" target="_blank" rel="noopener">Lean 文档 291.md ↗</a>
+        <br>Lean 文档：已提供
+      </div>
+      <div class="meta-item"><b>影片信息</b>
+        自动讲解版 · 第 291 号结果 · 算子代数 / OPERATOR ALGEBRAS
+        <br>4 篇手稿 · 2026-09-23
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本片为<strong>自动讲解版</strong>：中文为导读提示，数学陈述保留英文原文摘要，仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>原文摘要</h2>
+    <div class="hint">该结果家族各篇手稿的英文摘要原文，保留原始表述以便核对。</div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">01</span> Equivariant Jiang–Su Stability for Amenable Actions in the Unital Stably Finite Case <a href="https://github.com/openai/math/blob/main/preprints/Equivariant-Jiang-Su-Stability-for-Amenable-Actions-in-the-Unital-Stably-Finite-Case-October-5-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>Every action of a countable discrete amenable group on a simple, separable, unital, infinite-dimensional, nuclear, stably finite complex C^∗-algebra that is already Jiang–Su stable absorbs the trivial action on the Jiang–Su algebra up to cocycle conjugacy. No restriction is imposed on the action on the tracial-state simplex. This proves the unital, stably finite case of Szabó&#x27;s Conjecture A on automatic equivariant Jiang–Su stability.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">02</span> Cuntz comparison and absorption <a href="https://github.com/openai/math/blob/main/preprints/Cuntz-comparison-and-Jiang-Su-absorption-September-23-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove that strict comparison in the extended-functional sense implies Jiang–Su absorption for separable simple nuclear non-elementary C^∗-algebras. This resolves the corresponding implication of the Toms–Winter regularity problem, including nonunital algebras and allowing unbounded traces. More generally, every separable nuclear C^∗-algebra whose Cuntz semigroup is almost unperforated and fully almost divisible absorbs the Jiang–Su algebra.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">03</span> Nuclear dimension and Jiang–Su stability <a href="https://github.com/openai/math/blob/main/preprints/Nuclear-dimension-and-Jiang-Su-stability-without-elementary-subquotients-September-23-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>For separable nuclear C^∗-algebras with no nonzero elementary ideal subquotients, finite nuclear dimension is equivalent to Jiang–Su stability. More generally, dim_(nuc)(A₀⊗𝒵)≤1 for every separable nuclear A₀. This proves Robert and Tikuisis&#x27;s Conjecture (C1) and the nuclear-dimension equivalence in the nonsimple Toms–Winter regularity question.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">04</span> Uniform property Γ <a href="https://github.com/openai/math/blob/main/preprints/Tracial-projection-methods-and-uniform-property-Gamma-September-23-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>For a simple, separable, unital, infinite-dimensional, nuclear, stably finite C^∗-algebra with traces, real rank zero of the uniform tracial ultrapower of its uniform tracial completion implies uniform property Γ. This answers Problem XXI of Schafhauser, Tikuisis and White affirmatively. Independently, strict comparison implies Jiang–Su absorption for simple, separable, unital, infinite-dimensional nuclear algebras, resolving the unital Toms–Winter conjecture. Under comparison tested on traces of finite target rank, we also obtain uniform property Γ and absorption for simple, separable, nuclear, stably projectionless algebras whose densely finite traces are all bounded and have a nonempty compact normalized base.</p>
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/291.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/auto.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>

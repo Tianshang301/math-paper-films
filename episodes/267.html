@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>267 · Positive-temperature Bose–Einstein condensation and quantum depletion · 论文自动讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 267 Positive-temperature Bose–Einstein condensation and quantum depletion</h1>
+    <div class="sub">自动讲解版 · 纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 1–2 分钟</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="../catalog.html">全部影片</a>
+    <a href="266.html">上一期 266</a>
+    <a class="cur" href="267.html">267 · Positive-temperature Bose–Einstei…</a>
+    <a href="268.html">下一期 268</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">--:--</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音。中文为导读提示，英文为手稿摘要原文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片由目录条目与原文摘要自动生成；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>手稿 1 / 5 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Bose-Einstein-condensation-at-positive-temperature-in-the-dilute-hard-sphere-gas-October-5-2026/positive-temperature-hard-spheres.pdf" target="_blank" rel="noopener">Bose–Einstein condensation at positive temperature in the dilute hard-sphere gas ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 2 / 5 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-and-Momentum-Distribution-in-the-Dilute-Hard-Sphere-Bose-Gas-October-5-2026/Quantum-Depletion-in-the-Dilute-Hard-Sphere-Bose-Gas.pdf" target="_blank" rel="noopener">Quantum Depletion and Momentum Distribution in the Dilute Hard-Sphere Bose Gas ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 3 / 5 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026/fixed-repulsion-quantum-depletion.pdf" target="_blank" rel="noopener">Quantum Depletion for Fixed Bounded Repulsive Potentials ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 4 / 5 · 2026-09-27</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/A-density-uniform-condensate-bound-for-dilute-Bose-gases-September-27-2026/paper.pdf" target="_blank" rel="noopener">A density-uniform condensate bound for dilute Bose gases ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 5 / 5 · 2026-09-24</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Ground-state-condensation-in-the-dilute-hard-sphere-gas-September-24-2026/paper.pdf" target="_blank" rel="noopener">Ground-state condensation in the dilute hard-sphere gas ↗</a>
+      </div>
+      <div class="meta-item"><b>目录与形式化</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 267 ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener">formalization.yaml ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/docs/267.md" target="_blank" rel="noopener">Lean 文档 267.md ↗</a>
+        <br>Lean 文档：已提供
+      </div>
+      <div class="meta-item"><b>影片信息</b>
+        自动讲解版 · 第 267 号结果 · 数学物理 / MATHEMATICAL PHYSICS
+        <br>5 篇手稿 · 2026-09-24
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本片为<strong>自动讲解版</strong>：中文为导读提示，数学陈述保留英文原文摘要，仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>原文摘要</h2>
+    <div class="hint">该结果家族各篇手稿的英文摘要原文，保留原始表述以便核对。</div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">01</span> Bose–Einstein condensation at positive temperature in the dilute hard-sphere gas <a href="https://github.com/openai/math/blob/main/preprints/Bose-Einstein-condensation-at-positive-temperature-in-the-dilute-hard-sphere-gas-October-5-2026/positive-temperature-hard-spheres.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove Bose–Einstein condensation at positive temperature in the three-dimensional dilute hard-sphere gas. For each fixed exclusion distance and every sufficiently small fixed density, there is a strictly positive temperature, independent of the volume, at which the exact canonical Gibbs state has a positive condensate fraction in the thermodynamic limit. The condensate occupies the constant orbital.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">02</span> Quantum Depletion and Momentum Distribution in the Dilute Hard-Sphere Bose Gas <a href="https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-and-Momentum-Distribution-in-the-Dilute-Hard-Sphere-Bose-Gas-October-5-2026/Quantum-Depletion-in-the-Dilute-Hard-Sphere-Bose-Gas.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the full scaled Bogoliubov momentum distribution for the depleted particles in the three-dimensional hard-sphere Bose gas at zero temperature. The thermodynamic limit is taken at each fixed density before the dilute limit, uniformly over all pure and mixed ground states. All thermodynamic accumulation values have the same dilute asymptotic: the limiting nonzero-momentum occupation measure has total mass 8/(3√π), giving the depletion fraction 8/(3√π)√(ρ a³)+o(√(ρ a³)) for density ρ and hard-sphere exclusion distance a.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">03</span> Quantum Depletion for Fixed Bounded Repulsive Potentials <a href="https://github.com/openai/math/blob/main/preprints/Quantum-Depletion-for-Fixed-Bounded-Repulsive-Potentials-October-5-2026/fixed-repulsion-quantum-depletion.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the Bogoliubov quantum-depletion asymptotic for the ground state of a three-dimensional Bose gas with a fixed bounded, nonnegative, radial interaction of finite range and positive scattering length a. The thermodynamic limit is taken at each fixed density ρ before the dilute limit. Every thermodynamic accumulation value of the fraction outside the constant mode is 8/(3√π)√(ρ a³)+o(√(ρ a³)) as ρdownarrow0. The assertion is uniform over ground-state density matrices and does not require the occupation to have a unique thermodynamic limit.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">04</span> A density-uniform condensate bound for dilute Bose gases <a href="https://github.com/openai/math/blob/main/preprints/A-density-uniform-condensate-bound-for-dilute-Bose-gases-September-27-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>For each fixed bounded measurable, nonnegative, radial interaction of finite range in three dimensions that is not zero almost everywhere, we prove a positive lower bound on the constant-orbital condensate fraction that is uniform over all sufficiently small densities and all temperatures between zero and the square of the density. The interaction and density remain fixed in the thermodynamic limit.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">05</span> Ground-state condensation in the dilute hard-sphere gas <a href="https://github.com/openai/math/blob/main/preprints/Ground-state-condensation-in-the-dilute-hard-sphere-gas-September-24-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove Bose–Einstein condensation in every ground state of a dilute three-dimensional hard-sphere Bose gas. At every sufficiently small fixed gas parameter, the constant orbital contains a positive fraction of the particles in the thermodynamic limit. The fraction can be chosen independently of the gas parameter, and the conclusion holds for arbitrary complex ground states.</p>
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/267.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/auto.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>032 · The rational Hodge conjecture for CM abelian varieties · 论文自动讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 032 The rational Hodge conjecture for CM abelian varieties</h1>
+    <div class="sub">自动讲解版 · 纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 1–2 分钟</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="../catalog.html">全部影片</a>
+    <a href="031.html">上一期 031</a>
+    <a class="cur" href="032.html">032 · The rational Hodge conjecture for…</a>
+    <a href="033.html">下一期 033</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">--:--</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音。中文为导读提示，英文为手稿摘要原文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片由目录条目与原文摘要自动生成；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>手稿 1 / 5 · 2026-10-06</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf" target="_blank" rel="noopener">The rational Hodge conjecture for CM abelian varieties ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 2 / 5 · 2026-09-30</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026/paper.pdf" target="_blank" rel="noopener">Algebraic Kuga–Satake correspondences and Hodge conjectures on a K3 quadratic locus ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 3 / 5 · 2026-10-06</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Weil-classes-and-Hodge-classes-on-abelian-powers-October-6-2026/paper.pdf" target="_blank" rel="noopener">Weil classes and Hodge classes on abelian powers ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 4 / 5 · 2026-10-06</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/paper.pdf" target="_blank" rel="noopener">Abelian covers, Gale correspondences, and the Hodge conjecture for powers ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 5 / 5 · 2026-09-10</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/A-Conditional-Reduction-for-Algebraic-Kuga-Satake-Correspondences-September-10-2026/paper.pdf" target="_blank" rel="noopener">A Conditional Reduction for Algebraic Kuga–Satake Correspondences ↗</a>
+      </div>
+      <div class="meta-item"><b>目录与形式化</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 032 ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener">formalization.yaml ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/docs/032.md" target="_blank" rel="noopener">Lean 文档 032.md ↗</a>
+        <br>Lean 文档：已提供
+      </div>
+      <div class="meta-item"><b>影片信息</b>
+        自动讲解版 · 第 032 号结果 · 代数与复几何 / ALGEBRAIC &amp; COMPLEX GEOMETRY
+        <br>5 篇手稿 · 2026-09-10
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本片为<strong>自动讲解版</strong>：中文为导读提示，数学陈述保留英文原文摘要，仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>原文摘要</h2>
+    <div class="hint">该结果家族各篇手稿的英文摘要原文，保留原始表述以便核对。</div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">01</span> The rational Hodge conjecture for CM abelian varieties <a href="https://github.com/openai/math/blob/main/preprints/The-rational-Hodge-conjecture-for-CM-abelian-varieties-October-6-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the rational Hodge conjecture for complex abelian varieties with complex multiplication: every rational Hodge class on such a variety is a rational linear combination of algebraic cycle classes. As consequences, we obtain the generalized Hodge conjecture for CM abelian varieties, the Tate conjecture for abelian varieties over finite fields, and the Hodge standard conjecture for abelian varieties in arbitrary characteristic.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">02</span> Algebraic Kuga–Satake correspondences and Hodge conjectures on a K3 quadratic locus <a href="https://github.com/openai/math/blob/main/preprints/Algebraic-Kuga-Satake-correspondences-and-Hodge-conjectures-on-a-K3-quadratic-locus-September-30-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the rational Hodge and generalized Hodge conjectures in every cohomological degree of every self-power of a projective complex K3 surface whose transcendental quadratic space, with its cup-product form, admits a rational isometric embedding in 𝕌_ℚ^(⊕2)⊥⟨-1⟩⁴. This includes every ample P-polarized K3 surface, including all Picard jumps, for P=𝕌⊕ D₈(-1)⊕ D₄(-1). On this locus we construct algebraic correspondences inducing every prescribed standard even-Clifford Kuga–Satake tensor. More generally, for any projective complex K3 surface, algebraicity of one exact standard even-Clifford Kuga–Satake tensor implies both conjectures for every self-power.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">03</span> Weil classes and Hodge classes on abelian powers <a href="https://github.com/openai/math/blob/main/preprints/Weil-classes-and-Hodge-classes-on-abelian-powers-October-6-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the rational Hodge conjecture in every codimension on every self-power of a complex abelian sixfold with an imaginary-quadratic action and a compatible polarization whose rational homological Hermitian form is hyperbolic of signature (3,3). We also prove it in every codimension on every self-power of a complex abelian variety of dimension at most five admitting an imaginary-quadratic action. Both results include nonsimple varieties and special periods with additional endomorphisms. The proof uses the companion theorem on the rational Hodge conjecture for CM abelian varieties.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">04</span> Abelian covers, Gale correspondences, and the Hodge conjecture for powers <a href="https://github.com/openai/math/blob/main/preprints/Abelian-covers-Gale-correspondences-and-the-Hodge-conjecture-for-powers-October-6-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the rational Hodge conjecture on every self-power of the Jacobian at each tensor Hodge-generic point of the full marked variation of a connected abelian cover of curves. This holds in every base genus and for every compatible branching pattern. For any CM abelian variety, the conclusion also holds for every self-power of its product with the Jacobian, on the same Hodge-generic locus. We also prove the conjecture on every self-power of a very general member of the full smooth labelled family of diagonal complete intersections cut out by at most two equations of a common degree, in every dimension and every degree at least two.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">05</span> A Conditional Reduction for Algebraic Kuga–Satake Correspondences <a href="https://github.com/openai/math/blob/main/preprints/A-Conditional-Reduction-for-Algebraic-Kuga-Satake-Correspondences-September-10-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>For a polarized K3 surface whose primitive cohomology has full orthogonal Hodge group, one algebraic correspondence inducing a nonzero map from that cohomology to the second cohomology of an abelian variety suffices to recover the prescribed full Kuga–Satake correspondence. We give an equivalent condition using holomorphic one-forms on a generically finite surface cover. If this input holds very generally in a polarized component, the prescribed correspondence is algebraic throughout that component, for every choice of standard data on the transcendental part. The existence of the initial correspondence remains a hypothesis.</p>
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/032.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/auto.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>385 · Beal&#x27;s conjecture and powerful progressions · 论文自动讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 385 Beal&#x27;s conjecture and powerful progressions</h1>
+    <div class="sub">自动讲解版 · 纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 1–2 分钟</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="../catalog.html">全部影片</a>
+    <a href="384.html">上一期 384</a>
+    <a class="cur" href="385.html">385 · Beal&#x27;s conjecture and powerful pr…</a>
+    <a href="386.html">下一期 386</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">--:--</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音。中文为导读提示，英文为手稿摘要原文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片由目录条目与原文摘要自动生成；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>手稿 1 / 4 · 2026-12-14</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf" target="_blank" rel="noopener">Beal&#x27;s conjecture and primes of order three ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 2 / 4 · 2026-12-14</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf" target="_blank" rel="noopener">The ErdHos–Mollin–Walsh conjecture and gaps in powerful progressions ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 3 / 4 · 2026-12-14</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf" target="_blank" rel="noopener">Simultaneous adelic comparison and arithmetic tensor geometry ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 4 / 4 · 2026-12-14</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf" target="_blank" rel="noopener">Absolute spectral height inequalities on the projective line ↗</a>
+      </div>
+      <div class="meta-item"><b>目录与形式化</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 385 ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener">formalization.yaml ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/docs/385.md" target="_blank" rel="noopener">Lean 文档 385.md ↗</a>
+        <br>Lean 文档：已提供
+      </div>
+      <div class="meta-item"><b>影片信息</b>
+        自动讲解版 · 第 385 号结果 · 数论 / NUMBER THEORY
+        <br>4 篇手稿 · 2026-12-14
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本片为<strong>自动讲解版</strong>：中文为导读提示，数学陈述保留英文原文摘要，仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>原文摘要</h2>
+    <div class="hint">该结果家族各篇手稿的英文摘要原文，保留原始表述以便核对。</div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">01</span> Beal&#x27;s conjecture and primes of order three <a href="https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove Beal’s conjecture. If xⁱ+yʲ=zᵏ in positive integers with i,j,k≥3, then x,y,z have a common prime divisor. The case of equal exponents gives a new proof of Fermat’s Last Theorem. We also solve the Nagell–Ljunggren equation in positive integers and the signed Catalan equation over the rationals. Two signed powers of nonzero rationals with integer exponents at least two, not both two, can sum to one only as 9-8=1, up to interchanging the terms.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">02</span> The ErdHos–Mollin–Walsh conjecture and gaps in powerful progressions <a href="https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>A positive integer is powerful if every prime divisor occurs at least twice. We prove the Erdős–Mollin–Walsh conjecture that no three consecutive positive integers are powerful. More generally, if n-d,n,n+d are powerful integers with n&gt;d&gt;0, then d≥3 and d&gt;n^(1-3/√10)/52. A product formula for measurements on frequency intervals gives a height bound. We finish the cases d=1,2 by a computer-assisted search in pairs of ideal lattices.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">03</span> Simultaneous adelic comparison and arithmetic tensor geometry <a href="https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We compare geometric and local values of nonzero tensors with algebraic integer entries and indices placed in the plane. One geometric functional and one probability law per prime work for every tensor at every positive scale. The sum of the expected losses is bounded by the scale times the average logarithmic Frobenius norm at infinity. In a limit of finite rings we construct measurements on frequency intervals. When independent inputs range over the full ring in a common sector and are initially recorded only at height zero, the cost of measuring a polynomial depends on it only through the least rescaled valuation of its nonconstant coefficients.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">04</span> Absolute spectral height inequalities on the projective line <a href="https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We bound how closely algebraic points on the projective line can approach rational targets at several finite places. The points and orders of approximation may vary from one frequency interval to the next. Under a balance condition the bound uses absolute heights and an explicit quadratic form, with no error depending on the degrees of the points. For nonrational points we remove the condition by adjusting the target heights.</p>
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/385.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/auto.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>

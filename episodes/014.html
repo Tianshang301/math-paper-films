@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>014 · Restricted geometric Langlands, generic Ramanujan and Arthur parameters · 论文自动讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 014 Restricted geometric Langlands, generic Ramanujan and Arthur parameters</h1>
+    <div class="sub">自动讲解版 · 纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 1–2 分钟</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="../catalog.html">全部影片</a>
+    <a href="013.html">上一期 013</a>
+    <a class="cur" href="014.html">014 · Restricted geometric Langlands, g…</a>
+    <a href="015.html">下一期 015</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">--:--</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音。中文为导读提示，英文为手稿摘要原文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片由目录条目与原文摘要自动生成；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>手稿 1 / 8 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Global-Arthur-Enhancements-of-Cuspidal-Excursion-Parameters-October-5-2026/manuscript.pdf" target="_blank" rel="noopener">Global Arthur Enhancements of Cuspidal Excursion Parameters ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 2 / 8 · 2026-09-24</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026/paper.pdf" target="_blank" rel="noopener">Unramified Arthur filtration ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 3 / 8 · 2026-09-24</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Ramanujan-Arthur-Decompositions-of-Cuspidal-Functions-at-Full-Finite-Level-September-24-2026/paper.pdf" target="_blank" rel="noopener">Arthur decompositions at full finite level ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 4 / 8 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Temperedness-at-ramified-places-for-globally-generic-exceptional-groups-October-5-2026/ramified-ramanujan.pdf" target="_blank" rel="noopener">Temperedness at ramified places for globally generic exceptional groups ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 5 / 8 · 2026-09-24</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf" target="_blank" rel="noopener">Restricted geometric Langlands ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 6 / 8 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Constructible-tame-Hecke-eigensheaves-in-positive-characteristic-October-5-2026/constructible-tame-hecke-eigensheaves-positive-characteristic.pdf" target="_blank" rel="noopener">Constructible tame Hecke eigensheaves in positive characteristic ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 7 / 8 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Tame-Hecke-Eigensheaves-with-Several-Marked-Points-October-5-2026/Tame-Hecke-Eigensheaves-with-Several-Marked-Points.pdf" target="_blank" rel="noopener">Tame Hecke Eigensheaves with Several Marked Points ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 8 / 8 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Frobenius-Structures-on-Tame-Hecke-Eigensheaves-October-5-2026/tame-hecke-frobenius.pdf" target="_blank" rel="noopener">Frobenius Structures on Tame Hecke Eigensheaves ↗</a>
+      </div>
+      <div class="meta-item"><b>目录与形式化</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 014 ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener">formalization.yaml ↗</a>
+        <br>Lean 文档：清单中未见
+      </div>
+      <div class="meta-item"><b>影片信息</b>
+        自动讲解版 · 第 014 号结果 · 数论 / NUMBER THEORY
+        <br>8 篇手稿 · 2026-09-24
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本片为<strong>自动讲解版</strong>：中文为导读提示，数学陈述保留英文原文摘要，仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>原文摘要</h2>
+    <div class="hint">该结果家族各篇手稿的英文摘要原文，保留原始表述以便核对。</div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">01</span> Global Arthur Enhancements of Cuspidal Excursion Parameters <a href="https://github.com/openai/math/blob/main/preprints/Global-Arthur-Enhancements-of-Cuspidal-Excursion-Parameters-October-5-2026/manuscript.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>Under the finite-level Ramanujan–Arthur decomposition stated in Theorem 1.1, we construct a global Arthur enhancement for every occurring cuspidal excursion parameter at a specified full finite level for a split connected semisimple group over a global function field. A single algebraic SL₂ and a commuting Weil centralizer map recover the given parameter by diagonal specialization on the entire Weil group, including inertia. The result does not assert ellipticity, Arthur-packet classification, or a multiplicity formula.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">02</span> Unramified Arthur filtration <a href="https://github.com/openai/math/blob/main/preprints/Rationality-of-the-Canonical-Unramified-Arthur-Filtration-September-24-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>Under the characteristic hypotheses of restricted geometric Langlands theory, we prove that the canonical Arthur filtration on finitely supported unramified automorphic functions is defined over ℚ for split connected semisimple groups. The result includes the noncuspidal part and every closed invariant nilpotent support, establishing the rationality conjecture of Gaitsgory–Lafforgue–Raskin in this setting.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">03</span> Arthur decompositions at full finite level <a href="https://github.com/openai/math/blob/main/preprints/Ramanujan-Arthur-Decompositions-of-Cuspidal-Functions-at-Full-Finite-Level-September-24-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove rational and ℚ̄_ℓ decompositions of cuspidal automorphic functions for split semisimple groups over global function fields into subspaces indexed by nilpotent orbits of the dual group. The decompositions hold at every full finite level, with arbitrary divisor multiplicities. Each summand is governed by the same orbit at every unramified place and every complex embedding. At trivial level this proves Conjectures 3.4.5 and 3.4.6 of Gaitsgory–Lafforgue–Raskin. For split connected adjoint absolutely simple groups, we also prove that a cuspidal automorphic representation with one generic unramified local component is tempered at every unramified place. Thus globally generic cuspidal representations in this scope satisfy the unramified part of the generalized Ramanujan conjecture.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">04</span> Temperedness at ramified places for globally generic exceptional groups <a href="https://github.com/openai/math/blob/main/preprints/Temperedness-at-ramified-places-for-globally-generic-exceptional-groups-October-5-2026/ramified-ramanujan.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the generalized Ramanujan conjecture for globally generic cuspidal automorphic representations of split connected adjoint exceptional groups over global function fields. Every local component is tempered, without restrictions on characteristic or ramification depth. The proof extends the unramified Ramanujan theorem of a companion paper to all ramified places.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">05</span> Restricted geometric Langlands <a href="https://github.com/openai/math/blob/main/preprints/The-Restricted-Geometric-Langlands-Equivalence-in-Positive-Characteristic-September-24-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the ℚ̄_ℓ-linear restricted geometric Langlands equivalence for smooth projective connected curves and connected reductive groups in characteristic p gt; 0, with ℓ ≠ p, in two regimes. Over 𝔽̄_q, we assume the four characteristic conditions of the restricted theory stated below. Over arbitrary algebraically closed fields, we assume these conditions and additionally that p is very good and does not divide the Weyl-group order. This proves Gaitsgory–Raskin&#x27;s full-support conjecture [[12, Conjecture 1.3.10]](https://arxiv.org/abs/2508.02237v1) in these regimes.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">06</span> Constructible tame Hecke eigensheaves in positive characteristic <a href="https://github.com/openai/math/blob/main/preprints/Constructible-tame-Hecke-eigensheaves-in-positive-characteristic-October-5-2026/constructible-tame-hecke-eigensheaves-positive-characteristic.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We construct nonzero locally constructible perverse Hecke eigensheaves with Borel level at one marked point on a smooth projective curve of genus at least two over an algebraic closure of a finite field. The parameter is a Zariski-dense geometric ℓ-adic local system with tame regular-unipotent monodromy. The group is simple and simply connected and satisfies four explicit Lie-theoretic characteristic hypotheses. The eigensheaves have parabolic nilpotent singular support, and their eigenisomorphisms are compatible with tensor products, permutations, and fusion.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">07</span> Tame Hecke Eigensheaves with Several Marked Points <a href="https://github.com/openai/math/blob/main/preprints/Tame-Hecke-Eigensheaves-with-Several-Marked-Points-October-5-2026/Tame-Hecke-Eigensheaves-with-Several-Marked-Points.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>For SLₙ in characteristic p gt; n, we construct nonzero locally constructible perverse Hecke eigensheaves with Borel level at two or more marked points on a smooth projective curve of genus at least two over an algebraic closure of a finite field. The parameter is a Zariski-dense geometric ℓ-adic PGLₙ-local system with unipotent tame monodromy; its nilpotent logarithms may have any Jordan type, including zero. The eigensheaves have parabolic nilpotent singular support, and their eigenisomorphisms retain the full tensor and fusion structure.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">08</span> Frobenius Structures on Tame Hecke Eigensheaves <a href="https://github.com/openai/math/blob/main/preprints/Frobenius-Structures-on-Tame-Hecke-Eigensheaves-October-5-2026/tame-hecke-frobenius.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We construct nonzero perverse Weil Hecke eigensheaves for SLₙ with Borel level at one marked point, after a finite extension of the field of constants. The parameter is a geometrically dense arithmetic PGLₙ-local system with tame regular-unipotent monodromy on a once-punctured curve of genus at least two over a finite field of characteristic p gt; n. The full multi-leg eigenstructure is Frobenius compatible with the prescribed arithmetic eigenvalue, and the geometric sheaf has parabolic nilpotent singular support.</p>
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/014.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/auto.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>

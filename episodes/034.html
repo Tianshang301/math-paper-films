@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>034 · Log abundance and effective Iitaka fibrations · 论文自动讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 034 Log abundance and effective Iitaka fibrations</h1>
+    <div class="sub">自动讲解版 · 纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 1–2 分钟</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="../catalog.html">全部影片</a>
+    <a href="033.html">上一期 033</a>
+    <a class="cur" href="034.html">034 · Log abundance and effective Iitak…</a>
+    <a href="035.html">下一期 035</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">--:--</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音。中文为导读提示，英文为手稿摘要原文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片由目录条目与原文摘要自动生成；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>手稿 1 / 14 · 2026-10-06</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Log-abundance-for-compact-Kahler-spaces-under-logarithmic-Iitaka-subadditivity-October-6-2026/main.pdf" target="_blank" rel="noopener">Log abundance for compact Kähler spaces ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 2 / 14 · 2026-10-05</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Uniform-indices-for-semi-log-canonical-log-Calabi-Yau-pairs-October-5-2026/uniform-slc-index.pdf" target="_blank" rel="noopener">Uniform indices for semi-log-canonical log Calabi–Yau pairs ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 3 / 14 · 2026-10-06</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Conditional-good-minimal-models-for-compact-Kahler-fourfolds-October-6-2026/paper.pdf" target="_blank" rel="noopener">Conditional Kähler good minimal models ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 4 / 14 · 2026-09-24</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Log-abundance-in-characteristic-zero-September-24-2026/paper.pdf" target="_blank" rel="noopener">Log abundance in characteristic zero ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 5 / 14 · 2026-09-27</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Minimal-metrics-and-interior-injectivity-for-nef-adjoints-September-27-2026/paper.pdf" target="_blank" rel="noopener">Minimal metrics and interior injectivity ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 6 / 14 · 2026-09-27</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Fourfold-nonvanishing-by-minimal-metrics-and-moving-jets-September-27-2026/paper.pdf" target="_blank" rel="noopener">Fourfold nonvanishing ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 7 / 14 · 2026-09-27</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Lifting-sections-from-the-reduced-support-of-an-adjoint-September-27-2026/paper.pdf" target="_blank" rel="noopener">Lifting sections from reduced support ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 8 / 14 · 2026-09-24</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Schnell-fiber-spaces-and-good-canonical-models-September-24-2026/paper.pdf" target="_blank" rel="noopener">Schnell fiber spaces ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 9 / 14 · 2026-10-04</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Uniform-log-Iitaka-fibrations-and-bounded-moduli-denominators-October-4-2026/uniform-log-iitaka.pdf" target="_blank" rel="noopener">Uniform log Iitaka fibrations ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 10 / 14 · 2026-10-03</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Uniform-Pluricanonical-Iitaka-Fibrations-October-3-2026/paper.pdf" target="_blank" rel="noopener">Uniform pluricanonical Iitaka fibrations ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 11 / 14 · 2026-09-27</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Relative-denominators-and-effective-systems-for-log-Calabi-Yau-fibrations-September-27-2026/paper.pdf" target="_blank" rel="noopener">Log Calabi–Yau fibrations ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 12 / 14 · 2026-09-25</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-Stein-degree-bounds-for-log-Calabi-Yau-pairs-September-25-2026/paper.pdf" target="_blank" rel="noopener">Arithmetic Stein-degree bounds ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 13 / 14 · 2026-09-26</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Uniform-effective-log-Iitaka-fibrations-for-fourfolds-September-26-2026/paper.pdf" target="_blank" rel="noopener">Log Iitaka fibrations for fourfolds ↗</a>
+      </div>
+      <div class="meta-item"><b>手稿 14 / 14 · 2026-09-27</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Abundance-after-nonvanishing-for-compact-Kahler-fourfolds-September-27-2026/paper.pdf" target="_blank" rel="noopener">Compact Kähler fourfolds after nonvanishing ↗</a>
+      </div>
+      <div class="meta-item"><b>目录与形式化</b>
+        <a href="https://github.com/openai/math/blob/main/CONTENTS.md" target="_blank" rel="noopener">CONTENTS.md · 034 ↗</a> ·
+        <a href="https://github.com/openai/math/blob/main/lean/formalization.yaml" target="_blank" rel="noopener">formalization.yaml ↗</a>
+        <br>Lean 文档：清单中未见
+      </div>
+      <div class="meta-item"><b>影片信息</b>
+        自动讲解版 · 第 034 号结果 · 代数与复几何 / ALGEBRAIC &amp; COMPLEX GEOMETRY
+        <br>14 篇手稿 · 2026-09-24
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本片为<strong>自动讲解版</strong>：中文为导读提示，数学陈述保留英文原文摘要，仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>原文摘要</h2>
+    <div class="hint">该结果家族各篇手稿的英文摘要原文，保留原始表述以便核对。</div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">01</span> Log abundance for compact Kähler spaces <a href="https://github.com/openai/math/blob/main/preprints/Log-abundance-for-compact-Kahler-spaces-under-logarithmic-Iitaka-subadditivity-October-6-2026/main.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>Assume logarithmic Iitaka subadditivity for surjective morphisms with connected fibers between smooth projective complex varieties with compatible reduced simple normal crossing boundaries. We prove log abundance for normal irreducible compact Kähler spaces in every dimension: for a log canonical pair (X,Δ) with effective rational boundary and K_X+Δ ℚ-Cartier, analytic nefness of K_X+Δ implies semiampleness.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">02</span> Uniform indices for semi-log-canonical log Calabi–Yau pairs <a href="https://github.com/openai/math/blob/main/preprints/Uniform-indices-for-semi-log-canonical-log-Calabi-Yau-pairs-October-5-2026/uniform-slc-index.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove a uniform index theorem for connected projective semi-log-canonical log Calabi–Yau pairs in every fixed dimension at least four over an algebraically closed field of characteristic zero. For boundary coefficients in a fixed finite rational set, a single multiple of the log canonical divisor is Cartier and linearly trivial. The multiple depends only on the dimension and coefficient set, not on the number of irreducible components. Together with the established theorem in dimensions at most three, this resolves the finite-rational-coefficient semi-log-canonical index conjecture.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">03</span> Conditional Kähler good minimal models <a href="https://github.com/openai/math/blob/main/preprints/Conditional-good-minimal-models-for-compact-Kahler-fourfolds-October-6-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>Assuming orbifold Iitaka subadditivity and abundance for nef fourfold adjoints of nonnegative Kodaira dimension, we prove the existence of good minimal models for globally strongly ℚ-factorial compact Kähler klt fourfold pairs with effective rational boundary and analytically pseudo-effective actual ℚ-Cartier adjoint. The ordinary fourfold minimal model program supplies the nef endpoint. We prove nonvanishing by fibration arguments and, in algebraic dimension zero, by singular metrics, holomorphic foliations, and extension from a reduced boundary. The projective abundance argument used in the proof is included in full.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">04</span> Log abundance in characteristic zero <a href="https://github.com/openai/math/blob/main/preprints/Log-abundance-in-characteristic-zero-September-24-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the rational-boundary log abundance conjecture in every dimension over algebraically closed fields of characteristic zero: every nef ℚ-Cartier log canonical divisor on a projective log canonical pair with effective rational boundary is semiample. Over ℂ, the proof also establishes canonical nonvanishing for smooth projective varieties in every dimension.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">05</span> Minimal metrics and interior injectivity <a href="https://github.com/openai/math/blob/main/preprints/Minimal-metrics-and-interior-injectivity-for-nef-adjoints-September-27-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>Let (H,Θ) be a projective complex klt pair with effective rational boundary and nef ℚ-Cartier adjoint. On any projective log resolution, minimal semipositive metrics on the pulled-back adjoint exist and have zero Lelong numbers everywhere. On smooth projective complex varieties, we also prove an H¹-injectivity theorem for rational interior boundaries with simple-normal-crossing support when both endpoint bundles carry zero-Lelong semipositive metrics.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">06</span> Fourfold nonvanishing <a href="https://github.com/openai/math/blob/main/preprints/Fourfold-nonvanishing-by-minimal-metrics-and-moving-jets-September-27-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove canonical nonvanishing for smooth connected projective complex fourfolds: if K_X is pseudo-effective, then H⁰(X,mK_X)≠0 for some positive integer m.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">07</span> Lifting sections from reduced support <a href="https://github.com/openai/math/blob/main/preprints/Lifting-sections-from-the-reduced-support-of-an-adjoint-September-27-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>For a projective ℚ-factorial dlt pair with effective rational boundary over an algebraically closed field of characteristic zero, we prove that the adjoint has positive Iitaka dimension whenever a nonzero effective Cartier multiple is supported on the coefficient-one boundary and restricts to a semiample line bundle on its whole reduced support. This gives log abundance after nonvanishing in dimension at most four over ℂ.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">08</span> Schnell fiber spaces <a href="https://github.com/openai/math/blob/main/preprints/Schnell-fiber-spaces-and-good-canonical-models-September-24-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the Campana–Peternell inequality κ(X)≥κ(D) for a smooth connected projective complex variety X and an effective Cartier divisor D whenever m₀K_X-D is pseudo-effective for some positive integer m₀. For an algebraic fiber space fcolon X→ Y between smooth connected projective complex varieties, the hypothesis that m₀K_X-f^*H is pseudo-effective with H ample Cartier gives κ(X)=κ(F)+dim Y for a very general smooth fiber F, as well as nonzero sections of mK_X-f^*H for all sufficiently large divisible m.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">09</span> Uniform log Iitaka fibrations <a href="https://github.com/openai/math/blob/main/preprints/Uniform-log-Iitaka-fibrations-and-bounded-moduli-denominators-October-4-2026/uniform-log-iitaka.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>For normal projective log canonical pairs over algebraically closed fields of characteristic zero, of fixed dimension d ≥ 5 and with effective boundary coefficients in a fixed finite rational set, we prove that one complete rounded pluricanonical system generates the full Iitaka field whenever the ℚ-Cartier log canonical divisor has nonnegative Kodaira dimension. Its degree depends only on the dimension and coefficient set. For the paper&#x27;s normalized canonical bundle formulae over ℂ, we also bound the Cartier denominators of the moduli divisors on smooth projective determining models in terms of the dimension and coefficient set.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">10</span> Uniform pluricanonical Iitaka fibrations <a href="https://github.com/openai/math/blob/main/preprints/Uniform-Pluricanonical-Iitaka-Fibrations-October-3-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the effective Iitaka fibration conjecture in characteristic zero. For each dimension, one pluricanonical degree defines the Iitaka fibration of every smooth integral projective variety of that dimension and nonnegative Kodaira dimension over an algebraically closed field. The associated sections generate the full Iitaka function field.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">11</span> Log Calabi–Yau fibrations <a href="https://github.com/openai/math/blob/main/preprints/Relative-denominators-and-effective-systems-for-log-Calabi-Yau-fibrations-September-27-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove uniform denominator and effective-system bounds for log Calabi-Yau fibrations from projective log canonical complex pairs of dimension at most four onto positive-dimensional bases, with boundary coefficients in a fixed finite rational set. The bounds give a uniform trivializing degree and a uniform b-Cartier multiple of the moduli b-divisor. When the base divisor is big, a uniform complete rounded adjoint system has section ratios generating the full base function field.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">12</span> Arithmetic Stein-degree bounds <a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-Stein-degree-bounds-for-log-Calabi-Yau-pairs-September-25-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>Fix d ≥ 1 and t gt; 0. Let (X,B) be an ordinary projective log canonical ℚ-pair of dimension d over a characteristic-zero field k, with X normal and integral, H⁰(X,𝒪_X)=k, B effective, and K_X+B∼_ℚ0. We prove that every prime component S of B with coefficient at least t satisfies [k_S:k]≤ N(d,t), where k_S is the relative algebraic closure of k in k(S). This also bounds the Stein degree of S over k, proving the contraction-to-a-point formulation of Birkar&#x27;s Stein-degree conjecture for ordinary ℚ-pairs.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">13</span> Log Iitaka fibrations for fourfolds <a href="https://github.com/openai/math/blob/main/preprints/Uniform-effective-log-Iitaka-fibrations-for-fourfolds-September-26-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove the finite-rational-coefficient case of the effective log Iitaka conjecture in dimension four. For normal projective log canonical complex fourfolds with boundary coefficients in a fixed finite rational set and pseudo-effective rational Cartier adjoint, one uniform degree makes the complete rounded reflexive system nonempty and its section ratios generate the full Iitaka field. We also prove a uniform canonical index bound for projective klt complex fourfolds with rationally trivial canonical divisor.</p>
+    </div>
+    <div class="abstract-block">
+      <div class="abs-head"><span class="abs-no">14</span> Compact Kähler fourfolds after nonvanishing <a href="https://github.com/openai/math/blob/main/preprints/Abundance-after-nonvanishing-for-compact-Kahler-fourfolds-September-27-2026/paper.pdf" target="_blank" rel="noopener">PDF ↗</a></div>
+      <p>We prove semiampleness of the actual ℚ-Cartier adjoint K_X+Δ of a normal connected compact Kähler klt fourfold whenever it is analytically nef and some positive Cartier multiple has a nonzero section. The boundary is effective and rational; the fourfold need not be projective or ℚ-factorial. In Iitaka dimension zero, a positive Cartier multiple is the trivial holomorphic line bundle.</p>
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/034.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/auto.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>

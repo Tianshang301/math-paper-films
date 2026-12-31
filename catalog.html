@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全部影片 · 382 部 · 纸上数学</title>
+<link rel="stylesheet" href="assets/paper.css">
+<style>
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:22px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);padding:16px 18px}
+.stat b{display:block;font-family:Georgia,serif;font-size:30px;font-weight:900;letter-spacing:1px}
+.stat span{display:block;margin-top:4px;font-size:12px;letter-spacing:2px;color:var(--soft)}
+.cat-tools{background:var(--card);border:1px solid var(--line);padding:18px 22px;margin-top:22px}
+.cat-row1{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.cat-search{flex:1;min-width:240px;background:transparent;border:1px solid var(--line);padding:10px 14px;
+  font-family:inherit;font-size:15px;color:var(--ink);outline:none;letter-spacing:.5px}
+.cat-search:focus{border-color:var(--accent)}
+.cat-check{font-size:13px;color:var(--soft);display:flex;gap:7px;align-items:center;cursor:pointer;letter-spacing:1px;user-select:none}
+.cat-check input{accent-color:var(--accent);width:15px;height:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--soft);font-family:inherit;
+  padding:6px 12px;font-size:12.5px;letter-spacing:.5px;cursor:pointer;border-radius:2px}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.6;margin-left:5px;font-size:11px}
+.cat-count{font-size:13px;color:var(--soft);letter-spacing:1.5px;margin:20px 2px 0}
+.cat-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.cat-row{display:grid;grid-template-columns:78px 1fr 74px;gap:16px;align-items:start;
+  background:var(--card);border:1px solid var(--line);padding:16px 20px 15px;border-bottom:1px solid var(--line);
+  transition:transform .15s,border-color .15s;box-shadow:0 14px 34px -30px rgba(60,45,20,.5)}
+.cat-row:hover{transform:translateY(-2px);border-color:var(--accent);color:inherit}
+.cat-no{font-family:Georgia,serif;font-size:26px;font-weight:900;letter-spacing:1px;padding-top:2px}
+.cat-title{font-size:18px;font-weight:700;letter-spacing:.3px;line-height:1.45}
+.cat-desc{font-size:13px;color:var(--soft);line-height:1.75;margin-top:5px}
+.cat-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:11.5px;letter-spacing:1px;color:var(--soft)}
+.cat-meta .tag-lean{color:var(--teal);font-weight:700}
+.cat-meta .tag-kind{padding:1px 7px;border:1px solid var(--line)}
+.cat-meta .tag-kind.hand{color:var(--accent);border-color:var(--accent)}
+.cat-go{font-size:13px;color:var(--soft);letter-spacing:1px;text-align:right;padding-top:6px}
+.cat-row:hover .cat-go{color:var(--accent)}
+.cat-empty{padding:50px 20px;text-align:center;color:var(--soft);font-size:14px;letter-spacing:1px;border:1px dashed var(--line);background:var(--card)}
+@media(max-width:640px){
+  .cat-row{grid-template-columns:54px 1fr;gap:10px}
+  .cat-go{display:none}
+  .cat-no{font-size:21px}
+  .cat-title{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>全部影片 <em>·</em> 382 部</h1>
+    <div class="sub">自动讲解版 377 部 + 人工精讲版 5 部<br>覆盖 openai/math 全部 382 个结果家族</div>
+  </div>
+  <div class="nav">
+    <a href="index.html">展映厅</a>
+    <a class="cur" href="catalog.html">全部影片</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="cat-tools">
+    <div class="cat-row1">
+      <input class="cat-search" id="q" type="search" placeholder="搜索标题、编号、学科或摘要关键词…" autocomplete="off" spellcheck="false">
+      <label class="cat-check"><input type="checkbox" id="leanOnly"> 只看有 Lean 文档</label>
+      <label class="cat-check"><input type="checkbox" id="handOnly"> 只看人工精讲版</label>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="cat-count" id="count"></div>
+  <div class="cat-list" id="list"></div>
+
+  <div class="disclaimer">
+    每部影片均为 1920×1080 Canvas 确定性逐帧渲染、无配音、中英双语字幕：<strong>精讲版</strong>（001–005）依据论文原文逐幕讲解；<strong>自动讲解版</strong>（其余 377 部）由目录条目与英文摘要自动生成，中文为导读提示、数学陈述保留英文原文，不含逐行证明拆解。原仓库说明这些手稿属「原始研究数据」、非同行评议，署名与优先权以数学社群为准；原仓库采用 Apache-2.0 许可，本站点为非官方讲解与展示，不构成数学正确性背书。
+  </div>
+
+  <footer>
+    纸上数学 · 382 部讲解片 · 1920×1080 Canvas 逐帧渲染 · 数据快照 2026-12-31
+  </footer>
+</div>
+<script src="data/catalog.js"></script>
+<script>
+(function(){
+  var DATA = (window.CATALOG && window.CATALOG.families) || [];
+  var state = { q:'', disc:'全部', lean:false, hand:false };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function uniq(a){ return a.filter(function(x,i){ return a.indexOf(x)===i; }); }
+
+  // 统计
+  var totalMan = DATA.reduce(function(s,d){ return s + d.n; }, 0);
+  var leanCount = DATA.filter(function(d){ return d.lean; }).length;
+  var discList = uniq(DATA.map(function(d){ return d.zh; }));
+  var handCount = DATA.filter(function(d){ return d.kind==='hand'; }).length;
+  var stats = [
+    [DATA.length, '结果家族'],
+    [totalMan, '篇手稿'],
+    [discList.length, '个学科'],
+    [leanCount, '份 Lean 文档'],
+    [handCount + ' + ' + (DATA.length - handCount), '精讲 + 自动']
+  ];
+  document.getElementById('stats').innerHTML = stats.map(function(s){
+    return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';
+  }).join('');
+
+  // 学科筛选
+  var chips = document.getElementById('chips');
+  function renderChips(){
+    var counts = {};
+    DATA.forEach(function(d){ counts[d.zh] = (counts[d.zh]||0) + 1; });
+    var html = '<button class="chip'+(state.disc==='全部'?' on':'')+'" data-disc="全部">全部<i>'+DATA.length+'</i></button>';
+    discList.forEach(function(name){
+      html += '<button class="chip'+(state.disc===name?' on':'')+'" data-disc="'+esc(name)+'">'+esc(name)+'<i>'+counts[name]+'</i></button>';
+    });
+    chips.innerHTML = html;
+  }
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    state.disc = b.getAttribute('data-disc'); renderChips(); render();
+  });
+
+  var qEl = document.getElementById('q');
+  qEl.addEventListener('input', function(){ state.q = qEl.value.trim().toLowerCase(); render(); });
+  document.getElementById('leanOnly').addEventListener('change', function(e){ state.lean = e.target.checked; render(); });
+  document.getElementById('handOnly').addEventListener('change', function(e){ state.hand = e.target.checked; render(); });
+
+  function match(d){
+    if(state.disc !== '全部' && d.zh !== state.disc) return false;
+    if(state.lean && !d.lean) return false;
+    if(state.hand && d.kind !== 'hand') return false;
+    if(!state.q) return true;
+    var hay = (d.id + ' ' + d.title + ' ' + d.zh + ' ' + d.en + ' ' + d.d).toLowerCase();
+    return state.q.split(/\s+/).every(function(w){ return hay.indexOf(w) >= 0; });
+  }
+  function render(){
+    var rows = DATA.filter(match);
+    document.getElementById('count').textContent = '显示 ' + rows.length + ' / ' + DATA.length + ' 部' + (state.disc!=='全部' ? ' · ' + state.disc : '');
+    var list = document.getElementById('list');
+    if(!rows.length){
+      list.innerHTML = '<div class="cat-empty">没有符合条件的影片。试试换一个关键词，或点「全部」重置筛选。</div>';
+      return;
+    }
+    list.innerHTML = rows.map(function(d){
+      var date = d.from ? (d.from === d.to || !d.to ? d.from : d.from + ' → ' + d.to) : '';
+      return '<a class="cat-row" href="episodes/'+esc(d.id)+'.html">' +
+        '<div class="cat-no">'+esc(d.id)+'</div>' +
+        '<div class="cat-main">' +
+          '<div class="cat-title">'+esc(d.title)+'</div>' +
+          '<div class="cat-desc">'+esc(d.d)+'</div>' +
+          '<div class="cat-meta">' +
+            '<span>'+esc(d.zh)+'</span>' +
+            '<span>'+d.n+' 篇手稿</span>' +
+            (date ? '<span>'+esc(date)+'</span>' : '') +
+            (d.lean ? '<span class="tag-lean">Lean 文档 ✓</span>' : '') +
+            '<span class="tag-kind '+d.kind+'">'+(d.kind==='hand' ? '人工精讲版' : '自动讲解版')+'</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cat-go">观看 →</div>' +
+      '</a>';
+    }).join('');
+  }
+  // 支持 catalog.html#number-theory 这类学科直达
+  var hash = decodeURIComponent((location.hash||'').slice(1));
+  if(hash && discList.indexOf(hash) >= 0) state.disc = hash;
+  renderChips(); render();
+})();
+</script>
+</body>
+</html>
