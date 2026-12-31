@@ -7,7 +7,7 @@
 - 第 002 期 · 完整 BSD 公式：https://tianshang301.github.io/math-paper-films/episodes/002.html
 - 第 003 期 · 准黎曼猜想：https://tianshang301.github.io/math-paper-films/episodes/003.html
 - 第 004 期 · Q 上的希尔伯特第十问题：https://tianshang301.github.io/math-paper-films/episodes/004.html
-- 第 005 期 · Catalan 常数无理：https://tianshang301.github.io/math-paper-films/episodes/005.html：https://tianshang301.github.io/math-paper-films/episodes/004.html
+- 第 005 期 · Catalan 常数无理：https://tianshang301.github.io/math-paper-films/episodes/005.html
 
 ## 结构
 
