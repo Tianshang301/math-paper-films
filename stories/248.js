@@ -1,3 +1,0 @@
-/* 自动讲解版 · 248 · Thompson's group F is nonamenable
-   数据源：data/catalog.json（overview.tex + CONTENTS.md + lean/docs） */
-window.AUTO_DATA = {"id":"248","title":"Thompson's group F is nonamenable","desc":"Proves that Thompson's group F, the group of dyadic piecewise linear homeomorphisms of the interval, is nonamenable, resolving its longstanding amenability problem.","disciplineZh":"群论","disciplineEn":"GROUP THEORY","hasLeanDoc":true,"dateFrom":"2026-09-23","dateTo":"2026-09-23","mans":[{"title":"Thompson's group F is nonamenable","date":"2026-09-23","abstract":"We prove that Thompson's group F is nonamenable. This confirms Geoghegan's conjecture and resolves the amenability problem for F."}]};

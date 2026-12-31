@@ -1,3 +1,0 @@
-/* 自动讲解版 · 241 · Rigidity of the Turing degrees
-   数据源：data/catalog.json（overview.tex + CONTENTS.md + lean/docs） */
-window.AUTO_DATA = {"id":"241","title":"Rigidity of the Turing degrees","desc":"Every order automorphism of the Turing degrees is the identity, resolving their rigidity problem. Thus no nontrivial relabeling of degrees preserves the ordering by relative computability.","disciplineZh":"数理逻辑","disciplineEn":"MATHEMATICAL LOGIC","hasLeanDoc":true,"dateFrom":"2026-09-24","dateTo":"2026-09-24","mans":[{"title":"Rigidity of the Turing degrees","date":"2026-09-24","abstract":"We prove that every order automorphism of the full partial order of Turing degrees is the identity, resolving the rigidity conjecture for the Turing degrees positively."}]};
