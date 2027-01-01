@@ -27,7 +27,61 @@ let ctx=null;
 function initEngine(canvas){
   ctx=canvas.getContext('2d');
   makeNoise();makeVignette();
+  initMath();
   return ctx;
+}
+
+/* ---------- KaTeX 公式层 ----------
+   画布排不了 TeX：公式由 KaTeX 排成 HTML，绝对定位在画布之上的矢量层里，
+   每帧由 tex() 按分镜时间同步透明度；未被当帧触及的公式自动隐藏。 */
+const MATH_K=0.94;
+let mathLayer=null,mathSpace=null;
+const mathItems=new Map();
+let mathFrameId=0;
+function initMath(){
+  mathLayer=document.getElementById('mathLayer');
+  mathSpace=document.getElementById('mathSpace');
+  if(!mathLayer||!mathSpace)return;
+  const fit=()=>{const st=mathLayer.parentElement;if(st)mathSpace.style.transform=`scale(${st.clientWidth/W})`;};
+  window.addEventListener('resize',fit);
+  fit();
+}
+function mathBegin(){mathFrameId++;}
+function mathEnd(t,sweepTimes){
+  if(!mathSpace)return;
+  for(const it of mathItems.values()){
+    if(it.frame!==mathFrameId){it.el.style.visibility='hidden';it.el.style.opacity=0;}
+  }
+  // 章节墨扫转场期间遮住公式层
+  let occ=false;
+  for(const tc of sweepTimes||[]){if(t>=tc-.85&&t<=tc+.55){occ=true;break;}}
+  mathSpace.style.opacity=occ?'0':'1';
+}
+function tex(str,x,y,o={}){
+  if(!mathSpace||typeof katex==='undefined')return;
+  const{size=26,color=C.ink,align='left',alpha=1,display=false,dy=0,pad=0}=o;
+  const px=Math.round(size*MATH_K*100)/100;
+  const key=`${x}|${(y+dy).toFixed(1)}|${px}|${align}|${color}|${display?1:0}|${str}`;
+  let it=mathItems.get(key);
+  if(!it){
+    const el=document.createElement('span');el.className='mathitem';
+    el.style.left=x+'px';el.style.top=(y+dy)+'px';
+    el.style.fontSize=px+'px';el.style.color=color;
+    try{
+      katex.render(str,el,{displayMode:display,throwOnError:false,strict:'ignore',trust:true});
+    }catch(e){el.textContent=str;}
+    const tx=align==='center'?'-50%':align==='right'?'-100%':'0';
+    el.style.transform=`translate(${tx},-50%)`;
+    mathSpace.appendChild(el);
+    it={el,frame:0};
+    mathItems.set(key,it);
+  }
+  if(it.frame!==mathFrameId){it.el.style.visibility='visible';it.frame=mathFrameId;}
+  it.el.style.opacity=clamp(alpha,0,1);
+}
+/* 以文字基线 y 为参照调用 KaTeX（与 txt2 的位置习惯一致） */
+function mtex(str,x,y,o={}){
+  tex(str,x,y-Math.round((o.size||26)*0.34),o);
 }
 function setF(size,weight=400,f=FONT){ctx.font=`${weight} ${size}px ${f}`;}
 function tracked(str,x,y,ls,align='left'){
@@ -375,11 +429,14 @@ function arrow(x1,y1,x2,y2,lt,t0,{color=C.ink,lw=2}={}){
 /* ---------- 总渲染入口 ---------- */
 function render(t,story){
   t=clamp(t,0,story.duration);
+  mathBegin();
   drawPaper(t);drawDust(t);drawBeats(t,story.beats);
   let sc=story.scenes[0];
   for(const s of story.scenes)if(t>=s.t0)sc=s;
   sc.draw(t-sc.t0,t);
-  drawSweep(t,story.chapters.slice(1).map(c=>c.t));
+  const sweepTimes=story.chapters.slice(1).map(c=>c.t);
+  drawSweep(t,sweepTimes);
+  mathEnd(t,sweepTimes);
   drawHUD(t,story);
   drawSubtitle(t,story);
 }

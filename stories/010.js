@@ -99,23 +99,23 @@ window.STORY = {
       const cl=lt-3.6;
       // 左上：完整 Hecke 代数
       cardFrame(160,168,780,216,cl,.3,{label:'THE FULL HECKE ALGEBRA'});
-      txt2('M_i(Γ₁(N)) : 权 i 的全纯模形式（含 Eisenstein）',190,240,{size:19,color:C.soft,alpha:fadeIn(cl,.5,.5)});
-      txt2('T≤k(N) 由 Tℓ 与 ℓSℓ 生成 (ℓ ∤ 2N)',190,280,{size:22,weight:700,alpha:fadeIn(cl,.7,.5)});
-      txt2('Sℓ = ℓⁱ⁻²⟨ℓ⟩ 于权 i',190,314,{size:20,color:C.soft,f:NUMF,alpha:fadeIn(cl,.85,.5)});
-      txt2('T₂(N) = lim← Z₂ ⊗ T≤k(N)',190,352,{size:26,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`M_i(\Gamma_1(N))\text{：权 }i\text{ 的全纯模形式（含 Eisenstein）}`,190,240,{size:19,color:C.soft,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`\mathbb T_{\le k}(N)\ \text{由}\ T_\ell\ \text{与}\ \ell S_\ell\ \text{生成}\quad(\ell\nmid 2N)`,190,280,{size:23,alpha:fadeIn(cl,.7,.5)});
+      mtex(String.raw`S_\ell=\ell^{\,i-2}\langle\ell\rangle\quad\text{于权 }i`,190,314,{size:20,color:C.soft,alpha:fadeIn(cl,.85,.5)});
+      mtex(String.raw`T_2(N)=\varprojlim\,\mathbf Z_2\otimes\mathbb T_{\le k}(N)`,190,352,{size:28,color:C.accent,alpha:fadeIn(cl,1.0,.5)});
       // 右上：结论的形状
       cardFrame(970,168,780,216,cl,.8,{accent:true,label:'THE CONCLUSION · PRO-MODULARITY'});
-      txt2('λ(Tℓ) = tr r(Frobℓ)',1000,242,{size:25,weight:700,f:NUMF,alpha:fadeIn(cl,.9,.5)});
-      txt2('λ(ℓSℓ) = det r(Frobℓ)',1000,286,{size:25,weight:700,f:NUMF,alpha:fadeIn(cl,1.05,.5)});
-      txt2('Z² − TℓZ + ℓSℓ   （Frobenius 约定）',1000,324,{size:19,color:C.soft,f:NUMF,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`\lambda(T_\ell)=\operatorname{tr} r(\mathrm{Frob}_\ell)`,1000,242,{size:25,alpha:fadeIn(cl,.9,.5)});
+      mtex(String.raw`\lambda(\ell S_\ell)=\det r(\mathrm{Frob}_\ell)`,1000,286,{size:25,alpha:fadeIn(cl,1.05,.5)});
+      mtex(String.raw`Z^2-T_\ell Z+\ell S_\ell\qquad(\text{Frobenius 约定})`,1000,324,{size:19,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
       txt2('N 为奇，且含 r 的每个奇分歧素数',1000,356,{size:18,color:C.soft,alpha:fadeIn(cl,1.35,.5)});
       // 主定理
       rect(160,404,1590,226,{fill:'rgba(246,239,223,.92)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,1.5,.5)});
       rect(160,404,5,226,{fill:C.accent,alpha:fadeIn(cl,1.5,.5)});
-      txt2('THEOREM 1.1 · E/Q₂ finite · r: G(Q) → GL₂(E) continuous, absolutely irreducible, odd',192,442,{size:17,color:C.accent,weight:700,ls:1.2,alpha:fadeIn(cl,1.6,.5)});
-      txt2('∃ 奇 N ⊇ {r 的奇分歧素数} ,  ∃ λ: T₂(N) → O_E 连续 Z₂-代数同态',192,492,{size:29,weight:900,alpha:fadeIn(cl,1.8,.5)});
-      txt2('⇒  λ(Tℓ) = tr r(Frobℓ) ,   λ(ℓSℓ) = det r(Frobℓ)   (ℓ ∤ 2N)',192,540,{size:27,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,2.0,.5)});
-      txt2('det r(c) = −1 · 只在有限多素数处分歧 · 紧像保 O_E-格 ⇒ 迹与行列式都整',192,578,{size:18,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`\textbf{THEOREM 1.1}\quad E/\mathbf Q_2\ \text{finite}\quad r\colon G_{\mathbf Q}\to \mathrm{GL}_2(E)\ \text{continuous, absolutely irreducible, odd}`,192,442,{size:17,color:C.accent,alpha:fadeIn(cl,1.6,.5)});
+      mtex(String.raw`\exists\ \text{奇 }N\supseteq\{r\text{ 的奇分歧素数}\},\quad \exists\,\lambda\colon T_2(N)\to\mathcal O_E\ \text{连续 }\mathbf Z_2\text{-代数同态}`,192,492,{size:29,alpha:fadeIn(cl,1.8,.5)});
+      mtex(String.raw`\Rightarrow\quad\lambda(T_\ell)=\operatorname{tr} r(\mathrm{Frob}_\ell),\quad\lambda(\ell S_\ell)=\det r(\mathrm{Frob}_\ell)\quad(\ell\nmid 2N)`,192,540,{size:27,color:C.accent,alpha:fadeIn(cl,2.0,.5)});
+      mtex(String.raw`\det r(c)=-1\ \cdot\ \text{只在有限多素数处分歧}\ \cdot\ \text{紧像保 }\mathcal O_E\text{-格}\ \Rightarrow\ \text{迹与行列式都整}`,192,578,{size:18,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
       txt2('对半单化剩余表示不加任何条件 —— 包括标量剩余与可约剩余',192,606,{size:18,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
       // 底部三条
       const bot=[['只断言出现','完备 Hecke 代数中的一个点','不宣称经典模性，无 de Rham 假设'],
@@ -137,20 +137,20 @@ window.STORY = {
       rect(160,168,1590,148,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.4,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,148,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('NORMALIZING THE DETERMINANT · LEMMA 2.1',192,204,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('det r = χ = δ εʷ',192,252,{size:30,weight:900,f:NUMF,alpha:fadeIn(cl,.6,.5)});
-      txt2('δ 有限阶、在 2 处不分歧 · w 在一个奇偶类里任意大',560,250,{size:19,color:C.soft,alpha:fadeIn(cl,.75,.5)});
-      txt2('ψ = χε : z ↦ zʷ⁺¹      也可取 χ = 正则尖点模表示的行列式（非几乎可解）',192,290,{size:19,color:C.soft,f:NUMF,alpha:fadeIn(cl,.9,.5)});
+      mtex(String.raw`\det r=\chi=\delta\,\varepsilon^{\,w}`,192,252,{size:31,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`\delta\text{ 有限阶、在 2 处不分歧}\quad w\text{ 在一个奇偶类里任意大}`,560,250,{size:19,color:C.soft,alpha:fadeIn(cl,.75,.5)});
+      mtex(String.raw`\psi=\chi\varepsilon\colon z\mapsto z^{\,w+1}\qquad\text{也可取 }\chi=\text{正则尖点模表示的行列式（非几乎可解）}`,192,290,{size:19,color:C.soft,alpha:fadeIn(cl,.9,.5)});
       // 左：迹族
       cardFrame(160,334,780,250,cl,1.1,{label:'TRACE FAMILY · LEMMA 2.2'});
-      txt2('dim B ≥ 6 ,    dim D ≥ 3',190,414,{size:28,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.2,.5)});
-      txt2('B：通过 r 的约化水平有框分支（det 固定为 χ）',190,452,{size:19,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
-      txt2('D = R_ps,χ / ker(R_ps,χ → B) ：完备局部 O-整环',190,486,{size:19,color:C.soft,f:NUMF,alpha:fadeIn(cl,1.5,.5)});
-      txt2('B 有系数点不几乎可解 ⇒ 泛点及限制到有限扩张都绝对不可约',190,520,{size:18,color:C.soft,alpha:fadeIn(cl,1.7,.5)});
+      mtex(String.raw`\dim B\ge 6,\qquad \dim D\ge 3`,190,414,{size:28,color:C.accent,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`B\text{：通过 }r\text{ 的约化水平有框分支（}\det\text{ 固定为 }\chi\text{）}`,190,452,{size:19,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`D=R_{\mathrm{ps},\chi}/\ker(R_{\mathrm{ps},\chi}\to B)\text{：完备局部 }\mathcal O\text{-整环}`,190,486,{size:19,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`B\text{ 有系数点不几乎可解}\ \Rightarrow\ \text{泛点及限制到有限扩张都绝对不可约}`,190,520,{size:18,color:C.soft,alpha:fadeIn(cl,1.7,.5)});
       txt2('剩余取实际格约化：不设半单、不设不可约',190,554,{size:18,color:C.accent,weight:700,alpha:fadeIn(cl,1.9,.5)});
       // 右：势支撑
       cardFrame(970,334,780,250,cl,2.1,{accent:true,label:'POTENTIAL SUPPORT · PROPOSITION 2.3'});
-      txt2('∃ F/Q 可解全实 Galois、偶次、在 2 完全分裂',1000,414,{size:21,weight:700,alpha:fadeIn(cl,2.2,.5)});
-      txt2('使 B|G_F 的闭迹像在一个固定驯级与中心特征 ψ|G_F 下 pro-模',1000,452,{size:19,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
+      mtex(String.raw`\exists\,F/\mathbf Q\text{ 可解全实 Galois、偶次、在 2 完全分裂}`,1000,414,{size:21,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`\text{使 }B|_{G_F}\text{ 的闭迹像在一个固定驯级与中心特征 }\psi|_{G_F}\text{ 下 pro-模}`,1000,452,{size:19,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
       txt2('行列式由引理 2.1 提供；模种子负责提升 B 自己的剩余表示',1000,486,{size:18,color:C.soft,alpha:fadeIn(cl,2.6,.5)});
       txt2('标量 / 可约半单剩余一并包含',1000,518,{size:18,color:C.soft,alpha:fadeIn(cl,2.75,.5)});
       txt2('标记只在特征 2 里连接曲线，对 B 无任何条件',1000,552,{size:18,color:C.accent,weight:700,alpha:fadeIn(cl,2.9,.5)});
@@ -167,26 +167,26 @@ window.STORY = {
       rect(160,168,1590,132,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.4,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,132,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('DIAGONAL LOCAL PARAMETER · PROPOSITION 2.4',192,202,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('2 在 F 完全分裂 ⇒ b = [F:Q] 个二进限制有同一个局部 Galois 参数（块归一化乘 ε）',192,242,{size:21,weight:700,alpha:fadeIn(cl,.6,.5)});
-      txt2('T → D（Hecke 支撑）与 R → D（局部伪形变环）都有限 ;  L 为 L0 ⊗_T D 去 D-挠：非零、有限、无挠',192,278,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`2\text{ 在 }F\text{ 完全分裂}\ \Rightarrow\ b=[F\colon\mathbf Q]\text{ 个二进限制有同一个局部 Galois 参数（块归一化乘 }\varepsilon\text{）}`,192,242,{size:21,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`T\to D\ \text{（Hecke 支撑）与 }R\to D\ \text{（局部伪形变环）都有限};\quad L\text{ 为 }L_0\otimes_T D\text{ 去 }D\text{-挠：非零、有限、无挠}`,192,278,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
       // 中：命题 3.1 流程
-      const fl=[['乘积对象','M = L ⊗ P^(b)','紧范畴中 admissible'],
-                ['所有 R 作用相同','R → D （b 个因子同一映射）','对角局部参数在此进入'],
-                ['单因子对象','V = L ⊗_E P','非零 · O-无挠 · 有限于 A = O[[K]]']];
+      const fl=[[String.raw`\text{乘积对象}`,String.raw`M=L\otimes P^{(b)}`,String.raw`\text{紧范畴中 admissible}`],
+                [String.raw`\text{所有 }R\text{ 作用相同}`,String.raw`R\to D\quad(\text{b 个因子同一映射})`,String.raw`\text{对角局部参数在此进入}`],
+                [String.raw`\text{单因子对象}`,String.raw`V=L\otimes_E P`,String.raw`\text{非零 · }\mathcal O\text{-无挠 · 有限于 }A=\mathcal O[[K]]`]];
       fl.forEach((f,i)=>{
         const x=160+i*540,a=fadeIn(cl,.9+i*.35,.5);
         rect(x,326,510,122,{fill:i===2?'rgba(181,72,44,.07)':'rgba(246,239,223,.85)',stroke:i===2?C.accent:C.line,lw:i===2?1.6:1.1,alpha:a});
-        txt2(f[0],x+22,362,{size:19,weight:700,color:C.accent,alpha:a});
-        txt2(f[1],x+22,398,{size:21,weight:700,f:NUMF,alpha:a});
-        txt2(f[2],x+22,430,{size:16,color:C.soft,alpha:a});
+        mtex(f[0],x+22,362,{size:19,color:C.accent,alpha:a});
+        mtex(f[1],x+22,398,{size:21,alpha:a});
+        mtex(f[2],x+22,430,{size:16,color:C.soft,alpha:a});
         if(i<2)arrow(x+514,388,x+536,388,cl,1.1+i*.35,{color:C.teal,lw:2});
       });
       // 底：曲线检验
       cardFrame(160,470,1590,232,cl,2.4,{label:'THE CHARACTERISTIC-TWO CURVE TEST · LEMMA 3.4 – 3.6'});
-      txt2('Paškūnas–Tung：紧块精确等价 ;  CH(R)^tf ≃ (eEe)^op（非超奇异）/ M₂((eEe)^op)（超奇异）',190,548,{size:20,weight:700,f:NUMF,alpha:fadeIn(cl,2.5,.5)});
-      txt2('非恒定特征 2 曲线上：e 是满的，且对每个单模 S 有 S ⊗ C_K ≠ 0',190,588,{size:21,weight:700,color:C.accent,alpha:fadeIn(cl,2.7,.5)});
-      txt2('两条主系列的消隐同步 —— det = 1 稳定子上 a − 1 与 a⁻¹ − 1 生成同一理想',190,624,{size:19,color:C.soft,alpha:fadeIn(cl,2.9,.5)});
-      txt2('⇒ 乘积可容许性迫使单因子可容许：这就是命题 3.1 的核心',190,660,{size:19,color:C.soft,alpha:fadeIn(cl,3.1,.5)});
+      mtex(String.raw`\text{Paškūnas–Tung：紧块精确等价};\quad \mathrm{CH}(R)^{\mathrm{tf}}\simeq(eEe)^{\mathrm{op}}\ \text{（非超奇异）}\ /\ M_2((eEe)^{\mathrm{op}})\ \text{（超奇异）}`,190,548,{size:20,alpha:fadeIn(cl,2.5,.5)});
+      mtex(String.raw`\text{非恒定特征 2 曲线上：}e\text{ 是满的，且对每个单模 }S\text{ 有 }S\otimes C_K\ne 0`,190,588,{size:21,color:C.accent,alpha:fadeIn(cl,2.7,.5)});
+      mtex(String.raw`\text{两条主系列的消隐同步 —— }\det=1\text{ 稳定子上 }a-1\text{ 与 }a^{-1}-1\text{ 生成同一理想}`,190,624,{size:19,color:C.soft,alpha:fadeIn(cl,2.9,.5)});
+      mtex(String.raw`\Rightarrow\ \text{乘积可容许性迫使单因子可容许：这就是命题 3.1 的核心}`,190,660,{size:19,color:C.soft,alpha:fadeIn(cl,3.1,.5)});
     }},
     /* 第四幕 · 维数逼出秩 */
     {t0:82,draw(lt){
@@ -196,26 +196,26 @@ window.STORY = {
       rect(160,168,1590,132,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.4,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,132,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('GROWTH DEGREE · LEMMA 4.1',192,202,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('gr A ≃ k[X₀, X₁, X₂, X₃]  ⇒  0 ≤ g(M) ≤ 4 ;  g(M) = length_O(M/aⁿM) 的 Hilbert 多项式次数',192,242,{size:21,weight:700,f:NUMF,alpha:fadeIn(cl,.6,.5)});
-      txt2('f: M → M 单射且 M/fM ≠ 0  ⇒  g(M/fM) ≤ g(M) − 1 ;   g = 4 ⇒ rank_A M > 0',192,278,{size:21,weight:700,color:C.accent,f:NUMF,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`\operatorname{gr}A\simeq k[X_0,X_1,X_2,X_3]\ \Rightarrow\ 0\le g(M)\le 4;\quad g(M)=\text{length}_{\mathcal O}(M/a^n M)\text{ 的 Hilbert 多项式次数}`,192,242,{size:21,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`f\colon M\to M\text{ 单射且 }M/fM\ne 0\ \Rightarrow\ g(M/fM)\le g(M)-1;\quad g=4\Rightarrow\operatorname{rank}_A M>0`,192,278,{size:21,color:C.accent,alpha:fadeIn(cl,.8,.5)});
       // 左：饱和链
       cardFrame(160,316,780,232,cl,1.1,{label:'THE SATURATED CHAIN'});
-      txt2('s = dim D ≥ 3 ；取系数点 y 使局部参数避开 {1, ε, ε⁻¹}',190,396,{size:19,alpha:fadeIn(cl,1.2,.5)});
-      txt2('(0) = p₀ ⊊ p₁ ⊊ ⋯ ⊊ p_(s−1) = p_y',190,434,{size:21,weight:700,f:NUMF,alpha:fadeIn(cl,1.35,.5)});
-      txt2('每级 L(i+1) = (L(i) ⊗ D/p_(i+1)) / torsion ，仍非零',190,468,{size:19,color:C.soft,f:NUMF,alpha:fadeIn(cl,1.5,.5)});
-      txt2('乘子单射 ⇒ g(V) ≥ s − 1 + g(V_(s−1))',190,506,{size:21,weight:700,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.7,.5)});
-      txt2('末级 V_(s−1)/ϖ 无限维 ⇒ g(V_(s−1)) ≥ 2',190,536,{size:18,color:C.soft,f:NUMF,alpha:fadeIn(cl,1.85,.5)});
+      mtex(String.raw`s=\dim D\ge 3\text{；取系数点 }y\text{ 使局部参数避开 }\{1,\varepsilon,\varepsilon^{-1}\}`,190,396,{size:19,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`(0)=p_0\subsetneq p_1\subsetneq\cdots\subsetneq p_{s-1}=p_y`,190,434,{size:21,alpha:fadeIn(cl,1.35,.5)});
+      mtex(String.raw`\text{每级 }L^{(i+1)}=(L^{(i)}\otimes D/p_{i+1})/\text{torsion}\text{，仍非零}`,190,468,{size:19,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`\text{乘子单射}\ \Rightarrow\ g(V)\ge s-1+g(V_{s-1})`,190,506,{size:21,color:C.accent,alpha:fadeIn(cl,1.7,.5)});
+      mtex(String.raw`\text{末级 }V_{s-1}/\varpi\text{ 无限维}\ \Rightarrow\ g(V_{s-1})\ge 2`,190,536,{size:18,color:C.soft,alpha:fadeIn(cl,1.85,.5)});
       // 右：为何末级无限维
       cardFrame(970,316,780,232,cl,2.0,{accent:true,label:'WHY THE LAST TERM IS INFINITE'});
-      txt2('L(s−1) 在 O 上有限、无挠、非零',1000,396,{size:19,weight:700,alpha:fadeIn(cl,2.1,.5)});
-      txt2('⇒ 对应 Banach 表示有限长，各单因子无限维',1000,430,{size:18,color:C.soft,alpha:fadeIn(cl,2.3,.5)});
+      mtex(String.raw`L^{(s-1)}\text{ 在 }\mathcal O\text{ 上有限、无挠、非零}`,1000,396,{size:19,alpha:fadeIn(cl,2.1,.5)});
+      mtex(String.raw`\Rightarrow\ \text{对应 Banach 表示有限长，各单因子无限维}`,1000,430,{size:18,color:C.soft,alpha:fadeIn(cl,2.3,.5)});
       txt2('（主系列可选；二维绝对不可约参数亦然）',1000,462,{size:17,color:C.soft,alpha:fadeIn(cl,2.45,.5)});
-      txt2('且 ϖ 在 Vₛ₋₁ 上单射 ⇒ 增长度至少 2',1000,494,{size:18,color:C.soft,alpha:fadeIn(cl,2.6,.5)});
-      txt2('4 ≥ g(V) ≥ s + 1 ≥ 4  ⇒  g(V) = 4',1000,530,{size:21,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`\text{且 }\varpi\text{ 在 }V_{s-1}\text{ 上单射}\ \Rightarrow\ \text{增长度至少 2}`,1000,494,{size:18,color:C.soft,alpha:fadeIn(cl,2.6,.5)});
+      mtex(String.raw`4\ge g(V)\ge s+1\ge 4\ \Rightarrow\ g(V)=4`,1000,530,{size:21,color:C.accent,alpha:fadeIn(cl,2.8,.5)});
       // 底
       rect(160,564,1590,132,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.5,alpha:fadeIn(cl,3.2,.5)});
-      txt2('PROPOSITION 4.2    rank_A V > 0',192,610,{size:30,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,3.3,.5)});
-      txt2('族够大（dim D ≥ 3）本身就生产代数向量：无需预先知道经典点的位置',192,648,{size:21,weight:700,alpha:fadeIn(cl,3.5,.5)});
+      mtex(String.raw`\textbf{PROPOSITION 4.2}\qquad \operatorname{rank}_A V>0`,192,610,{size:29,color:C.accent,alpha:fadeIn(cl,3.3,.5)});
+      mtex(String.raw`\text{族够大（}\dim D\ge 3\text{）本身就生产代数向量：无需预先知道经典点的位置}`,192,648,{size:21,alpha:fadeIn(cl,3.5,.5)});
       txt2('这是从「出现」走向「经典性」的引擎',192,678,{size:18,color:C.soft,alpha:fadeIn(cl,3.65,.5)});
     }},
     /* 第五幕 · 光滑类型与经典点 */
@@ -226,27 +226,27 @@ window.STORY = {
       rect(160,168,1590,146,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.4,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,146,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('A DEPTH-ZERO TYPE AT 2',192,202,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('σ : GL₂(Z₂) → GL₂(F₂) ≅ S₃ → {±1}',192,244,{size:23,weight:700,f:NUMF,alpha:fadeIn(cl,.6,.5)});
-      txt2('U = Symⁿ(E²) ⊗ detᵃ ,  n + 2a = d',1010,244,{size:23,weight:700,f:NUMF,alpha:fadeIn(cl,.75,.5)});
-      txt2('σ 在有限群 GL₂(F₂) 上尖点；σ ⊗ U 排除可约 Galois 参数，经典时强迫深度零超尖点（野惯性平凡）',192,280,{size:18,color:C.soft,alpha:fadeIn(cl,.9,.5)});
-      txt2('中央特征 z ↦ zᵈ （d = w + 1）；负的 det 幂允许出现',192,304,{size:18,color:C.soft,f:NUMF,alpha:fadeIn(cl,1.05,.5)});
+      mtex(String.raw`\sigma\colon \mathrm{GL}_2(\mathbf Z_2)\to \mathrm{GL}_2(\mathbf F_2)\cong S_3\to\{\pm1\}`,192,244,{size:23,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`U=\operatorname{Sym}^n(E^2)\otimes\det^a,\quad n+2a=d`,1010,244,{size:23,alpha:fadeIn(cl,.75,.5)});
+      mtex(String.raw`\sigma\text{ 在有限群 }\mathrm{GL}_2(\mathbf F_2)\text{ 上尖点；}\sigma\otimes U\text{ 排除可约 Galois 参数，经典时强迫深度零超尖点（野惯性平凡）}`,192,280,{size:18,color:C.soft,alpha:fadeIn(cl,.9,.5)});
+      mtex(String.raw`\text{中央特征 }z\mapsto z^d\ (d=w+1)\text{；负的 }\det\text{ 幂允许出现}`,192,304,{size:18,color:C.soft,alpha:fadeIn(cl,1.05,.5)});
       // 左：引理 4.3
       cardFrame(160,332,780,236,cl,1.3,{label:'CAPTURING THE TYPE · LEMMA 4.3'});
-      txt2('rank > 0 ⇒ 非零 A-线性泛函 V → A ⇒ 非零连续映射 C_d → Π_V',190,410,{size:18,weight:700,alpha:fadeIn(cl,1.4,.5)});
-      txt2('代数表示的矩阵系数在 K₀/Z₀ 上稠密（伴随表示已分离点）',190,446,{size:18,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
-      txt2('⇒ ∃ n, a :  Hom(σ ⊗ U, Π_V) ≠ 0',190,486,{size:21,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.8,.5)});
+      mtex(String.raw`\operatorname{rank}>0\Rightarrow\text{非零 }A\text{-线性泛函 }V\to A\Rightarrow\text{非零连续映射 }C_d\to\Pi_V`,190,410,{size:18,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`\text{代数表示的矩阵系数在 }K_0/Z_0\text{ 上稠密（伴随表示已分离点）}`,190,446,{size:18,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
+      mtex(String.raw`\Rightarrow\ \exists\,n,a\colon\quad\operatorname{Hom}(\sigma\otimes U,\Pi_V)\ne 0`,190,486,{size:21,color:C.accent,alpha:fadeIn(cl,1.8,.5)});
       txt2('该空间有限维，且带 D 的连续作用',190,526,{size:18,color:C.soft,alpha:fadeIn(cl,1.95,.5)});
       // 右：引理 4.4
       cardFrame(970,332,780,236,cl,2.2,{accent:true,label:'EXCLUDING REDUCIBLE PARAMETERS · LEMMA 4.4'});
-      txt2('若 Banach 单模含 σ ⊗ U，则其 Galois 参数绝对不可约',1000,410,{size:19,weight:700,alpha:fadeIn(cl,2.3,.5)});
-      txt2('可约时 u = (1 1; 0 1) 使 u − 1 在 σ ⊗ U 上可逆 ⇒ 不能映到主系列',1000,446,{size:17,color:C.soft,alpha:fadeIn(cl,2.5,.5)});
-      txt2('特征、Steinberg 同样排除；S₀ 的有限维表示半单（sl₂ 完全可约 + 平均）',1000,478,{size:16,color:C.soft,alpha:fadeIn(cl,2.65,.5)});
-      txt2('⇒ 每类可约参数都被排除',1000,520,{size:19,color:C.accent,weight:700,alpha:fadeIn(cl,2.85,.5)});
+      mtex(String.raw`\text{若 Banach 单模含 }\sigma\otimes U\text{，则其 Galois 参数绝对不可约}`,1000,410,{size:19,alpha:fadeIn(cl,2.3,.5)});
+      mtex(String.raw`\text{可约时 }u=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)\text{ 使 }u-1\text{ 在 }\sigma\otimes U\text{ 上可逆}\ \Rightarrow\ \text{不能映到主系列}`,1000,446,{size:17,color:C.soft,alpha:fadeIn(cl,2.5,.5)});
+      mtex(String.raw`\text{特征、Steinberg 同样排除；}S_0\text{ 的有限维表示半单（}\mathfrak{sl}_2\text{ 完全可约}+\text{平均）}`,1000,478,{size:16,color:C.soft,alpha:fadeIn(cl,2.65,.5)});
+      mtex(String.raw`\Rightarrow\ \text{每类可约参数都被排除}`,1000,520,{size:19,color:C.accent,alpha:fadeIn(cl,2.85,.5)});
       // 底
       rect(160,584,1590,120,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.5,alpha:fadeIn(cl,3.2,.5)});
-      txt2('PROPOSITION 4.5    ∃ 系数点 x : D → O′',192,626,{size:24,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,3.3,.5)});
-      txt2('r_x：绝对不可约 · 只在有限多素数处分歧 · 奇 · 2 处正则 de Rham（Hodge–Tate 权不同）· 野惯性平凡',192,662,{size:19,weight:700,alpha:fadeIn(cl,3.45,.5)});
-      txt2('由正则 Fontaine–Mazur 定理（伴随手稿 [17]）：r_x 模 Tate 扭曲 = 经典尖点特征值系统',192,690,{size:18,color:C.soft,alpha:fadeIn(cl,3.6,.5)});
+      mtex(String.raw`\textbf{PROPOSITION 4.5}\qquad \exists\ \text{系数点 }x\colon D\to\mathcal O'`,192,626,{size:24,color:C.accent,alpha:fadeIn(cl,3.3,.5)});
+      mtex(String.raw`r_x\text{：绝对不可约 · 只在有限多素数处分歧 · 奇 · 2 处正则 de Rham（Hodge–Tate 权不同）· 野惯性平凡}`,192,662,{size:19,alpha:fadeIn(cl,3.45,.5)});
+      mtex(String.raw`\text{由正则 Fontaine–Mazur 定理（伴随手稿 [17]）：}r_x\text{ 模 Tate 扭曲}=\text{经典尖点特征值系统}`,192,690,{size:18,color:C.soft,alpha:fadeIn(cl,3.6,.5)});
     }},
     /* 第六幕 · 回到完整 Hecke 代数 */
     {t0:134,draw(lt){
@@ -255,27 +255,27 @@ window.STORY = {
       // 顶：A(N)
       rect(160,168,1590,136,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.4,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,136,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
-      txt2('THE FULL ALGEBRA A(N) = T₂(N) · SECTION 5',192,202,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('约化、有限乘积完备局部环，携带 G(Q,S) 的连续二维行列式：t(Frobℓ) = Tℓ ,  d(Frobℓ) = ℓSℓ',192,242,{size:20,weight:700,alpha:fadeIn(cl,.6,.5)});
-      txt2('经典系数点稠密；每分支维数 4；Eisenstein 闭包维数 ≤ 2；权 ≥ 3 的经典尖点在每分支稠密',192,276,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`\textbf{THE FULL ALGEBRA}\quad A(N)=T_2(N)\ \cdot\ \text{SECTION 5}`,192,202,{size:17,color:C.accent,alpha:fadeIn(cl,.4,.5)});
+      mtex(String.raw`\text{约化、有限乘积完备局部环，携带 }G(\mathbf Q,S)\text{ 的连续二维行列式：}t(\mathrm{Frob}_\ell)=T_\ell,\quad d(\mathrm{Frob}_\ell)=\ell S_\ell`,192,242,{size:20,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`\text{经典系数点稠密；每分支维数 4；Eisenstein 闭包维数 }\le 2\text{；权 }\ge 3\text{ 的经典尖点在每分支稠密}`,192,276,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
       // 左：命题 5.1
       cardFrame(160,322,780,250,cl,1.1,{label:'EVALUATION ON THE ORDINARY TOWER · PROP 5.1'});
-      txt2('级整除 2^a N 的经典尖点：在普通塔 ι: Ĝ_m → Ê 上求值',190,400,{size:19,weight:700,f:NUMF,alpha:fadeIn(cl,1.2,.5)});
-      txt2('驯级正权形式的求值在 B = I[1/2] 中线性张成稠密',190,434,{size:18,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
-      txt2('好 Hecke 算子保整单位球 I 且与求值交换（ℓTℓ 归一化）',190,466,{size:18,color:C.soft,alpha:fadeIn(cl,1.55,.5)});
-      txt2('⇒ 特征值映射连续延拓：A(N) → O_E',190,504,{size:20,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.75,.5)});
-      txt2('稠密性只需有理密度：E₄ 与 G 的 2ⁿ 次幂给出逆元，对数给出全部系数',190,536,{size:17,color:C.soft,alpha:fadeIn(cl,1.9,.5)});
+      mtex(String.raw`\text{级整除 }2^a N\text{ 的经典尖点：在普通塔 }\iota\colon\widehat{\mathbf G}_m\to\widehat E\text{ 上求值}`,190,400,{size:19,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`\text{驯级正权形式的求值在 }B=I[1/2]\text{ 中线性张成稠密}`,190,434,{size:18,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`\text{好 Hecke 算子保整单位球 }I\text{ 且与求值交换（}\ell T_\ell\text{ 归一化）}`,190,466,{size:18,color:C.soft,alpha:fadeIn(cl,1.55,.5)});
+      mtex(String.raw`\Rightarrow\ \text{特征值映射连续延拓：}A(N)\to\mathcal O_E`,190,504,{size:20,color:C.accent,alpha:fadeIn(cl,1.75,.5)});
+      mtex(String.raw`\text{稠密性只需有理密度：}E_4\text{ 与 }G\text{ 的 }2^n\text{ 次幂给出逆元，对数给出全部系数}`,190,536,{size:17,color:C.soft,alpha:fadeIn(cl,1.9,.5)});
       // 右：命题 5.2
       cardFrame(970,322,780,250,cl,2.1,{accent:true,label:'CONTINUOUS CYCLOTOMIC TWISTS · PROP 5.2'});
-      txt2('θ: Z₂× → O′× 连续 ⇒  ((θ∘ε)tλ , (θ∘ε)²dλ) 仍是 A(N) 的系数点',1000,400,{size:18,weight:700,f:NUMF,alpha:fadeIn(cl,2.2,.5)});
-      txt2('有限阶 θ：特征 2 处平凡 ⇒ 权 ≥ 3 经典点稠密 + 约化，穿过 A(N)',1000,436,{size:17,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
-      txt2('一般 θ：Θ_X((−1)ᵉ5ᵇ) = sᵉ(1+X)ᵇ ，X = ζ − 1 取遍 2 幂单位根',1000,468,{size:17,color:C.soft,f:NUMF,alpha:fadeIn(cl,2.55,.5)});
-      txt2('Weierstrass 准备：非零级数只有有限多个零点 ⇒ Hecke 核的像为零',1000,502,{size:17,color:C.soft,alpha:fadeIn(cl,2.7,.5)});
-      txt2('⇒ 扭曲保持同一驯级 N，不改变 A(N)',1000,540,{size:19,weight:900,color:C.accent,alpha:fadeIn(cl,2.9,.5)});
+      mtex(String.raw`\theta\colon\mathbf Z_2^\times\to\mathcal O'^\times\text{ 连续}\ \Rightarrow\ ((\theta\circ\varepsilon)t_\lambda,(\theta\circ\varepsilon)^2 d_\lambda)\text{ 仍是 }A(N)\text{ 的系数点}`,1000,400,{size:18,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`\text{有限阶 }\theta\text{：特征 2 处平凡}\ \Rightarrow\ \text{权 }\ge 3\text{ 经典点稠密}+\text{约化，穿过 }A(N)`,1000,436,{size:17,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
+      mtex(String.raw`\text{一般 }\theta\text{：}\Theta_X((-1)^e 5^b)=s^e(1+X)^b,\quad X=\zeta-1\text{ 取遍 2 幂单位根}`,1000,468,{size:17,color:C.soft,alpha:fadeIn(cl,2.55,.5)});
+      mtex(String.raw`\text{Weierstrass 准备：非零级数只有有限多个零点}\ \Rightarrow\ \text{Hecke 核的像为零}`,1000,502,{size:17,color:C.soft,alpha:fadeIn(cl,2.7,.5)});
+      mtex(String.raw`\Rightarrow\ \text{扭曲保持同一驯级 }N\text{，不改变 }A(N)`,1000,540,{size:19,color:C.accent,alpha:fadeIn(cl,2.9,.5)});
       // 底
       rect(160,590,1590,116,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.5,alpha:fadeIn(cl,3.2,.5)});
-      txt2('V_f∨ ≃ V_f ⊗ ν⁻¹ε¹⁻ᵏ ≃ V_g ⊗ ε¹⁻ᵏ   ⇒   rx ≃ V_f∨εⁿ  变为  rx ≃ V_g εⁿ⁺¹⁻ᵏ',192,632,{size:24,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,3.3,.5)});
-      txt2('于是每个经典到扭曲的表示都是 A(N) 的点（N 充分可除且为奇）—— 正则点 x 落在 Q 上的 Hecke 支撑里',192,672,{size:20,weight:700,alpha:fadeIn(cl,3.5,.5)});
+      mtex(String.raw`V_f^\vee\simeq V_f\otimes\nu^{-1}\varepsilon^{1-k}\simeq V_g\otimes\varepsilon^{1-k}\quad\Rightarrow\quad r_x\simeq V_f^\vee\varepsilon^n\text{ 变为 }r_x\simeq V_g\varepsilon^{n+1-k}`,192,632,{size:24,color:C.accent,alpha:fadeIn(cl,3.3,.5)});
+      mtex(String.raw`\text{于是每个经典到扭曲的表示都是 }A(N)\text{ 的点（}N\text{ 充分可除且为奇）—— 正则点 }x\text{ 落在 }\mathbf Q\text{ 上的 Hecke 支撑里}`,192,672,{size:20,alpha:fadeIn(cl,3.5,.5)});
     }},
     /* 尾声 · 正则点决定分支 */
     {t0:158,draw(lt){
@@ -283,22 +283,22 @@ window.STORY = {
       const cl=lt-3.6;
       // 左：命题 6.1
       cardFrame(160,168,780,250,cl,.3,{label:'ADJOINT TANGENT BOUND · PROPOSITION 6.1'});
-      txt2('dim H¹(G(Q,S), ad r_x) ≤ 3',190,248,{size:27,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,.5,.5)});
-      txt2('Newton–Thorne：全局有限 Selmer 群 H¹_f(Q, ad r) = 0',190,286,{size:18,weight:700,f:NUMF,alpha:fadeIn(cl,.7,.5)});
-      txt2('CM 资格：野惯性平凡排除 Q(i), Q(√2), Q(√−2)（均在 2 野分歧）',190,318,{size:17,color:C.soft,alpha:fadeIn(cl,.85,.5)});
-      txt2('局部商：v ≠ 2 为 0 ;  v = 2 为 3 （h¹ = 5, dim H¹_f = 2）',190,350,{size:18,color:C.soft,f:NUMF,alpha:fadeIn(cl,1.05,.5)});
-      txt2('⇒ edim(R_glob)_x ≤ 3 （行列式可变、剩余任意）',190,388,{size:19,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.25,.5)});
+      mtex(String.raw`\dim H^1(G(\mathbf Q,S),\operatorname{ad} r_x)\le 3`,190,248,{size:27,color:C.accent,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`\text{Newton–Thorne：全局有限 Selmer 群 }H^1_f(\mathbf Q,\operatorname{ad} r)=0`,190,286,{size:18,alpha:fadeIn(cl,.7,.5)});
+      mtex(String.raw`\text{CM 资格：野惯性平凡排除 }\mathbf Q(i),\mathbf Q(\sqrt2),\mathbf Q(\sqrt{-2})\text{（均在 2 野分歧）}`,190,318,{size:17,color:C.soft,alpha:fadeIn(cl,.85,.5)});
+      mtex(String.raw`\text{局部商：}v\ne 2\text{ 为 }0;\quad v=2\text{ 为 }3\quad(h^1=5,\ \dim H^1_f=2)`,190,350,{size:18,color:C.soft,alpha:fadeIn(cl,1.05,.5)});
+      mtex(String.raw`\Rightarrow\ \operatorname{edim}(R_{\mathrm{glob}})_x\le 3\quad\text{（行列式可变、剩余任意）}`,190,388,{size:19,color:C.accent,alpha:fadeIn(cl,1.25,.5)});
       // 右：引理 6.2
       cardFrame(970,168,780,250,cl,1.4,{accent:true,label:'A REGULAR POINT PINS THE COMPONENT · LEMMA 6.2'});
-      txt2('dim(A)_x = 4 − 1 = 3 ≤ dim(R_glob)_x ≤ edim ≤ 3',1000,248,{size:20,weight:900,f:NUMF,alpha:fadeIn(cl,1.5,.5)});
-      txt2('A 的每分支维数 4：伴随维数定理 [18]（Emerton 猜想 p = 2）',1000,286,{size:18,color:C.soft,alpha:fadeIn(cl,1.7,.5)});
-      txt2('⇒ (R_glob)_x 是维 3 的正则局部环，且 A_x 与它同维',1000,320,{size:18,color:C.soft,alpha:fadeIn(cl,1.85,.5)});
-      txt2('⇒ localized kernel = 0 ⇒ R_glob → D 穿过 A',1000,358,{size:19,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,2.05,.5)});
-      txt2('D 固定行列式；A 与 R_glob 保留行列式变化',1000,390,{size:17,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`\dim(A)_x=4-1=3\le\dim(R_{\mathrm{glob}})_x\le\operatorname{edim}\le 3`,1000,248,{size:20,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`\text{A 的每分支维数 4：伴随维数定理 [18]（Emerton 猜想 }p=2\text{）}`,1000,286,{size:18,color:C.soft,alpha:fadeIn(cl,1.7,.5)});
+      mtex(String.raw`\Rightarrow\ (R_{\mathrm{glob}})_x\text{ 是维 3 的正则局部环，且 }A_x\text{ 与它同维}`,1000,320,{size:18,color:C.soft,alpha:fadeIn(cl,1.85,.5)});
+      mtex(String.raw`\Rightarrow\ \text{localized kernel}=0\ \Rightarrow\ R_{\mathrm{glob}}\to D\text{ 穿过 }A`,1000,358,{size:19,color:C.accent,alpha:fadeIn(cl,2.05,.5)});
+      mtex(String.raw`D\text{ 固定行列式；}A\text{ 与 }R_{\mathrm{glob}}\text{ 保留行列式变化}`,1000,390,{size:17,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
       // 结果条
       rect(160,434,1590,114,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.5,alpha:fadeIn(cl,2.5,.5)});
-      txt2('⇒ 原表示的系数点是 T₂(N) 的点 ；再用命题 5.2 去掉归一化扭曲',192,476,{size:24,weight:900,color:C.accent,alpha:fadeIn(cl,2.6,.5)});
-      txt2('λ: T₂(N) → O_E 连续 ;  λ(Tℓ) = tr r(Frobℓ) ,  λ(ℓSℓ) = det r(Frobℓ) ;  N 含每个奇分歧素数',192,512,{size:19,weight:700,alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`\Rightarrow\ \text{原表示的系数点是 }T_2(N)\text{ 的点；再用命题 5.2 去掉归一化扭曲}`,192,476,{size:24,color:C.accent,alpha:fadeIn(cl,2.6,.5)});
+      mtex(String.raw`\lambda\colon T_2(N)\to\mathcal O_E\text{ 连续};\quad \lambda(T_\ell)=\operatorname{tr} r(\mathrm{Frob}_\ell),\ \lambda(\ell S_\ell)=\det r(\mathrm{Frob}_\ell);\quad N\text{ 含每个奇分歧素数}`,192,512,{size:19,alpha:fadeIn(cl,2.8,.5)});
       // 三卡
       cardFrame(160,574,510,152,cl,3.0,{label:'OUTCOME'});
       txt2('每个奇、绝对不可约的 2-adic 表示',190,640,{size:17,weight:700,alpha:fadeIn(cl,3.1,.5)});

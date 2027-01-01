@@ -39,11 +39,22 @@ stories/008.js
 stories/009.js
 stories/010.js
 assets/paper.css      纸面视觉皮肤
-assets/engine.js      通用渲染引擎与图解组件
+assets/engine.js      通用渲染引擎与图解组件（含 KaTeX 公式层）
 assets/player.js      通用播放器（进度、章节刻度、字幕切换、讲稿跳转）
+assets/katex/         KaTeX 0.19.8（katex.min.js / katex.min.css / fonts/*.woff2，本地化）
 build.py              把单期页面内联为可离线双击打开的单文件
 preview/              单文件离线版（自动生成）
 ```
+
+## 数学公式（KaTeX）
+
+Canvas 本身排不了 TeX，所以公式由 **KaTeX** 排成 HTML，放在画布之上的矢量层里（`.mathlayer` / `.mathspace`，1920×1080 坐标系随舞台等比缩放）：
+
+- 页面在 `<head>` 引入 `../assets/katex/katex.min.css`，在 `.stage` 里放 `<div class="mathlayer" id="mathLayer"><div class="mathspace" id="mathSpace"></div></div>`，并在 `engine.js` 之前加载 `katex.min.js`。
+- 分镜脚本里用 `mtex(String.raw`...`, x, y, {size, color, align, alpha})` 画公式行；坐标与原 `txt2` 的基线习惯一致。公式随当帧 `alpha` 淡入，未被当前帧引用的公式会自动隐藏，章节墨扫转场期间整层遮住。
+- 中文与公式混排时放进 `\text{...}`（如 `\exists\ \text{奇 }N\supseteq\{\cdots\}`）。
+- `build.py` 内联样式表时会把 KaTeX 字体内联为 data URI，离线单文件同样可显示公式。
+- 第 010 期是首个接入 KaTeX 的样板；其余 001–009 仍为画布文字排版。
 
 ## 新增一期
 

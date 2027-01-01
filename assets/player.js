@@ -89,6 +89,8 @@ function mountPlayer(story){
   }
   const qT=parseFloat(new URLSearchParams(location.search).get('t')||'0');
   if(!isNaN(qT)&&qT>0)seek(qT);else{render(0,story);syncUI();}
+  // KaTeX 字体加载完成后重排一帧，避免首帧回退字形
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{try{render(tCur,story);}catch(e){}});
   requestAnimationFrame(frame);
   // 暴露给外部调试
   window.__player={seek,get t(){return tCur;}};

@@ -21,8 +21,15 @@ a:hover{color:var(--accent);border-color:var(--accent)}
 .nav .cur{color:var(--ink);font-weight:700;border-bottom:1px solid var(--ink)}
 .frame{background:var(--card);border:1px solid var(--line);padding:14px;
   box-shadow:0 30px 70px -40px rgba(60,45,20,.45)}
-.stage{position:relative}
+.stage{position:relative;overflow:hidden}
 canvas{display:block;width:100%;height:auto;background:#F1E8D7}
+/* KaTeX 公式层：叠在画布上的 1920×1080 矢量层 */
+.mathlayer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.mathspace{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.mathitem{position:absolute;margin:0;padding:0;line-height:1;white-space:nowrap;visibility:hidden;opacity:0}
+.mathitem .katex{white-space:nowrap}
+.mathitem .katex-display{margin:0}
+.mathitem .katex .text{font-family:KaTeX_Main,Georgia,'Times New Roman','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif}
 .controls{display:flex;align-items:center;gap:16px;padding-top:14px;flex-wrap:wrap}
 .pbtn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;
   cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink);
