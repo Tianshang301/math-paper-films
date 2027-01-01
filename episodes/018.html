@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>018 · Margulis–Platonov 猜想（全局域） · 论文讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 018 Margulis–Platonov 猜想（全局域）</h1>
+    <div class="sub">纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 4 分 12 秒</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="001.html">第 001 期</a>
+    <a href="002.html">第 002 期</a>
+    <a href="003.html">第 003 期</a>
+    <a href="004.html">第 004 期</a>
+    <a href="005.html">第 005 期</a>
+    <a href="006.html">第 006 期</a>
+    <a href="007.html">第 007 期</a>
+    <a href="008.html">第 008 期</a>
+    <a href="009.html">第 009 期</a>
+    <a href="010.html">第 010 期</a>
+    <a href="011.html">第 011 期</a>
+    <a href="012.html">第 012 期</a>
+    <a href="013.html">第 013 期</a>
+    <a href="014.html">第 014 期</a>
+    <a href="015.html">第 015 期</a>
+    <a href="016.html">第 016 期</a>
+    <a href="017.html">第 017 期</a>
+    <a class="cur" href="018.html">第 018 期 · Margulis–Platonov 猜想</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+      <div class="mathlayer" id="mathLayer"><div class="mathspace" id="mathSpace"></div></div>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">04:12</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+      <button class="pbtn" id="btnFull" title="全屏（F）">
+        <svg id="icoFullOn" viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+        <svg id="icoFullOff" viewBox="0 0 24 24" style="display:none"><path d="M9 4h2v4H7V6h2V4zm4 0h2v2h2v2h-4V4zM7 14h4v2H9v2H7v-4zm10 0h2v4h-2v-2h-2v-2h2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音，以中英双语字幕作为讲解正文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片内容依据下列一手材料整理；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>两篇主论文 · 全局域</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/The-Margulis-Platonov-conjecture-over-number-fields-September-23-2026/paper.pdf" target="_blank" rel="noopener">The Margulis–Platonov conjecture over number fields ↗</a>
+        <br>2026 年 9 月 23 日
+        <br><a href="https://github.com/openai/math/blob/main/preprints/The-Margulis-Platonov-conjecture-over-global-function-fields-October-5-2026/margulis-platonov-global-function-fields.pdf" target="_blank" rel="noopener">The Margulis–Platonov conjecture over global function fields ↗</a>
+        <br>2026 年 10 月 5 日 · Theorem 1.1 · Corollary 1.2 · §1–§10 / 附录 A
+      </div>
+      <div class="meta-item"><b>论文解决的问题</b>
+        设 k 为全局域（数域或任意正特征的全局函数域），G 为绝对几乎单且单连通的 k-群。令 A = {v : rank<sub>k_v</sub> G = 0}，H<sub>A</sub> = ∏<sub>v∈A</sub> G(k<sub>v</sub>)，δ<sub>A</sub> : G(k) → H<sub>A</sub>。定理：每个非中心正规子群 N ◁ G(k) 都有 N = δ<sub>A</sub><sup>−1</sup>(W)，其中 W ◁ H<sub>A</sub> 开正规。A = ∅ 时 N = G(k)。规范子群是抽象的，不假设闭性、有限生成或有限指数。
+      </div>
+      <div class="meta-item"><b>方法关键词</b>
+        有限缺陷约化（Prop 2.3）· 精确陪集闭包（Prop 2.4）· 余维回避引理 2.5 · 幂因子逼近（Prop 2.6 / FF Prop 3.4）· 循环检测与中心符号元（Lemma 2.7–2.8）· 同时范数环面（Lemma 2.9：Hasse + 弱逼近）· 奇次除代数二择一（Prop 3.1/5.1）· 交换逼近（Prop 3.2）· 差函数（Theorem 4.1）· 不变概率律与调色板（Prop 5.3）· 有限单群障碍（Thm 6.1）· 正特征加法 Fourier 分析（Prop 7.4 / 7.6）· 次数归纳 · 四元数分解 · D<sub>4</sub> 根对合 · E<sub>6</sub> 的 generic D<sub>4</sub>
+      </div>
+      <div class="meta-item"><b>Lean 形式化</b>
+        lean/docs 中暂无 018 的条目（017 与 020 已有）；本期全部内容来自两篇论文手稿
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本讲解片仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · <kbd>F</kbd> 全屏（或双击画面）· 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/018.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>
