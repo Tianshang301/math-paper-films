@@ -27,7 +27,7 @@ let ctx=null;
 function initEngine(canvas){
   ctx=canvas.getContext('2d');
   makeNoise();makeVignette();
-  initMath();
+  initMath();initSub();
   return ctx;
 }
 
@@ -38,13 +38,16 @@ const MATH_K=0.94;
 let mathLayer=null,mathSpace=null;
 const mathItems=new Map();
 let mathFrameId=0;
+let subLayer=null,subSpace=null,subBox=null,subZh=null,subEn=null,subKey='',subCache=new Map();
+function fitMath(){
+  if(mathSpace&&mathLayer){const st=mathLayer.parentElement;if(st)mathSpace.style.transform=`scale(${st.clientWidth/W})`;}
+  if(subSpace&&subLayer){const st=subLayer.parentElement;if(st)subSpace.style.transform=`scale(${st.clientWidth/W})`;}
+}
 function initMath(){
   mathLayer=document.getElementById('mathLayer');
   mathSpace=document.getElementById('mathSpace');
-  if(!mathLayer||!mathSpace)return;
-  const fit=()=>{const st=mathLayer.parentElement;if(st)mathSpace.style.transform=`scale(${st.clientWidth/W})`;};
-  window.addEventListener('resize',fit);
-  fit();
+  window.addEventListener('resize',fitMath);
+  fitMath();
 }
 function mathBegin(){mathFrameId++;}
 function mathEnd(t,sweepTimes){
@@ -248,7 +251,53 @@ function drawHUD(t,story){
   ctx.restore();
 }
 
-/* ---------- 中英双语字幕（内嵌于画面，属于影片本身） ---------- */
+/* ---------- 中英双语字幕（HTML 图层，支持 $...$ 行内公式） ----------
+   字幕文本用 $...$ 包裹 TeX，交给 KaTeX 与中文混排；外层坐标系与公式层一致，
+   随舞台等比缩放。字幕框、双语两行、淡入淡出沿用原 Canvas 版的版式。 */
+function htmlEscape(s){
+  return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+function texInline(md){
+  try{
+    if(typeof katex!=='undefined'){
+      return katex.renderToString(md,{displayMode:false,throwOnError:true,strict:'ignore',trust:true});
+    }
+  }catch(e){}
+  return '<span class="texraw">'+htmlEscape('$'+md+'$')+'</span>';
+}
+function richText(str){
+  str=String(str==null?'':str);
+  if(subCache.has(str))return subCache.get(str);
+  // 以未转义的 $ 分隔行内公式；\$ 视为字面美元符
+  const parts=str.split(/(?<!\\)\$/);
+  let html='';
+  if(parts.length===1){html=htmlEscape(str.replace(/\\\$/g,'$'));}
+  else{
+    parts.forEach((p,i)=>{
+      if(i%2===0)html+=htmlEscape(p.replace(/\\\$/g,'$'));
+      else html+=texInline(p);
+    });
+  }
+  if(subCache.size>600)subCache.clear();
+  subCache.set(str,html);
+  return html;
+}
+window.renderRich=richText;
+window.__fitLayers=fitMath;
+function initSub(){
+  const st=document.getElementById('cv')&&document.getElementById('cv').parentElement;
+  if(!st)return;
+  subLayer=document.createElement('div');subLayer.className='sublayer';subLayer.id='subLayer';
+  subSpace=document.createElement('div');subSpace.className='subspace';subSpace.id='subSpace';
+  subBox=document.createElement('div');subBox.className='subbox';
+  subZh=document.createElement('div');subZh.className='zh';
+  subEn=document.createElement('div');subEn.className='en';
+  subBox.appendChild(subZh);subBox.appendChild(subEn);
+  subSpace.appendChild(subBox);subLayer.appendChild(subSpace);st.appendChild(subLayer);
+  fitMath();
+}
+
+/* ---------- 中英双语字幕（旧 Canvas 版，保留作无 sublayer 时的后备） ---------- */
 function wrapLines(str,maxW,size,weight=400,f=FONT){
   setF(size,weight,f);
   const words=str.split(/(\s+)/);
@@ -272,7 +321,28 @@ function wrapLines(str,maxW,size,weight=400,f=FONT){
 function drawSubtitle(t,story){
   let cue=null;
   for(const c of story.cues)if(t>=c.t&&t<c.end)cue=c;
-  if(!cue)return;
+  if(subBox){
+    const mode=window.__subMode||'both';
+    let al=0;
+    if(cue)al=clamp((t-cue.t)/.28,0,1)*clamp((cue.end-t)/.28,0,1);
+    subBox.style.opacity=al.toFixed(3);
+    if(!cue||al<=.001)return;
+    const key=mode+'|'+cue.zh+'|'+cue.en;
+    if(key!==subKey){
+      subKey=key;
+      const showZh=(mode==='both'||mode==='zh'),showEn=(mode==='both'||mode==='en');
+      subBox.style.display='flex';
+      subZh.style.display=showZh?'block':'none';
+      subEn.style.display=showEn?'block':'none';
+      subZh.innerHTML=showZh?richText(cue.zh):'';
+      subEn.innerHTML=(showEn&&cue.en)?richText(cue.en):'';
+      subBox.classList.remove('tight','tighter');
+      // 版面自适应：超出字幕框高度就逐级缩小字号
+      if(subBox.scrollHeight>198)subBox.classList.add('tight');
+      if(subBox.scrollHeight>198)subBox.classList.add('tighter');
+    }
+    return;
+  }
   const mode=window.__subMode||'both';
   const al=clamp((t-cue.t)/.28,0,1)*clamp((cue.end-t)/.28,0,1);
   if(al<=.01)return;

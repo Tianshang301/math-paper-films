@@ -35,10 +35,32 @@ function mountPlayer(story){
     lastTs=ts;requestAnimationFrame(frame);
   }
   btnPlay.addEventListener('click',()=>{if(tCur>=D)tCur=0;setPlaying(!playing);});
+  // 全屏：按钮 / 双击画面 / F 键；全屏对象是整个 .frame（画面 + 控制条）
+  const frameEl=document.querySelector('.frame'),btnFull=document.getElementById('btnFull');
+  const icoFullOn=document.getElementById('icoFullOn'),icoFullOff=document.getElementById('icoFullOff');
+  function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null;}
+  function syncFullIcon(){
+    const on=fsElement()===frameEl;
+    if(icoFullOn)icoFullOn.style.display=on?'none':'block';
+    if(icoFullOff)icoFullOff.style.display=on?'block':'none';
+    if(btnFull)btnFull.title=on?'退出全屏（F）':'全屏（F）';
+    requestAnimationFrame(()=>{if(window.__fitLayers)window.__fitLayers();render(tCur,story);});
+  }
+  function toggleFull(){
+    if(!frameEl)return;
+    if(fsElement()===frameEl){(document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);}
+    else{const req=frameEl.requestFullscreen||frameEl.webkitRequestFullscreen;if(req)req.call(frameEl).catch(()=>{});}
+  }
+  if(btnFull)btnFull.addEventListener('click',toggleFull);
+  const cvEl=document.getElementById('cv');
+  if(cvEl)cvEl.addEventListener('dblclick',toggleFull);
+  document.addEventListener('fullscreenchange',syncFullIcon);
+  document.addEventListener('webkitfullscreenchange',syncFullIcon);
   document.addEventListener('keydown',e=>{
     if(e.code==='Space'){e.preventDefault();if(tCur>=D)tCur=0;setPlaying(!playing);}
     if(e.code==='ArrowLeft')seek(tCur-5);
     if(e.code==='ArrowRight')seek(tCur+5);
+    if(e.key==='f'||e.key==='F'){if(!e.ctrlKey&&!e.metaKey&&!e.altKey)toggleFull();}
   });
   function seekFromEvent(e){
     const r=track.getBoundingClientRect();
@@ -69,8 +91,9 @@ function mountPlayer(story){
     story.cues.forEach(c=>{
       const li=document.createElement('li');li.dataset.t=c.t;
       li.innerHTML=`<span class="ts">${fmtTime(c.t)}</span><div><div class="zh"></div><div class="en"></div></div>`;
-      li.querySelector('.zh').textContent=c.zh;
-      li.querySelector('.en').textContent=c.en;
+      const rich=window.renderRich||(x=>x);
+      li.querySelector('.zh').innerHTML=rich(c.zh);
+      li.querySelector('.en').innerHTML=rich(c.en);
       li.addEventListener('click',()=>{seek(c.t+.01);window.scrollTo({top:0,behavior:'smooth'});});
       list.appendChild(li);
     });

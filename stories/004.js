@@ -37,8 +37,8 @@ window.STORY = {
      en:'This manuscript, dated 6 October 2026, gives a negative answer: Theorem 1.1 — no algorithm decides whether an integral polynomial has a zero in Q, with the number of variables part of the input.'},
     {t:43.8,end:49.6,zh:'更强的是 Corollary 7.1：H10(Q) 的图灵度恰好是 0′，与停机问题相同；把输入限制到总次数不超过 4，结论依然成立。',
      en:'Corollary 7.1 is stronger: H10(Q) has Turing degree 0′, the degree of the halting problem; the result persists for total degree at most four.'},
-    {t:49.8,end:55.7,zh:'即便只问 ∑ q_i² 是否有有理零点（每个 q_i 次数不超过 2、项数不限），仍然不可判定。变量数、项数与系数高度都没有上界。',
-     en:'Even deciding whether a sum of squares ∑ q_i² (each q_i of degree ≤ 2, with arbitrarily many summands) vanishes in Q is undecidable. No bound is placed on variables, summands, or heights.'},
+    {t:49.8,end:55.7,zh:'即便只问 ∑ $q_i^2$ 是否有有理零点（每个 $q_i$ 次数不超过 2、项数不限），仍然不可判定。变量数、项数与系数高度都没有上界。',
+     en:'Even deciding whether a sum of squares ∑ $q_i^2$ (each $q_i$ of degree ≤ 2, with arbitrarily many summands) vanishes in Q is undecidable. No bound is placed on variables, summands, or heights.'},
 
     {t:59.8,end:66.0,zh:'为什么 Q 上更难？把整数解问题搬过来的经典路线，是在 Q 中用纯存在公式定义出子环 Z，或构造整数算术的迪奥芬廷模型。',
      en:'Why is Q harder? The classical route is to define the subring Z inside Q by an existential formula, or to build a Diophantine model of integer arithmetic in Q.'},
@@ -56,8 +56,8 @@ window.STORY = {
 
     {t:109.8,end:116.2,zh:'假设所有测试都通过。紧致性给出一个环 R 与零点 a = (a₁,…,aₙ)，R 嵌在有理域的初等扩张中，并携带整数、赋值、高度等全部数据。',
      en:'Suppose all tests succeed. Compactness gives a ring R and a zero a = (a₁,…,aₙ), embedded in an elementary extension of Q carrying integers, valuations, heights, and all auxiliary data.'},
-    {t:116.4,end:122.6,zh:'测试给每个 a 配一个椭圆点 T_a，保持加法、非零则非单位；它们落在秩一椭圆群中 ZP 的转移副本里，于是每个 a 有唯一指标 η(a)。',
-     en:'The tests attach an elliptic point T_a to each a, compatible with addition and nonidentity for a ≠ 0; these lie in a transferred copy of ZP in a rank-one elliptic group, giving each a a unique index η(a).'},
+    {t:116.4,end:122.6,zh:'测试给每个 a 配一个椭圆点 $T_a$，保持加法、非零则非单位；它们落在秩一椭圆群中 ZP 的转移副本里，于是每个 a 有唯一指标 η(a)。',
+     en:'The tests attach an elliptic point $T_a$ to each a, compatible with addition and nonidentity for a ≠ 0; these lie in a transferred copy of ZP in a rank-one elliptic group, giving each a a unique index η(a).'},
     {t:122.8,end:129.6,zh:'η: R → *Z 单射、可加、η(1)=1，但不一定保乘法。这就是全部障碍：模型里的方程，还没有变成指标满足的方程。',
      en:'The map η: R → *Z is injective and additive with η(1)=1, but need not respect multiplication. That is the whole obstruction: the modeled equation is not yet an equation for the indices.'},
 
@@ -65,8 +65,8 @@ window.STORY = {
      en:'Two keys. The primary test compares a ring value with a quotient of truncated elliptic logarithms; a second comparison on the conjugate curve supplies control using only additivity of η.'},
     {t:140.0,end:146.2,zh:'在它们适用的素数处，每个 a 都被证明是整数，并与 η(a) 一致到指定精度。高度估计给出 P¹ 上的五个有理点，定义接触形式与接触素数 M(s)。',
      en:'Where they apply, each a is integral and agrees with η(a) to prescribed precision. A height estimate gives five rational points on P¹, defining contact forms and contact primes M(s).'},
-    {t:146.4,end:153.6,zh:'核心不等式 h(s) ≤ H·M(s)^c：绝对对数 Weil 高度被接触素数控制。每个环元素还能写成三个「斜率」分式之和，把比较搬到素数上去做。',
-     en:'The key inequality h(s) ≤ H·M(s)^c bounds the absolute logarithmic Weil height by contact primes. Every ring element decomposes as a sum of three slopes, moving comparisons to primes.'},
+    {t:146.4,end:153.6,zh:'核心不等式 $h(s)\\le H\\cdot M(s)^c$：绝对对数 Weil 高度被接触素数控制。每个环元素还能写成三个「斜率」分式之和，把比较搬到素数上去做。',
+     en:'The key inequality $h(s)\\le H\\cdot M(s)^c$ bounds the absolute logarithmic Weil height by contact primes. Every ring element decomposes as a sum of three slopes, moving comparisons to primes.'},
 
     {t:157.8,end:164.0,zh:'最后一块拼图是素数模式定理：用带统一误差的初等筛法，为这些斜率表示找到所需素数，并让局部比较在每个接触素数处同时可用。',
      en:'The final piece is a prime-pattern theorem: an elementary upper sieve with uniform errors supplies the primes needed for the slope representations, making local comparisons available at every contact prime.'},

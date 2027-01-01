@@ -92,3 +92,34 @@ kbd{border:1px solid var(--line);padding:1px 7px;font-family:Consolas,Menlo,mono
   .chap-label{min-width:0;text-align:left}
   .script-list li{grid-template-columns:56px 1fr;gap:10px}
 }
+
+/* 全屏模式 */
+.frame:fullscreen{background:#14110d;border:none;padding:16px 24px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+.frame:fullscreen .stage{width:min(100%,calc((100vh - 92px) * 16 / 9));max-height:calc(100vh - 92px);background:#0d0b08}
+.frame:fullscreen .controls{width:min(100%,calc((100vh - 92px) * 16 / 9));color:#e9dfcb;padding-top:12px}
+.frame:fullscreen .controls .time{color:#e9dfcb}
+.frame:fullscreen .controls .time.dim{color:rgba(233,223,203,.55)}
+.frame:fullscreen .chap-label{color:rgba(233,223,203,.65)}
+.frame:fullscreen .pbtn{color:#e9dfcb;border-color:rgba(233,223,203,.7)}
+.frame:fullscreen .track::before{background:rgba(233,223,203,.25)}
+.frame:fullscreen .track-fill{background:#e9dfcb}
+.frame:fullscreen .track-thumb{background:#14110d;border-color:#e9dfcb}
+
+/* 字幕层（HTML，支持 KaTeX 行内公式） */
+.sublayer{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.subspace{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.subbox{position:absolute;left:90px;top:792px;width:1740px;min-height:180px;max-height:196px;
+  padding:16px 48px 14px 58px;background:rgba(241,232,215,.94);border:1px solid var(--line);
+  display:flex;flex-direction:column;justify-content:center;gap:6px;opacity:0;
+  color:var(--ink);font-family:Georgia,'Times New Roman','Noto Serif SC','Source Han Serif SC','Songti SC','STSong','SimSun',serif}
+.subbox::before{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent)}
+.subbox .zh{font-size:31px;font-weight:600;line-height:1.24;text-align:center;letter-spacing:.2px}
+.subbox .en{font-size:21px;line-height:1.32;text-align:center;color:var(--soft);font-family:Georgia,'Times New Roman',serif}
+.subbox .zh .katex{font-weight:400;font-size:1.03em}
+.subbox .en .katex{font-size:1.02em}
+.subbox .katex{white-space:nowrap}
+.subbox.tight .zh{font-size:27px;line-height:1.22}
+.subbox.tight .en{font-size:18px;line-height:1.28}
+.subbox.tighter .zh{font-size:24px;line-height:1.2}
+.subbox.tighter .en{font-size:16px;line-height:1.26}
+.script-list .zh .katex,.script-list .en .katex{font-size:1.02em}
