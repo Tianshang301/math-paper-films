@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>015 · 环面束的等分布 · 论文讲解</title>
+<link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="masthead">
+    <h1>论文讲解 <em>·</em> 015 环面束的等分布</h1>
+    <div class="sub">纸上纪录片 / Canvas 逐帧渲染<br>横屏 1080P · 无配音 · 中英双语字幕 · 全片 4 分 12 秒</div>
+  </div>
+  <div class="nav">
+    <a href="../index.html">展映厅</a>
+    <a href="001.html">第 001 期</a>
+    <a href="002.html">第 002 期</a>
+    <a href="003.html">第 003 期</a>
+    <a href="004.html">第 004 期</a>
+    <a href="005.html">第 005 期</a>
+    <a href="006.html">第 006 期</a>
+    <a href="007.html">第 007 期</a>
+    <a href="008.html">第 008 期</a>
+    <a href="009.html">第 009 期</a>
+    <a href="010.html">第 010 期</a>
+    <a href="011.html">第 011 期</a>
+    <a href="012.html">第 012 期</a>
+    <a href="013.html">第 013 期</a>
+    <a href="014.html">第 014 期</a>
+    <a class="cur" href="015.html">第 015 期 · 环面束的等分布</a>
+    <a href="https://github.com/openai/math" target="_blank" rel="noopener">原仓库 ↗</a>
+  </div>
+
+  <div class="frame">
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+      <div class="mathlayer" id="mathLayer"><div class="mathspace" id="mathSpace"></div></div>
+    </div>
+    <div class="controls">
+      <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
+        <svg id="icoPlay" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="icoPause" viewBox="0 0 24 24" style="display:none"><path d="M6 4h4.4v16H6zM13.6 4H18v16h-4.4z"/></svg>
+      </button>
+      <div class="time" id="timeLabel">00:00</div>
+      <div class="track" id="track">
+        <div class="track-fill" id="trackFill"></div>
+        <div class="track-thumb" id="trackThumb"></div>
+      </div>
+      <div class="time dim" id="totalTime">04:12</div>
+      <div class="chap-label" id="chapLabel">序幕</div>
+      <button class="pbtn" id="btnFull" title="全屏（F）">
+        <svg id="icoFullOn" viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+        <svg id="icoFullOff" viewBox="0 0 24 24" style="display:none"><path d="M9 4h2v4H7V6h2V4zm4 0h2v2h2v2h-4V4zM7 14h4v2H9v2H7v-4zm10 0h2v4h-2v-2h-2v-2h2z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <section class="card">
+    <h2>字幕显示</h2>
+    <div class="hint">影片无配音，以中英双语字幕作为讲解正文；可切换为仅中文或仅英文。</div>
+    <div class="row">
+      <span class="lab">字 幕</span>
+      <div class="seg" id="segSub">
+        <button data-v="both" class="on">中英双语</button>
+        <button data-v="zh">仅中文</button>
+        <button data-v="en">仅英文</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>章节目录</h2>
+    <div class="hint">点击任意一幕，直接跳转到该段讲解。</div>
+    <ul class="script-list" id="chapterList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>中英双语讲稿</h2>
+    <div class="hint">点击任意一段，画面跳转到对应字幕。</div>
+    <ul class="script-list" id="scriptList"></ul>
+  </section>
+
+  <section class="card">
+    <h2>原文与核验</h2>
+    <div class="hint">本片内容依据下列一手材料整理；点击可核对原始表述。</div>
+    <div class="meta-grid">
+      <div class="meta-item"><b>主论文 · 环面束等分布（素数次，任意局部型）</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Equidistribution-of-Prime-Degree-Torus-Packets-with-Arbitrary-Local-Type-September-24-2026/paper.pdf" target="_blank" rel="noopener">Equidistribution of Prime-Degree Torus Packets with Arbitrary Local Type ↗</a>
+        <br>2026 年 9 月 24 日 · Theorem 1.1 · §1–§6 + 附录 A
+      </div>
+      <div class="meta-item"><b>家族其余两篇</b>
+        <a href="https://github.com/openai/math/blob/main/preprints/Equidistribution-of-Primitive-Quartic-Torus-Packets-for-Arbitrary-Orders-October-5-2026/quartic-torus-packets.pdf" target="_blank" rel="noopener">Primitive quartic torus packets for arbitrary orders ↗</a>（2026 年 10 月 5 日）
+        <br><a href="https://github.com/openai/math/blob/main/preprints/Equidistribution-of-Primitive-Sextic-Torus-Packets-October-5-2026/primitive-sextic-torus-packets.pdf" target="_blank" rel="noopener">Equidistribution of Primitive Sextic Torus Packets ↗</a>（2026 年 10 月 5 日）
+      </div>
+      <div class="meta-item"><b>论文解决的问题</b>
+        固定素数 n ≥ 5，全实 n 次域 K、满格 M 与嵌入序 σ：只要乘子序判别式 D(M) = |Disc K| · [O_K : O(M)]² 趋于无穷，按轨道体积加权的环面束概率就弱收敛到 Haar 概率 m_n，且无质量逃逸；允许任意局部同伦型与非极大序。
+      </div>
+      <div class="meta-item"><b>方法关键词</b>
+        局部同伦型分组 · 束测度的精确展开（命题 2.2）· 局部包含概率与总质量恒等式（引理 3.1）· 留数相对的 ζ 估计（引理 4.1）· Stark 例外零下降 + 一致 Shiu（命题 4.2）· 紧性与普通球界（命题 5.1 / 5.2）· ELMV 管状判据 · EKL 素数次测度分类
+      </div>
+      <div class="meta-item"><b>Lean 形式化 · 已收录</b>
+        <a href="https://github.com/openai/math/blob/main/lean/docs/015.md" target="_blank" rel="noopener">lean/docs/015.md ↗</a>
+        · 比较器 <a href="https://github.com/openai/math/blob/main/lean/ComparatorChallenges/DukePrimeDegree.lean" target="_blank" rel="noopener">DukePrimeDegree.lean ↗</a>
+        <br>已形式化：素数次 n ≥ 5 的体积加权环面束等分布（含紧性 / 无质量逃逸）；四次与六次两篇为手稿
+      </div>
+    </div>
+    <div class="disclaimer">
+      来源仓库 README 说明：这些手稿是「原始研究数据」，而非经过打磨的正式学术论文；部分未形式化结果可能存在问题，署名与优先权完全交由数学社群判定。本讲解片仅作内容梳理，不构成数学正确性背书。原仓库采用 Apache-2.0 许可。
+    </div>
+  </section>
+
+  <footer>
+    操作：<kbd>空格</kbd> 播放 / 暂停 · <kbd>←</kbd> <kbd>→</kbd> 快退 / 快进 5 秒 · <kbd>F</kbd> 全屏（或双击画面）· 拖动进度条或点击章节刻度可任意定位，画面按时间纯函数重绘。
+  </footer>
+</div>
+<script src="../stories/015.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
+<script src="../assets/engine.js"></script>
+<script src="../assets/player.js"></script>
+<script>window.__subMode='both';mountPlayer(window.STORY);</script>
+</body>
+</html>
