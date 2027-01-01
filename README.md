@@ -11,6 +11,7 @@
 - 第 006 期 · Goldfeld 猜想：https://tianshang301.github.io/math-paper-films/episodes/006.html
 - 第 007 期 · Chowla 猜想：https://tianshang301.github.io/math-paper-films/episodes/007.html
 - 第 008 期 · Deligne–Drinfeld 猜想：https://tianshang301.github.io/math-paper-films/episodes/008.html
+- 第 009 期 · 函数域重建：https://tianshang301.github.io/math-paper-films/episodes/009.html
 
 ## 结构
 
@@ -24,6 +25,7 @@ episodes/005.html     第 005 期播放页
 episodes/006.html     第 006 期播放页
 episodes/007.html     第 007 期播放页
 episodes/008.html     第 008 期播放页
+episodes/009.html     第 009 期播放页
 stories/001.js        分镜脚本（章节、双语字幕、Canvas 场景）
 stories/002.js
 stories/003.js
@@ -32,6 +34,7 @@ stories/005.js
 stories/006.js
 stories/007.js
 stories/008.js
+stories/009.js
 assets/paper.css      纸面视觉皮肤
 assets/engine.js      通用渲染引擎与图解组件
 assets/player.js      通用播放器（进度、章节刻度、字幕切换、讲稿跳转）
