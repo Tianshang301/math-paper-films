@@ -54,7 +54,7 @@ Canvas 本身排不了 TeX，所以公式由 **KaTeX** 排成 HTML，放在画�
 - 分镜脚本里用 `mtex(String.raw`...`, x, y, {size, color, align, alpha})` 画公式行；坐标与原 `txt2` 的基线习惯一致。公式随当帧 `alpha` 淡入，未被当前帧引用的公式会自动隐藏，章节墨扫转场期间整层遮住。
 - 中文与公式混排时放进 `\text{...}`（如 `\exists\ \text{奇 }N\supseteq\{\cdots\}`）。
 - `build.py` 内联样式表时会把 KaTeX 字体内联为 data URI，离线单文件同样可显示公式。
-- 第 010 期是首个接入 KaTeX 的样板；其余 001–009 仍为画布文字排版。
+- 第 010 期是首个接入 KaTeX 的样板；001–009 已按同一规则回改完毕，目前 001–010 的公式行全部由 KaTeX 排版。
 
 ## 新增一期
 

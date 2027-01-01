@@ -7,7 +7,7 @@ window.STORY = {
   duration:180,
   hudTitle:'论文讲解 · 004',
   hudEn:'PAPER EXPLAINER · LOGIC & NUMBER THEORY',
-  hudMarks:[[0,'1900'],[12,'1961 — 1970'],[34,'H10(Q)'],[56,'Z ⊂ Q ?'],[80,'TESTS'],[106,'R, η'],[130,'h ≤ H·M^c'],[154,'0′']],
+  hudMarks:[[0,'1900'],[12,'1961 — 1970'],[34,'H10(Q)'],[56,'Z ⊂ Q ?'],[80,'TESTS'],[106,'R, η'],[130,'h ≤ H·Mᶜ'],[154,'0′']],
   chapters:[
     {t:0,   tag:'序幕',  roman:'',   title:'',             en:'',                           meta:'',                      line1:''},
     {t:12,  tag:'第一幕', roman:'I',  title:'从 Z 到 Q',     en:'FROM Z TO Q',                meta:'1900 — 1970 · DPRM',    line1:'整数上早已不可判定，有理数上呢'},
@@ -122,14 +122,14 @@ window.STORY = {
       const cl=lt-3.6;
       cardFrame(160,180,900,270,cl,.3,{accent:true,label:'THEOREM 1.1'});
       txt2('不存在判定算法',190,290,{size:44,weight:900,alpha:fadeIn(cl,.5,.5)});
-      txt2('f ∈ Z[X₁, …, Xₙ]  →  f 在 Qⁿ 是否有零点？',190,350,{size:28,f:NUMF,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`f\in\mathbf Z[X_1,\dots,X_n]\ \longrightarrow\ f\text{ 在 }\mathbf Q^n\text{ 是否有零点？}`,190,352,{size:25,alpha:fadeIn(cl,.8,.5)});
       txt2('变量个数 n 也是输入的一部分 · 常数多项式可直接判定',190,404,{size:20,color:C.soft,alpha:fadeIn(cl,1.1,.5)});
       cardFrame(1120,180,640,270,cl,1.0,{label:'COROLLARY 7.1'});
       num('0′',1180,300,78,{color:C.accent,alpha:fadeIn(cl,1.3,.5)});
       txt2('H10(Q) 的图灵度',1270,268,{size:22,weight:700,alpha:fadeIn(cl,1.3,.5)});
       txt2('= 停机问题的图灵度',1270,300,{size:20,color:C.soft,alpha:fadeIn(cl,1.3,.5)});
       txt2('受限输入仍不可判定：',1270,352,{size:19,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
-      txt2('总次数 ≤ 4  ·  ∑ q_i²（deg q_i ≤ 2）',1270,386,{size:20,alpha:fadeIn(cl,1.8,.5)});
+      mtex(String.raw`\text{总次数}\le 4\ \cdot\ {\textstyle\sum}\,q_i^2\ \ (\deg q_i\le 2)`,1270,386,{size:19,alpha:fadeIn(cl,1.8,.5)});
       rect(160,520,1600,220,{fill:'rgba(246,239,223,.75)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,2.2,.5)});
       const cols=[['Z 上','H10(Z) 不可判定','枚举整数元组即可半可判定'],
                   ['Q 上','H10(Q) 不可判定','枚举有理数元组，只证半可判定'],
@@ -178,7 +178,7 @@ window.STORY = {
       });
       txt2('有效生成 · 每个测试只含有限次有理可解性询问',1310,258,{size:19,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
       rect(170,360,1580,96,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,1.8,.5)});
-      num('f 有整数零点   ⇔   每一个测试都通过',960,422,36,{color:C.accent,alpha:fadeIn(cl,2.0,.5)});
+      mtex(String.raw`f\text{ 有整数零点}\quad\Longleftrightarrow\quad\text{每一个测试都通过}`,960,422,{size:32,color:C.accent,align:'center',alpha:fadeIn(cl,2.0,.5)});
       // 并行搜索
       cardFrame(170,510,760,230,cl,2.4,{label:'SEARCH A'});
       txt2('枚举整数零点',200,604,{size:28,weight:700,alpha:fadeIn(cl,2.6,.5)});
@@ -192,11 +192,11 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
       const cl=lt-3.6;
       rect(190,180,1540,96,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,.3,.5)});
-      txt2('假设所有测试通过  ⇒  紧致性  ⇒  环 R 与零点 a = (a₁, …, aₙ)',960,240,{size:27,weight:700,align:'center',alpha:fadeIn(cl,.5,.5)});
-      stepCard(190,320,730,200,'①','每个 a 配一个椭圆点 T_a','保持加法 · a ≠ 0 则 T_a 非单位 · 落在秩一椭圆群中 ZP 的转移副本',cl,1.0);
-      stepCard(990,320,730,200,'②','唯一指标 η(a) ∈ *Z','T_a = η(a)·P，T₁ = P；η 单射、可加、η(1) = 1',cl,1.5);
+      mtex(String.raw`\text{假设所有测试通过}\ \Rightarrow\ \text{紧致性}\ \Rightarrow\ \text{环 }R\text{ 与零点 }a=(a_1,\dots,a_n)`,960,240,{size:24,align:'center',alpha:fadeIn(cl,.5,.5)});
+      stepCard(190,320,730,200,'①','每个 a 配一个椭圆点 T(a)','保持加法 · a ≠ 0 则 T(a) 非单位 · 落在秩一椭圆群中 ZP 的转移副本',cl,1.0);
+      stepCard(990,320,730,200,'②','唯一指标 η(a) ∈ *Z','T(a) = η(a)·P，T₁ = P；η 单射、可加、η(1) = 1',cl,1.5);
       rect(420,570,1080,156,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,2.4,.5)});
-      txt2('障碍：η(ab) 是否等于 η(a)·η(b) ？',960,640,{size:32,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,2.6,.5)});
+      mtex(String.raw`\text{障碍：}\eta(ab)\text{ 是否等于 }\eta(a)\cdot\eta(b)\ ?`,960,640,{size:30,color:C.accent,align:'center',alpha:fadeIn(cl,2.6,.5)});
       txt2('模型里的方程 f(a) = 0，还没有变成指标满足的方程',960,694,{size:21,color:C.soft,align:'center',alpha:fadeIn(cl,2.9,.5)});
     }},
     /* 第六幕 · 局部比较 */
@@ -205,7 +205,8 @@ window.STORY = {
       const cl=lt-3.6;
       stepCard(170,190,760,210,'①','主测试 · Primary comparison','比较环元素与截断椭圆对数之商；对数可恢复指标的商，前提是它在该素数处整。',cl,.3);
       stepCard(990,190,760,210,'②','第二比较 · Conjugate curve','在共轭椭圆曲线上，仅用 η 的可加性补上控制，覆盖所有环元素。',cl,.8,{accent:true});
-      formulaCard(420,450,1080,140,'h(s) ≤ H · M(s)^c','绝对对数 Weil 高度被接触素数控制（五个有理点定出接触形式）',cl,1.6,{accent:true,mainSize:48});
+      formulaCard(420,450,1080,140,'','绝对对数 Weil 高度被接触素数控制（五个有理点定出接触形式）',cl,1.6,{accent:true});
+      mtex(String.raw`h(s)\le H\cdot M(s)^{\,c}`,960,518,{size:40,color:C.accent,align:'center',alpha:fadeIn(cl,1.6,.6)});
       const primes=[2,37,101,211,307,401,503,601,709,809,907];
       primes.forEach((p,i)=>{
         const x=300+i*130,a=fadeIn(cl,2.2+i*.12,.5);
@@ -238,7 +239,7 @@ window.STORY = {
       arrow(1520,346,1520,396,cl,2.0);
       rect(250,404,1420,104,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,2.2,.5)});
       txt2('所有测试通过  ⇒  f 在 Z 中有零点  ⇒  有理可解性不可判定',960,466,{size:28,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,2.4,.5)});
-      num('H10(Q)  ≡_T  0′',960,614,68,{color:C.ink,alpha:fadeIn(cl,2.9,.5)});
+      mtex(String.raw`\mathrm{H10}(\mathbf Q)\equiv_T \mathbf 0'`,960,614,{size:52,color:C.ink,align:'center',alpha:fadeIn(cl,2.9,.5)});
       txt2('与停机问题图灵等价  ·  总次数 ≤ 4 与平方和形式同样成立',960,668,{size:21,color:C.soft,align:'center',alpha:fadeIn(cl,3.1,.5)});
       txt2('openai/math  ·  004  ·  Hilbert’s tenth problem over Q  ·  截至目录未列入 Lean 形式化清单',960,742,
         {size:19,color:C.soft,align:'center',ls:1,alpha:fadeIn(cl,3.5,.5)});

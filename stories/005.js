@@ -7,7 +7,7 @@ window.STORY = {
   duration:180,
   hudTitle:'论文讲解 · 005',
   hudEn:'PAPER EXPLAINER · NUMBER THEORY',
-  hudMarks:[[0,'G = β(2)'],[12,'A·G − B → 0'],[34,'β(2)…β(10)'],[56,'Δ_N = 48N'],[82,'3 keys'],[108,'L_N'],[136,'−2.29084'],[160,'irrational']],
+  hudMarks:[[0,'G = β(2)'],[12,'A·G − B → 0'],[34,'β(2)…β(10)'],[56,'Δₙ = 48N'],[82,'3 keys'],[108,'Lₙ'],[136,'−2.29084'],[160,'irrational']],
   chapters:[
     {t:0,   tag:'序幕',  roman:'',   title:'',              en:'',                          meta:'',                          line1:''},
     {t:12,  tag:'第一幕', roman:'I',  title:'为什么难',       en:'WHY IT IS HARD',            meta:'整数线性形式 · 分母代价',     line1:'收敛不够：清分母后衰减会消失'},
@@ -88,19 +88,19 @@ window.STORY = {
       const mp=fadeIn(lt,.8,.6);
       rect(640,576,640,58,{stroke:C.ink,lw:1.2,alpha:mp});
       txt2('005 · 数论 · Dirichlet beta 值 · 2026-09-24',960,615,{size:22,align:'center',alpha:mp});
-      txt2('G = β(2) = L(2, χ₋₄) ≈ 0.915965 是无理数',960,712,{size:29,color:C.soft,align:'center',alpha:fadeIn(lt,1.2,.6)});
+      mtex(String.raw`G=\beta(2)=L(2,\chi_{-4})\approx 0.915965\ \text{是无理数}`,960,712,{size:27,color:C.soft,align:'center',alpha:fadeIn(lt,1.2,.6)});
     }},
     /* 第一幕 · 为什么难 */
     {t0:12,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
       const cl=lt-3.6;
       cardFrame(160,180,760,210,cl,.3,{label:'THE NUMBER'});
-      txt2('G = Σⱼ (−1)ʲ / (2j+1)² = β(2) = L(2, χ₋₄)',190,300,{size:31,weight:700,f:NUMF,alpha:fadeIn(cl,.5,.5)});
-      txt2('奇数 beta 值 ∈ Q·π^odd　·　偶数值是另一类问题',190,354,{size:19,color:C.soft,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`G=\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}=\beta(2)=L(2,\chi_{-4})`,190,300,{size:27,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`\text{奇数 beta 值}\in\mathbf Q\cdot\pi^{\mathrm{odd}}\quad\cdot\quad\text{偶数值是另一类问题}`,190,356,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
       cardFrame(990,180,760,210,cl,1.0,{accent:true,label:'WHAT IS NEEDED'});
-      txt2('A_m · G − B_m  →  0',1020,288,{size:36,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.2,.5)});
-      txt2('A_m, B_m ∈ Z，且形式非零',1020,340,{size:20,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
-      txt2('✗ 只要求 B_m / A_m → G 不够：乘 A_m 会吞掉衰减',1020,374,{size:17,color:C.accent,alpha:fadeIn(cl,1.6,.5)});
+      mtex(String.raw`A_m\,G-B_m\ \longrightarrow\ 0`,1020,290,{size:32,color:C.accent,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`A_m,B_m\in\mathbf Z\text{，且形式非零}`,1020,340,{size:19,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
+      txt2('只要求 B/A → G 不够：乘 A 会吞掉衰减',1020,376,{size:17,color:C.accent,alpha:fadeIn(cl,1.6,.5)});
       // 分母代价条
       rect(160,470,1590,230,{fill:'rgba(246,239,223,.7)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,2.0,.5)});
       txt2('为什么 G 特别难',190,522,{size:25,weight:700,alpha:fadeIn(cl,2.2,.5)});
@@ -151,24 +151,24 @@ window.STORY = {
         const a=fadeIn(cl,.3+(i+j)*.04,.4);
         rect(gx+j*cs,gy+i*cs,cs-2,cs-2,{fill:(i+j)%3===0?'rgba(181,72,44,.20)':'rgba(46,39,33,.10)',alpha:a});
       }
-      txt2('Δ_N',gx+128,gy+cs*8+46,{size:34,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.8,.5)});
-      txt2('size n = 48N',gx+128,gy+cs*8+86,{size:18,color:C.soft,align:'center',f:MONOF,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`\Delta_N`,gx+128,gy+cs*8+30,{size:30,align:'center',alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`n=48N`,gx+128,gy+cs*8+58,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
       // 右侧构造
       cardFrame(560,190,620,150,cl,.8,{label:'ENTRIES'});
-      txt2('矩 ∈ span_Q{ 1 , G , ζ(2) }',590,272,{size:29,weight:700,f:NUMF,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`\text{矩}\in\operatorname{span}_{\mathbf Q}\{1,\,G,\,\zeta(2)\}`,590,272,{size:25,alpha:fadeIn(cl,1.0,.5)});
       txt2('两个初等核的矩',590,312,{size:18,color:C.soft,alpha:fadeIn(cl,1.0,.5)});
       cardFrame(1210,190,540,150,cl,1.3,{accent:true,label:'TAYLOR CONTACT'});
       txt2('ζ(2) 项消去',1240,268,{size:30,weight:900,color:C.accent,alpha:fadeIn(cl,1.5,.5)});
       txt2('整 Chebyshev 行 · 初始 Taylor 系数相同',1240,310,{size:17,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
       arrow(900,340,900,392,cl,1.8);
       rect(560,400,1190,90,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,2.0,.5)});
-      txt2('假设 G ∈ Q  ⇒  所有元素 ∈ Q  ⇒  Δ_N ∈ Q',960,458,{size:32,weight:900,align:'center',alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`\text{假设 }G\in\mathbf Q\ \Rightarrow\ \text{所有元素}\in\mathbf Q\ \Rightarrow\ \Delta_N\in\mathbf Q`,960,458,{size:27,align:'center',alpha:fadeIn(cl,2.2,.5)});
       // 两边夹
       cardFrame(180,530,760,140,cl,2.6,{label:'LOWER BOUND'});
-      txt2('分母界（素赋值） ⇒  log|Δ_N| > 下界',210,626,{size:25,weight:700,alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`\text{分母界（素赋值）}\ \Rightarrow\ \log|\Delta_N|>\text{下界}`,210,626,{size:22,alpha:fadeIn(cl,2.8,.5)});
       cardFrame(990,530,760,140,cl,2.9,{label:'UPPER BOUND'});
-      txt2('同一行列式的积分公式 ⇒  log|Δ_N| < 上界',1020,626,{size:25,weight:700,alpha:fadeIn(cl,3.1,.5)});
-      txt2('N → ∞ 时两界不相容  ⇒  矛盾',960,724,{size:26,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.5,.5)});
+      mtex(String.raw`\text{同一行列式的积分公式}\ \Rightarrow\ \log|\Delta_N|<\text{上界}`,1020,626,{size:20,alpha:fadeIn(cl,3.1,.5)});
+      mtex(String.raw`N\to\infty\text{ 时两界不相容}\quad\Rightarrow\quad\text{矛盾}`,960,724,{size:24,color:C.accent,align:'center',alpha:fadeIn(cl,3.5,.5)});
     }},
     /* 第四幕 · 三个关键 */
     {t0:82,draw(lt){
@@ -198,7 +198,7 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
       const cl=lt-3.6;
       rect(240,170,1440,110,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
-      txt2('L_N  =  log|Δ_N| / (48N)²  −  ½ log 2',960,246,{size:42,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`L_N=\log|\Delta_N|/(48N)^2-\tfrac12\log 2`,960,246,{size:36,align:'center',alpha:fadeIn(cl,.5,.5)});
       // 数轴对比
       const y=420;
       line(240,y,1680,y,2,C.ink,.5,fadeIn(cl,.8,.5));
@@ -211,17 +211,17 @@ window.STORY = {
       // 上界标记
       circle(xHi,y,9,{fill:C.teal,alpha:a1});
       txt2('上界 ≤ −2.2909',xHi,y+46,{size:22,color:C.teal,align:'right',weight:700,alpha:a1});
-      txt2('Proposition 7.1：lim sup ≤ −2.290939875',xHi,y+76,{size:16,color:C.soft,align:'right',alpha:a1});
+      mtex(String.raw`\text{Proposition 7.1：}\limsup\le -2.290939875`,xHi,y+78,{size:15,color:C.soft,align:'right',alpha:a1});
       // 下界标记
       circle(xLo,y,9,{fill:C.accent,alpha:a2});
       txt2('下界 > −2.29084',xLo,y+46,{size:22,color:C.accent,align:'left',weight:700,alpha:a2});
-      txt2('Proposition 3.4：lim inf > −2.29084',xLo,y+76,{size:16,color:C.soft,align:'left',alpha:a2});
+      mtex(String.raw`\text{Proposition 3.4：}\liminf> -2.29084`,xLo,y+78,{size:15,color:C.soft,align:'left',alpha:a2});
       cardFrame(160,520,760,170,cl,1.9,{label:'PROPOSITION 3.4 · 4.1'});
-      txt2('lim inf L_N  >  −2.29084',190,632,{size:34,weight:900,color:C.accent,alpha:fadeIn(cl,2.1,.5)});
+      mtex(String.raw`\liminf L_N>-2.29084`,190,632,{size:31,color:C.accent,alpha:fadeIn(cl,2.1,.5)});
       txt2('沿每个非零行列式序列；且有 N 为素数的序列',190,664,{size:17,color:C.soft,alpha:fadeIn(cl,2.1,.5)});
       cardFrame(990,520,760,170,cl,2.4,{label:'PROPOSITION 7.1'});
-      txt2('lim sup L_N  ≤  −2.290939875',1020,624,{size:30,weight:900,color:C.teal,alpha:fadeIn(cl,2.6,.5)});
-      txt2('< −2.2909　与左侧不相容  ⇒  G ∉ Q',1020,664,{size:19,weight:700,alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`\limsup L_N\le -2.290939875`,1020,624,{size:27,color:C.teal,alpha:fadeIn(cl,2.6,.5)});
+      mtex(String.raw`<-2.2909\quad\text{与左侧不相容}\ \Rightarrow\ G\notin\mathbf Q`,1020,664,{size:18,alpha:fadeIn(cl,2.8,.5)});
     }},
     /* 第六幕 · 推论与边界 */
     {t0:136,draw(lt){
@@ -247,7 +247,7 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[7]);return;}
       const cl=lt-3.6;
       txt2('三件事同时对齐',960,200,{size:30,weight:700,align:'center',alpha:fadeIn(cl,.3,.5)});
-      const three=[['①','Taylor 接触','消去 ζ(2)，让 Δ_N 在 G ∈ Q 时为有理数'],
+      const three=[['①','Taylor 接触','消去 ζ(2)：G 为有理数时，行列式成为有理数'],
                    ['②','算术非零性','素数尺度上的有限证书：三个固定有理矩阵'],
                    ['③','实位两侧估计','插值 + Hadamard；Chebyshev 展开与有理试验系数']];
       three.forEach((c,i)=>{
@@ -258,8 +258,8 @@ window.STORY = {
         const ls=wrapLines(c[2],450,18);
         ls.forEach((s,j)=>txt(s,x+26,362+j*28,{size:18,color:C.soft,alpha:a}));
       });
-      txt2('⇒  −2.29084 < lim inf L_N ≤ lim sup L_N ≤ −2.290939875  ⇒  矛盾',960,486,
-        {size:26,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,2.4,.5)});
+      mtex(String.raw`\Rightarrow\ -2.29084<\liminf L_N\le\limsup L_N\le -2.290939875\ \Rightarrow\ \text{矛盾}`,960,486,
+        {size:22,color:C.accent,align:'center',alpha:fadeIn(cl,2.4,.5)});
       txt2('openai/math · 005 · Catalan’s constant is irrational · 2026-09-24',960,600,
         {size:20,color:C.soft,align:'center',ls:1,alpha:fadeIn(cl,3.0,.5)});
       txt2('原始研究数据 · 非同行评议 · 署名与优先权以数学社群为准',960,690,

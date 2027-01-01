@@ -97,13 +97,13 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
       const cl=lt-3.6;
       cardFrame(160,176,790,206,cl,.3,{label:'COUNTING'});
-      txt2('D(X) = { d ∈ ℤ : 0 < |d| ≤ X , d 平方自由 }',190,266,{size:29,weight:700,f:NUMF,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`D(X)=\{\,d\in\mathbf Z:0<|d|\le X,\ d\text{ 平方自由}\,\}`,190,266,{size:24,alpha:fadeIn(cl,.5,.5)});
       txt2('正负参数一起数，按 |d| 排序',190,312,{size:19,color:C.soft,alpha:fadeIn(cl,.7,.5)});
-      txt2('E^(d)：E 被 d 二次扭转 · h = 1 即原曲线',190,348,{size:19,color:C.soft,alpha:fadeIn(cl,.9,.5)});
+      mtex(String.raw`E^{(d)}\text{：}E\text{ 被 }d\text{ 二次扭转}\ \cdot\ h=1\text{ 即原曲线}`,190,348,{size:19,color:C.soft,alpha:fadeIn(cl,.9,.5)});
       cardFrame(1000,176,750,206,cl,.9,{accent:true,label:'GOLDFELD · 1979'});
-      txt2('密度：a(E^(d)) = 0 与 = 1 各占 1/2',1030,258,{size:26,weight:700,alpha:fadeIn(cl,1.1,.5)});
-      txt2('平均：mean_d a(E^(d)) → 1/2',1030,306,{size:26,weight:700,color:C.accent,alpha:fadeIn(cl,1.3,.5)});
-      txt2('a(E^(d)) = ord_{s=1} L(E^(d), s)',1030,348,{size:19,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`\text{密度：}a(E^{(d)})=0\text{ 与 }=1\text{ 各占 }1/2`,1030,258,{size:21,alpha:fadeIn(cl,1.1,.5)});
+      mtex(String.raw`\text{平均：}\operatorname{mean}_d a(E^{(d)})\to 1/2`,1030,306,{size:21,color:C.accent,alpha:fadeIn(cl,1.3,.5)});
+      mtex(String.raw`a(E^{(d)})=\operatorname{ord}_{s=1}L(E^{(d)},s)`,1030,350,{size:18,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
       // 下部：密度条 + 尾部说明
       rect(160,420,1590,300,{fill:'rgba(246,239,223,.62)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,1.8,.5)});
       txt2('密度面向：秩的分布',190,470,{size:23,weight:700,alpha:fadeIn(cl,2.0,.5)});
@@ -117,7 +117,7 @@ window.STORY = {
       txt2('（其余全部）',bx+bw+22,by+52,{size:16,color:C.soft,alpha:fadeIn(cl,2.5,.5)});
       // 秩加权和示意
       line(190,628,1340,628,1.2,C.ink,.28*fadeIn(cl,2.6,.5));
-      txt2('平均面向：秩加权和  Σ_{d∈D(Y)} a(E^(d))  ÷ #D(Y)',190,610,{size:19,color:C.soft,alpha:fadeIn(cl,2.6,.5)});
+      mtex(String.raw`\text{平均面向：秩加权和}\ \ \sum_{d\in D(Y)} a(E^{(d)})\ \div\ \#D(Y)`,190,610,{size:18,color:C.soft,alpha:fadeIn(cl,2.6,.5)});
       for(let i=0;i<40;i++){
         const h=6+hash(i*3.7)*10;
         rect(200+i*27,628-h,9,h,{fill:C.ink,alpha:.18*fadeIn(cl,2.7+i*.01,.4)});
@@ -127,7 +127,7 @@ window.STORY = {
         const a=fadeIn(cl,3.0+k*.15,.5), h=34+k*10;
         rect(200+i*27,628-h,12,h,{fill:C.accent,alpha:a});
       });
-      txt2('稀有高秩：密度 0，却按 a(E^(d)) 加权后照样贡献',960,700,{size:20,color:C.accent,weight:700,align:'center',alpha:fadeIn(cl,3.5,.5)});
+      mtex(String.raw`\text{稀有高秩：密度 }0\text{，却按 }a(E^{(d)})\text{ 加权后照样贡献}`,960,700,{size:20,color:C.accent,align:'center',alpha:fadeIn(cl,3.5,.5)});
     }},
     /* 第二幕 · 三条来路 */
     {t0:34,draw(lt){
@@ -163,21 +163,21 @@ window.STORY = {
       const cl=lt-3.6;
       // 三个记号
       const defs=[
-        ['解析秩', 'a(E) = ord_{s=1} L(E, s)'],
-        ['Mordell–Weil 秩', 'r(E) = rank_ℤ E(ℚ)'],
-        ['2^∞-Selmer 余秩', 'c₂(E) = corank Sel_{2^∞}(E/ℚ)']
+        ['解析秩', String.raw`a(E)=\operatorname{ord}_{s=1}L(E,s)`,21],
+        ['Mordell–Weil 秩', String.raw`r(E)=\operatorname{rank}_{\mathbf Z}E(\mathbf Q)`,20],
+        ['2^∞-Selmer 余秩', String.raw`c_2(E)=\operatorname{corank}\operatorname{Sel}_{2^\infty}(E/\mathbf Q)`,18]
       ];
       defs.forEach((d,i)=>{
         const x=160+i*530,a=fadeIn(cl,.25+i*.25,.5);
         rect(x,164,510,92,{fill:'rgba(246,239,223,.7)',stroke:C.line,lw:1.1,alpha:a});
         txt2(d[0],x+20,196,{size:17,color:C.soft,alpha:a});
-        txt2(d[1],x+20,236,{size:24,weight:700,f:NUMF,alpha:a});
+        mtex(d[1],x+20,236,{size:d[2],alpha:a});
       });
       // Thm 1.1
       cardFrame(160,280,1050,196,cl,.9,{accent:true,label:'THEOREM 1.1 · THE 2-CONVERSE'});
-      txt2('c₂(E) ∈ {0, 1}   ⇒   a(E) = r(E) = c₂(E)',190,378,{size:36,weight:900,f:NUMF,alpha:fadeIn(cl,1.1,.5)});
-      txt2('且 Sha(E/ℚ) 整体有限',190,428,{size:25,weight:700,color:C.accent,alpha:fadeIn(cl,1.3,.5)});
-      txt2('注意：假设是对完整 2^∞-Selmer 余秩，而不是对 Mordell–Weil 秩的界',190,458,{size:17,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`c_2(E)\in\{0,1\}\quad\Rightarrow\quad a(E)=r(E)=c_2(E)`,190,378,{size:31,alpha:fadeIn(cl,1.1,.5)});
+      mtex(String.raw`\text{且 }\mathrm{Sha}(E/\mathbf Q)\text{ 整体有限}`,190,430,{size:22,color:C.accent,alpha:fadeIn(cl,1.3,.5)});
+      mtex(String.raw`\text{注意：假设是对完整 }2^\infty\text{-Selmer 余秩，而不是对 Mordell–Weil 秩的界}`,190,458,{size:17,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
       // 无附加条件
       rect(1250,280,500,196,{fill:'rgba(46,90,102,.07)',stroke:C.teal,lw:1.2,alpha:fadeIn(cl,1.6,.5)});
       txt2('无附加条件',1276,316,{size:20,weight:700,color:C.teal,alpha:fadeIn(cl,1.6,.5)});
@@ -189,13 +189,13 @@ window.STORY = {
       });
       // Thm 1.2 & Cor 1.3
       cardFrame(160,510,760,190,cl,2.3,{label:'THEOREM 1.2 · GOLDFELD DENSITY'});
-      txt2('#{d ∈ D(X) : a(E^(d)) = j}',190,586,{size:24,weight:700,f:NUMF,alpha:fadeIn(cl,2.5,.5)});
-      txt2('÷ #D(X)  →  1/2      ( j = 0, 1 )',190,630,{size:26,weight:900,color:C.accent,alpha:fadeIn(cl,2.7,.5)});
+      mtex(String.raw`\#\{d\in D(X):a(E^{(d)})=j\}`,190,586,{size:21,alpha:fadeIn(cl,2.5,.5)});
+      mtex(String.raw`\div\,\#D(X)\ \longrightarrow\ 1/2\qquad(j=0,1)`,190,630,{size:22,color:C.accent,alpha:fadeIn(cl,2.7,.5)});
       txt2('合并 Smith 分布与 Thm 1.1 · 密度 1 上 a = r 且 Sha 全有限',190,676,{size:16,color:C.soft,alpha:fadeIn(cl,2.9,.5)});
       cardFrame(990,510,760,190,cl,3.0,{accent:true,label:'COROLLARY 1.3 · FINITE CRITERION'});
-      txt2('d₂(E) = dim Sel₂(E/ℚ) − dim E(ℚ)[2]',1020,580,{size:24,weight:700,f:NUMF,alpha:fadeIn(cl,3.2,.5)});
-      txt2('d₂ ∈ {0,1}  ⇒  a = r = c₂ = d₂',1020,626,{size:27,weight:900,color:C.accent,alpha:fadeIn(cl,3.4,.5)});
-      txt2('Sha 有限且 Sha[2^∞] = 0 · 用交替 Cassels–Tate 配对',1020,676,{size:16,color:C.soft,alpha:fadeIn(cl,3.6,.5)});
+      mtex(String.raw`d_2(E)=\dim\operatorname{Sel}_2(E/\mathbf Q)-\dim E(\mathbf Q)[2]`,1020,580,{size:20,alpha:fadeIn(cl,3.2,.5)});
+      mtex(String.raw`d_2\in\{0,1\}\Rightarrow a=r=c_2=d_2`,1020,626,{size:23,color:C.accent,alpha:fadeIn(cl,3.4,.5)});
+      mtex(String.raw`\mathrm{Sha}\text{ 有限且 }\mathrm{Sha}[2^\infty]=0\ \cdot\ \text{用交替 Cassels–Tate 配对}`,1020,678,{size:15,color:C.soft,alpha:fadeIn(cl,3.6,.5)});
       txt2('有限 2-下降即可认证解析秩与 Sha 的 2-主部',960,738,{size:22,weight:700,color:C.soft,align:'center',alpha:fadeIn(cl,4.0,.5)});
     }},
     /* 第四幕 · 证明策略 */
@@ -220,20 +220,20 @@ window.STORY = {
           circle(p[0],p[1],13,{fill:C.teal,alpha:.85*a});
         }
       });
-      txt2('x = 0  ·  h₀ = 1',190,614,{size:21,weight:700,color:C.accent,alpha:fadeIn(cl,1.4,.5)});
-      txt2('需证：a(E) = c₂(E)',190,648,{size:20,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
-      txt2('其余 2ᵇ − 1 个顶点：扭转 h_x，a = 0 或 1',190,300,{size:19,color:C.soft,alpha:fadeIn(cl,1.8,.5)});
-      txt2('F₂ᵇ',592,300,{size:26,weight:700,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`x=0\ \cdot\ h_0=1`,190,614,{size:20,color:C.accent,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`\text{需证：}a(E)=c_2(E)`,190,648,{size:19,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
+      mtex(String.raw`\text{其余 }2^b-1\text{ 个顶点：扭转 }h_x\text{，}a=0\text{ 或 }1`,190,300,{size:18,color:C.soft,alpha:fadeIn(cl,1.8,.5)});
+      mtex(String.raw`\mathbf F_2^{\,b}`,592,300,{size:23,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
       // 右：三张卡
       cardFrame(830,164,910,150,cl,.8,{label:'BINARY TWIST FAMILY'});
-      txt2('h_x = ∏_{q∈Q} (q^*)^{λ_q(x)} ,   x ∈ F₂ᵇ',860,246,{size:30,weight:700,f:NUMF,alpha:fadeIn(cl,1.0,.5)});
-      txt2('q^* = (−1/q)·q · 各顶点局部扭转类相同 · h₀ = 1',860,288,{size:18,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`h_x=\prod_{q\in Q}(q^*)^{\lambda_q(x)},\quad x\in\mathbf F_2^{\,b}`,860,246,{size:26,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`q^*=(-1/q)\cdot q\ \cdot\ \text{各顶点局部扭转类相同}\ \cdot\ h_0=1`,860,290,{size:17,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
       cardFrame(830,330,910,140,cl,1.4,{label:'CORANK 0 · BEILINSON–KATO'});
       txt2('插值类 = Beilinson–Kato 类',860,406,{size:26,weight:700,alpha:fadeIn(cl,1.6,.5)});
       txt2('中心值检测 L(E, 1)',860,444,{size:19,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
       cardFrame(830,486,910,150,cl,2.0,{accent:true,label:'CORANK 1 · HEEGNER'});
-      txt2('K = ℚ(√k) 上的 Heegner 类',860,562,{size:26,weight:700,color:C.accent,alpha:fadeIn(cl,2.2,.5)});
-      txt2('高度检测 [ L(E,s)·L(E^(k),s) ]′ 在 s = 1 的值',860,602,{size:19,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`K=\mathbf Q(\sqrt{k})\text{ 上的 Heegner 类}`,860,562,{size:23,color:C.accent,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`\text{高度检测 }[L(E,s)\cdot L(E^{(k)},s)]'\text{ 在 }s=1\text{ 的值}`,860,604,{size:18,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
       rect(160,672,1590,60,{fill:'rgba(46,90,102,.08)',stroke:C.teal,lw:1.2,alpha:fadeIn(cl,2.8,.5)});
       txt2('标量行列式坐标：中心不消失 + 2-adic 赋值一致有界  ⇒  有界整体插值  ⇒  顶点 0 也不消失',960,710,
         {size:23,weight:700,color:C.teal,align:'center',alpha:fadeIn(cl,3.0,.5)});
@@ -244,7 +244,7 @@ window.STORY = {
       const cl=lt-3.6;
       // 左卡：可约
       cardFrame(160,176,760,500,cl,.3,{label:'CASE A · REDUCIBLE'});
-      txt2('E[2] 可约  ⟺  E(ℚ)[2] ≠ 0',190,258,{size:29,weight:700,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`E[2]\text{ 可约}\iff E(\mathbf Q)[2]\ne 0`,190,258,{size:25,alpha:fadeIn(cl,.5,.5)});
       const A=['图编码辅助素数之间的二次剩余符号','两个分别非零的系数检验 ⇒ 同时非零','偶符号：Waldspurger 公式给出系数','奇符号：亏格 Heegner 和 → 加权三元 theta 系数','奇符号论证先固定伴随域，再让维数增长'];
       A.forEach((s,i)=>{
         const a=fadeIn(cl,.9+i*.3,.5);
@@ -253,7 +253,7 @@ window.STORY = {
       });
       // 右卡：不可约
       cardFrame(990,176,760,500,cl,1.6,{accent:true,label:'CASE B · IRREDUCIBLE'});
-      txt2('E[2] 不可约：像为 C₃ 或 S₃',1020,258,{size:29,weight:700,color:C.accent,alpha:fadeIn(cl,1.8,.5)});
+      mtex(String.raw`E[2]\text{ 不可约：像为 }C_3\text{ 或 }S_3`,1020,258,{size:25,color:C.accent,alpha:fadeIn(cl,1.8,.5)});
       const B=['局部 Selmer 方程给出 F₂ 上的矩阵','减去有限局部类型决定的修正 ⇒ 对称矩阵','删一素数 / 保留并取两种局部选择 = 3 种配置','系数检验与矩阵行列式满足同一「和为零」关系','分块使块间矩阵元为零 ⇒ 非零检验给奇异块数上界','交错矩阵构造：伴随曲线的素数与 Selmer 长度有界'];
       B.forEach((s,i)=>{
         const a=fadeIn(cl,2.1+i*.28,.5);
@@ -269,13 +269,13 @@ window.STORY = {
       rect(200,164,1520,120,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
       rect(200,164,5,120,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('THEOREM 1.2 · TAIL ESTIMATE',228,198,{size:16,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('limsup_{Y→∞}  (1/Y) · Σ_{d∈D(Y), a(E^(d)) > R} a(E^(d))  ≤  C_E / R',232,254,
-        {size:28,weight:900,f:NUMF,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`\limsup_{Y\to\infty}\frac1Y\sum_{d\in D(Y),\,a(E^{(d)})>R} a(E^{(d)})\ \le\ C_E/R`,232,254,
+        {size:23,alpha:fadeIn(cl,.6,.5)});
       txt2('对每个整数 R ≥ R_E',1770,198,{size:17,color:C.soft,align:'right',alpha:fadeIn(cl,.8,.5)});
       // 三步
       const steps=[
         ['①','短 mollifier 的完成导数矩','把一阶导数权与欧拉积的短近似相乘；在概率模型（奇素数特征值独立化）上做均方估计，再比较正欧拉积'],
-        ['②','秩 > k 的计数','O_E(X/k²)，可均匀取到 k = (log X)^{3/5}；导数阶随高度增长，两列对照覆盖两个符号'],
+        ['②','秩 > k 的计数','O_E(X/k²)，可均匀取到 k = (log X)^(3/5)；导数阶随高度增长，两列对照覆盖两个符号'],
         ['③','逐点 Jensen 界 + 求和','a(E^(d)) = O_E(log X)，把整数尾巴逐段求和，即得尾部估计；密度定理只在最后一步用一次']
       ];
       steps.forEach((s,i)=>{
@@ -289,8 +289,8 @@ window.STORY = {
       });
       txt2('先把 R 取大：1 ≤ a ≤ R 的补集用密度定理（Thm 1.2）处理，其余用尾部估计，再令 R → ∞',960,642,
         {size:21,weight:700,align:'center',alpha:fadeIn(cl,3.0,.5)});
-      txt2('推论 1.3 · 代数秩的矩： (1/#D(Y)) Σ exp(t·r(E^(d))) → (1 + eᵗ)/2',960,702,
-        {size:22,color:C.teal,weight:700,align:'center',alpha:fadeIn(cl,3.4,.5)});
+      mtex(String.raw`\text{代数秩的矩：}\ \tfrac{1}{\#D(Y)}\sum \exp\bigl(t\,r(E^{(d)})\bigr)\ \longrightarrow\ (1+e^{t})/2`,960,702,
+        {size:21,color:C.teal,align:'center',alpha:fadeIn(cl,3.4,.5)});
       txt2('代数秩矩不用解析尾部，而用 Koymans–Smith 的指数矩界',960,744,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,3.6,.5)});
     }},
     /* 尾声 · 结果与边界 */

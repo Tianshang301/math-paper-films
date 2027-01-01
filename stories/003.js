@@ -115,7 +115,7 @@ window.STORY = {
       txt2('可能的例外实零点',sx(.985)-20,312,{size:17,color:C.accent,align:'right'});
       ctx.restore();
       cardFrame(1440,240,390,210,cl,2.6,{accent:true,label:'QUASI-RIEMANN'});
-      txt2('∃ σ₀ < 1 ?',1635,372,{size:56,color:C.accent,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,3.0,.6)});
+      mtex(String.raw`\exists\,\sigma_0<1\,?`,1635,374,{size:46,color:C.accent,align:'center',alpha:fadeIn(cl,3.0,.6)});
       txt2('对所有高度统一成立',1635,418,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,3.5,.6)});
     }},
     /* 第二幕 · 主定理 */
@@ -126,17 +126,17 @@ window.STORY = {
         regionLabel:'零禁止区 · Re s > 7/8',title:'Theorem 1.1 · 零点的统一禁区'});
       cardFrame(1310,170,460,520,cl,1.4,{accent:true,label:'THREE FAMILIES'});
       const items=[
-        ['ζ(s)','Riemann zeta 函数'],
-        ['L(s, χ)','所有 Dirichlet L 函数'],
-        ['L_F(s, η)','Q(√−3) 上有限阶 Hecke L 函数']
+        [String.raw`\zeta(s)`,'Riemann zeta 函数'],
+        [String.raw`L(s,\chi)`,'所有 Dirichlet L 函数'],
+        [String.raw`L_F(s,\eta)`,'Q(√−3) 上有限阶 Hecke L 函数']
       ];
       items.forEach((it,i)=>{
         const a=fadeIn(cl,1.8+i*.65,.55);
-        txt2(it[0],1340,270+i*118,{size:40,color:C.accent,weight:700,f:NUMF,alpha:a});
+        mtex(it[0],1340,270+i*118,{size:36,color:C.accent,alpha:a});
         txt2(it[1],1340,308+i*118,{size:19,color:C.soft,alpha:a});
         if(i<2)line(1340,340+i*118,1730,340+i*118,1,C.line,1,a);
       });
-      txt2('主特征在 s = 1 的极点除外',1340,626,{size:18,color:C.soft,alpha:fadeIn(cl,4.0,.6)});
+      mtex(String.raw`\text{主特征在 }s=1\text{ 的极点除外}`,1340,626,{size:18,color:C.soft,alpha:fadeIn(cl,4.0,.6)});
       txt2('边界 7/8 不含 · 例外实零点被排除 · RH (1/2) 仍开放',960,748,
         {size:22,color:C.accent,align:'center',alpha:fadeIn(cl,4.6,.6)});
     }},
@@ -144,27 +144,29 @@ window.STORY = {
     {t0:54,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[3]);return;}
       const cl=lt-3.6;
-      txt2('设 β* = sup { Re ρ : L_F(ρ, η) = 0,  Re ρ ≥ 1/2 }',960,190,
-        {size:32,weight:700,align:'center',alpha:fadeIn(cl,.3,.6)});
+      mtex(String.raw`\text{设 }\beta^*=\sup\{\operatorname{Re}\rho:L_F(\rho,\eta)=0,\ \operatorname{Re}\rho\ge\tfrac12\}`,960,190,
+        {size:28,align:'center',alpha:fadeIn(cl,.3,.6)});
       rect(220,240,1480,200,{fill:'rgba(246,239,223,.75)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,.8,.6)});
       line(300,340,1620,340,2,C.ink,.6,fadeIn(cl,1,.6));
       const bx=1240, p=fadeIn(cl,1.4,.7);
       line(bx,250,bx,430,3,C.accent,p);
-      txt2('β*',bx,240,{size:30,color:C.accent,weight:900,align:'center',alpha:p});
+      mtex(String.raw`\beta^*`,bx,240,{size:26,color:C.accent,align:'center',alpha:p});
       arrow(bx-20,340,420,340,cl,2.0,{color:C.accent,lw:3});
       txt2('统一向左延拓过一段正距离',820,306,{size:22,color:C.accent,weight:700,align:'center',alpha:fadeIn(cl,2.4,.6)});
-      txt2('目标：1 / L_F(s, η) 的解析延拓',1460,390,{size:21,color:C.soft,align:'center',alpha:fadeIn(cl,2.4,.6)});
-      formulaCard(220,480,680,190,'C_I(s) = s − 2/3','Part I · 第一阶段幂次',cl,1.9);
-      formulaCard(1020,480,680,190,'C_II(s) = s − 11/16','Part II · 第二阶段幂次',cl,2.4,{accent:true});
-      txt2('归一化特征和  ≈  含 1/L_F(s, η) 的 Mellin 积分  ·  只需幂次节省，指数余量独立于 η',960,740,
-        {size:22,color:C.soft,align:'center',alpha:fadeIn(cl,4.4,.6)});
+      mtex(String.raw`\text{目标：}1/L_F(s,\eta)\text{ 的解析延拓}`,1460,390,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,2.4,.6)});
+      formulaCard(220,480,680,190,'','Part I · 第一阶段幂次',cl,1.9);
+      mtex(String.raw`C_{\mathrm I}(s)=s-\tfrac23`,560,584,{size:38,align:'center',alpha:fadeIn(cl,1.9,.6)});
+      formulaCard(1020,480,680,190,'','Part II · 第二阶段幂次',cl,2.4,{accent:true});
+      mtex(String.raw`C_{\mathrm{II}}(s)=s-\tfrac{11}{16}`,1360,584,{size:38,align:'center',alpha:fadeIn(cl,2.4,.6)});
+      mtex(String.raw`\text{归一化特征和}\ \approx\ \text{含 }1/L_F(s,\eta)\text{ 的 Mellin 积分}\quad\text{只需幂次节省，指数余量独立于 }\eta`,960,740,
+        {size:20,color:C.soft,align:'center',alpha:fadeIn(cl,4.4,.6)});
     }},
     /* 第四幕 · 完整三次和 */
     {t0:78,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[4]);return;}
       const cl=lt-3.6;
       rect(710,160,500,104,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
-      txt2('完整三次和 · 指标 c n³',960,224,{size:34,weight:900,align:'center',alpha:fadeIn(cl,.3,.5)});
+      mtex(String.raw`\text{完整三次和 · 指标 }c\,n^3`,960,224,{size:30,align:'center',alpha:fadeIn(cl,.3,.5)});
       arrow(800,275,480,360,cl,1.1);
       arrow(1120,275,1440,360,cl,1.1);
       cardFrame(160,360,660,210,cl,1.5,{label:'REPRESENTATION A'});
@@ -177,7 +179,7 @@ window.STORY = {
       txt2('u 为无六次因子的行参数',1130,528,{size:21,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
       rect(510,630,900,120,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,3.2,.6)});
       rect(510,630,6,120,{fill:C.accent,alpha:fadeIn(cl,3.2,.6)});
-      num('u = 1  →  1 / L_F(s, η)',960,694,46,{color:C.accent,alpha:fadeIn(cl,3.5,.6)});
+      mtex(String.raw`u=1\quad\longrightarrow\quad 1/L_F(s,\eta)`,960,694,{size:36,color:C.accent,align:'center',alpha:fadeIn(cl,3.5,.6)});
       txt2('主行 · 零点探测器',960,736,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,3.8,.6)});
     }},
     /* 第五幕 · 第一阶段 */
@@ -185,12 +187,12 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
       const cl=lt-3.6;
       stepCard(160,190,760,370,'01','反射侧 · Reflected',
-        '两个平均尺度同为 Z^{1/2}。反射行分离为完整 theta 行与可加多项式；二次大筛法与平面可加大筛法控制均方，Cauchy–Schwarz 合成低估计。',cl,.3);
+        '两个平均尺度同为 √Z。反射行分离为完整 theta 行与可加多项式；二次大筛法与平面可加大筛法控制均方，Cauchy–Schwarz 合成低估计。',cl,.3);
       stepCard(1000,190,760,370,'02','Poisson 侧 · Poisson',
         '零点探测器在底线上方选出大逆多项式；去掉素因子平方部分后，对无平方因子部分施加六次大筛法，限制「坏行」数量。',cl,.9);
       arrow(920,375,1000,375,cl,1.8);
       rect(560,610,800,130,{fill:'rgba(246,239,223,.9)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,2.6,.6)});
-      num('Re s > 11/12',960,684,66,{color:C.accent,alpha:fadeIn(cl,2.9,.6)});
+      mtex(String.raw`\operatorname{Re}s>11/12`,960,684,{size:50,color:C.accent,align:'center',alpha:fadeIn(cl,2.9,.6)});
       txt2('主行留数 = 非零常数 × 目标 Mellin 积分',960,724,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,3.2,.6)});
     }},
     /* 第六幕 · 第二阶段 */
@@ -206,12 +208,12 @@ window.STORY = {
       arrow(a11,268,a78,268,cl,1.2,{color:C.accent,lw:2});
       cardFrame(160,330,620,290,cl,1.5,{accent:true,label:'KEY CHANGE'});
       txt2('素数补偿 · 不对称尺度',190,420,{size:29,weight:700,alpha:fadeIn(cl,1.8,.5)});
-      const ls=wrapLines('选取特定素因子做局部补偿，消去多余 Euler 因子；Mellin 幂次改为 C_II(s) = s − 11/16。',560,20);
+      const ls=wrapLines('选取特定素因子做局部补偿，消去多余 Euler 因子；Mellin 幂次改为 s − 11/16。',560,20);
       ls.forEach((s,i)=>txt(s,190,472+i*32,{size:20,color:C.soft,alpha:fadeIn(cl,2.0,.5)}));
       stepCard(840,330,450,290,'A','二阶矩','逆多项式 × 互不相交素集求和；两次有限 Poisson 变换缩短行区间。',cl,2.0,{accent:true});
       stepCard(1320,330,450,290,'B','四阶矩','短素因子的四阶矩估计；与二阶矩各自独立归纳。',cl,2.6);
       rect(560,655,800,110,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,3.6,.6)});
-      num('Re s > 7/8',960,726,62,{color:C.accent,alpha:fadeIn(cl,3.9,.6)});
+      mtex(String.raw`\operatorname{Re}s>7/8`,960,726,{size:50,color:C.accent,align:'center',alpha:fadeIn(cl,3.9,.6)});
     }},
     /* 尾声 */
     {t0:152,draw(lt){

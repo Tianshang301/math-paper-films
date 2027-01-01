@@ -12,11 +12,11 @@ window.STORY = {
   hudMarks:[[0,'K₁, K₂'],[12,'Theorem 1.1'],[34,'alternating'],[56,'point orders'],[82,'curve test'],[108,'curve fields'],[134,'field iso'],[158,'conclusion']],
   chapters:[
     {t:0,   tag:'序幕',   roman:'',    title:'',             en:'',                          meta:'',                                    line1:''},
-    {t:12,  tag:'第一幕', roman:'I',   title:'主定理',         en:'THE RECONSTRUCTION THEOREM', meta:'V_F · W_F · 相容同构 · 模 F_ℓ×',          line1:'只给两个向量空间与一个乘积'},
+    {t:12,  tag:'第一幕', roman:'I',   title:'主定理',         en:'THE RECONSTRUCTION THEOREM', meta:'V · W · 相容同构 · 模 ℓ 标量',          line1:'只给两个向量空间与一个乘积'},
     {t:34,  tag:'第二幕', roman:'II',  title:'交替字符与赋值',  en:'ALTERNATING CHARACTERS',      meta:'极大交替维数 = s · 拟素 r-除子',        line1:'赋值从二次关系里被读出来'},
-    {t:56,  tag:'第三幕', roman:'III', title:'点序与残余曲线',  en:'POINT ORDERS',                meta:'Pop 密度 · δ_x = ord_x mod ℓ · 2g',    line1:'认出常数域有限的一类余曲线'},
-    {t:82,  tag:'第四幕', roman:'IV',  title:'有限曲线检验',    en:'FINITE CURVE TEST',           meta:'亏格 ≤ G_X · 五锚点 · Riemann–Hurwitz', line1:'一个模型上的统一界'},
-    {t:108, tag:'第五幕', roman:'V',   title:'曲线子域与好子域', en:'CURVE SUBFIELDS',             meta:'Θ(V_E) = V_P · 关联下降 · 真除子',      line1:'从子域走到点的一一对应'},
+    {t:56,  tag:'第三幕', roman:'III', title:'点序与残余曲线',  en:'POINT ORDERS',                meta:'Pop 密度 · δₓ = ordₓ mod ℓ · 2g',    line1:'认出常数域有限的一类余曲线'},
+    {t:82,  tag:'第四幕', roman:'IV',  title:'有限曲线检验',    en:'FINITE CURVE TEST',           meta:'亏格有界 · 五锚点 · Riemann–Hurwitz', line1:'一个模型上的统一界'},
+    {t:108, tag:'第五幕', roman:'V',   title:'曲线子域与好子域', en:'CURVE SUBFIELDS',             meta:'子域 ↔ 真除子 · 关联下降',      line1:'从子域走到点的一一对应'},
     {t:134, tag:'第六幕', roman:'VI',  title:'常数对齐与域同构', en:'ALIGNING THE CONSTANTS',      meta:'同时取值 · 搬运加法 · α: Kⁱ ≅ Lⁱ',      line1:'有限例外在关系簇上消失'},
     {t:158, tag:'尾声',   roman:'VII', title:'标量与 Frobenius', en:'SCALAR & FROBENIUS',          meta:'全局标量 · 唯一性 · Lean 范围',         line1:'Θ = a·α₁，且只差 Frobenius'}
   ],
@@ -97,22 +97,22 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
       const cl=lt-3.6;
       // 左上：数据
-      cardFrame(160,168,780,172,cl,.3,{label:'THE DATA · COEFFICIENT FIELD F_ℓ'});
-      txt2('V_F = F×/(F×)^ℓ = K₁(F)/ℓ',190,242,{size:29,weight:700,f:NUMF,alpha:fadeIn(cl,.5,.5)});
-      txt2('R_F = span{[x]⊗[1−x]} ⊂ V_F⊗V_F',190,284,{size:23,color:C.soft,f:NUMF,alpha:fadeIn(cl,.7,.5)});
-      txt2('W_F = (V_F⊗V_F)/R_F = K₂(F)/ℓ',190,318,{size:27,weight:700,f:NUMF,alpha:fadeIn(cl,.9,.5)});
+      cardFrame(160,168,780,172,cl,.3,{label:'THE DATA · COEFFICIENT FIELD'});
+      mtex(String.raw`V_F=F^\times/(F^\times)^\ell=K_1(F)/\ell`,190,242,{size:26,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`R_F=\operatorname{span}\{[x]\otimes[1-x]\}\subset V_F\otimes V_F`,190,284,{size:20,color:C.soft,alpha:fadeIn(cl,.7,.5)});
+      mtex(String.raw`W_F=(V_F\otimes V_F)/R_F=K_2(F)/\ell`,190,318,{size:24,alpha:fadeIn(cl,.9,.5)});
       // 右上：相容同构
       cardFrame(970,168,780,172,cl,.6,{accent:true,label:'COMPATIBLE ISOMORPHISM'});
-      txt2('Θ: V_K ≅ V_L  (F_ℓ-线性)',1000,242,{size:27,weight:700,f:NUMF,alpha:fadeIn(cl,.8,.5)});
-      txt2('(Θ⊗Θ)(R_K) = R_L',1000,286,{size:27,weight:700,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.0,.5)});
-      txt2('⇔ 唯一 Θ₂: W_K ≅ W_L 与乘积交织',1000,318,{size:20,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`\Theta\colon V_K\simeq V_L\quad(F_\ell\text{-线性})`,1000,242,{size:24,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`(\Theta\otimes\Theta)(R_K)=R_L`,1000,286,{size:25,color:C.accent,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`\Leftrightarrow\ \text{唯一 }\Theta_2\colon W_K\simeq W_L\text{ 与乘积交织}`,1000,320,{size:18,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
       // 主定理
       rect(160,364,1590,222,{fill:'rgba(246,239,223,.92)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,1.4,.5)});
       rect(160,364,5,222,{fill:C.accent,alpha:fadeIn(cl,1.4,.5)});
       txt2('THEOREM 1.1 · ℓ 任意素数 · k, l 代数闭 · char k, char l ≠ ℓ · trdeg ≥ 2',192,404,{size:17,color:C.accent,weight:700,ls:1.6,alpha:fadeIn(cl,1.5,.5)});
-      txt2('Isom_iF(K, L)  ⟶  Isom_M(V_K, V_L) / F_ℓ×',192,466,{size:36,weight:900,f:NUMF,alpha:fadeIn(cl,1.7,.5)});
+      mtex(String.raw`\operatorname{Isom}_{i_F}(K,L)\ \longrightarrow\ \operatorname{Isom}_M(V_K,V_L)/F_\ell^\times`,192,466,{size:30,alpha:fadeIn(cl,1.7,.5)});
       txt2('完美闭包同构（保持常数域、模 Frobenius）  ⟷  相容线性同构（模一个标量）',192,512,{size:21,color:C.soft,alpha:fadeIn(cl,1.9,.5)});
-      txt2('⇒ 强迫 char K = char L 且 trdeg(K/k) = trdeg(L/l)',192,554,{size:23,weight:700,color:C.teal,alpha:fadeIn(cl,2.1,.5)});
+      mtex(String.raw`\Rightarrow\ \text{强迫 }\operatorname{char}K=\operatorname{char}L\text{ 且 }\operatorname{trdeg}(K/k)=\operatorname{trdeg}(L/l)`,192,554,{size:21,color:C.teal,alpha:fadeIn(cl,2.1,.5)});
       // 底部三条
       const bot=[['只用到','两个向量空间 V, W','与一个双线性乘积 m'],
                  ['标量','唯一的 a ∈ F_ℓ×','ℓ = 2 时歧义平凡'],
@@ -131,11 +131,12 @@ window.STORY = {
       const cl=lt-3.6;
       // 左：交替对
       cardFrame(160,168,700,290,cl,.3,{label:'ALTERNATING PAIRS'});
-      txt2('A_F = Hom(F×, F_ℓ) = Hom(V_F, F_ℓ)',190,242,{size:27,weight:700,f:NUMF,alpha:fadeIn(cl,.5,.5)});
-      txt2('f(x)·g(1−x) = f(1−x)·g(x)',190,300,{size:29,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,.7,.5)});
+      mtex(String.raw`A_F=\operatorname{Hom}(F^\times,F_\ell)=\operatorname{Hom}(V_F,F_\ell)`,190,242,{size:22,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`f(x)\,g(1-x)=f(1-x)\,g(x)`,190,300,{size:26,color:C.accent,alpha:fadeIn(cl,.7,.5)});
       txt2('对一切 x ≠ 0, 1 成立',190,338,{size:19,color:C.soft,alpha:fadeIn(cl,.8,.5)});
-      wrapLines('行列式泛函 [x]⊗[y] ↦ f(x)g(y) − f(y)g(x) 消灭 R_F，当且仅当 f, g 交替。于是 Φ = Θ*: A_L ≅ A_K 双向保持交替对。',630,19).forEach((s,i)=>
-        txt(s,190,382+i*26,{size:18,color:C.soft,alpha:fadeIn(cl,1.0+i*.15,.45)}));
+      mtex(String.raw`\text{行列式泛函 }[x]\otimes[y]\mapsto f(x)g(y)-f(y)g(x)`,190,386,{size:18,color:C.soft,alpha:fadeIn(cl,1.0,.45)});
+      mtex(String.raw`\text{消灭关系子空间，当且仅当 }f,\,g\text{ 交替；}`,190,414,{size:18,color:C.soft,alpha:fadeIn(cl,1.0,.45)});
+      mtex(String.raw`\text{于是两边商空间上保持交替对}`,190,442,{size:18,color:C.soft,alpha:fadeIn(cl,1.0,.45)});
       // 右：赋值恢复
       cardFrame(900,168,850,290,cl,.8,{accent:true,label:'FROM ALTERNATING SPACES TO VALUATIONS'});
       const rows=[['极大维数','dim S ≤ s = trdeg(F/κ)，可达（命题 2.6）'],
@@ -168,22 +169,22 @@ window.STORY = {
       rect(160,168,1590,160,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.4,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,160,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('POP 的残余密度输入（定理 3.1）· 闭包意义下的惯性线',192,204,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('S_Fin = cl(⋃_w I_w) ,     J_v = cl( ρ_v(S_Fin ∩ D_v) )  ⊂ A(Fv)',192,246,{size:25,weight:700,f:NUMF,alpha:fadeIn(cl,.6,.5)});
-      txt2('若 (i) vF 无非零 ℓ-可除凸子群  (ii) 存在 κ₁：κ₁v = κv 且两边相对超越次数为 1',192,284,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
-      txt2('⇒ Ĵ_v 含每个常数约化拟素除子的最小惯性（引理 3.2：模 ℓ 亦然）',192,310,{size:18,color:C.accent,weight:700,alpha:fadeIn(cl,.9,.5)});
+      mtex(String.raw`S_{\mathrm{Fin}}=\mathrm{cl}\bigl(\bigcup_w I_w\bigr),\qquad J_v=\mathrm{cl}\bigl(\rho_v(S_{\mathrm{Fin}}\cap D_v)\bigr)\subset A(F_v)`,192,246,{size:21,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`\text{若 (i) }v_F\text{ 无非零 }\ell\text{-可除凸子群}\quad\text{(ii) 存在 }\kappa_1\colon\kappa_1 v=\kappa v\text{ 且两边相对超越次数为 }1`,192,284,{size:16,color:C.soft,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`\Rightarrow\ \widehat J_v\text{ 含每个常数约化拟素除子的最小惯性（引理 3.2：模 }\ell\text{ 亦然）}`,192,312,{size:17,color:C.accent,alpha:fadeIn(cl,.9,.5)});
       // 左：点序
       cardFrame(160,350,780,250,cl,1.2,{label:'POINT ORDERS · LEMMA 3.4'});
-      txt2('δ_x = ord_x mod ℓ  ∈ A_B     ( x ∈ C(b) )',190,426,{size:27,weight:700,f:NUMF,alpha:fadeIn(cl,1.3,.5)});
-      txt2('线 F_ℓ·δ_x 两两不同 · 族只在有限支集外非零',190,470,{size:20,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
-      txt2('Σ_x a_x δ_x = 0  ⇔  (a_x) 为常值族',190,512,{size:24,weight:700,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.7,.5)});
-      txt2('全部 δ_x 的共同核维数 = 2g(C)（char b ≠ ℓ）',190,554,{size:21,color:C.soft,f:NUMF,alpha:fadeIn(cl,1.9,.5)});
+      mtex(String.raw`\delta_x=\operatorname{ord}_x\bmod\ell\ \in A_B\qquad(x\in C^{(b)})`,190,426,{size:22,alpha:fadeIn(cl,1.3,.5)});
+      mtex(String.raw`\text{线 }F_\ell\cdot\delta_x\text{ 两两不同}\ \cdot\ \text{族只在有限支集外非零}`,190,470,{size:18,color:C.soft,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`\sum_x a_x\delta_x=0\iff (a_x)\text{ 为常值族}`,190,512,{size:22,color:C.accent,alpha:fadeIn(cl,1.7,.5)});
+      mtex(String.raw`\text{全部 }\delta_x\text{ 的共同核维数}=2g(C)\ \ (\operatorname{char}b\ne\ell)`,190,556,{size:18,color:C.soft,alpha:fadeIn(cl,1.9,.5)});
       // 右：内在测试
       cardFrame(970,350,780,250,cl,2.0,{accent:true,label:'INTRINSIC TEST · PROPOSITION 3.5'});
-      txt2('L_v = 与 J_v 相交的一维子空间族',1000,426,{size:22,weight:700,alpha:fadeIn(cl,2.1,.5)});
+      mtex(String.raw`L_v=\text{与 }J_v\text{ 相交的一维子空间族}`,1000,426,{size:22,alpha:fadeIn(cl,2.1,.5)});
       txt2('(i)  生成元族在有限支集外趋于零',1000,468,{size:20,color:C.soft,alpha:fadeIn(cl,2.3,.5)});
       txt2('(ii) 求和映射的核一维，生成族每坐标非零',1000,504,{size:20,color:C.soft,alpha:fadeIn(cl,2.5,.5)});
-      txt2('(i)+(ii)  ⇔  κ_v 代数于有限域',1000,552,{size:24,weight:900,color:C.accent,alpha:fadeIn(cl,2.7,.5)});
-      txt2('此时 L_v = 该曲线的全部点惯性线',1000,584,{size:20,color:C.teal,weight:700,alpha:fadeIn(cl,2.9,.5)});
+      mtex(String.raw`\text{(i)+(ii)}\iff \kappa_v\text{ 代数于有限域}`,1000,552,{size:23,color:C.accent,alpha:fadeIn(cl,2.7,.5)});
+      mtex(String.raw`\text{此时 }L_v=\text{该曲线的全部点惯性线}`,1000,584,{size:20,color:C.teal,alpha:fadeIn(cl,2.9,.5)});
       // 底
       rect(160,630,1590,86,{fill:'rgba(181,72,44,.06)',stroke:C.accent,lw:1.2,alpha:fadeIn(cl,3.2,.5)});
       txt2('模 ℓ 只看阶数：ℓ 倍重数会消失。先认出常数域有限的余曲线，再在那里数点——这是整篇论证的支点。',960,684,
@@ -197,8 +198,8 @@ window.STORY = {
       rect(160,168,1590,140,{fill:'rgba(246,239,223,.92)',stroke:C.ink,lw:1.4,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,140,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('FIXED EMBEDDED MODEL  X ⊂ Pⁿ  OF  L / l',192,204,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('supp_X(h) = { D 素除子 : ord_D(h) ≢ 0 mod ℓ } ,     s_X(h) = Σ_{D ∈ supp_X(h)} deg(D)',192,244,{size:24,weight:700,alpha:fadeIn(cl,.6,.5)});
-      txt2('对 h ∈ V_L：s_X(h) 是模 ℓ 支撑的总次数；测试曲线的点数将精确等于它',192,284,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`\operatorname{supp}_X(h)=\{D\text{ 素除子}:\operatorname{ord}_D(h)\not\equiv0\bmod\ell\},\qquad s_X(h)=\sum_{D\in\operatorname{supp}_X(h)}\deg(D)`,192,242,{size:20,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`\text{对 }h\in V_L\text{：}s_X(h)\text{ 是模 }\ell\text{ 支撑的总次数；测试曲线的点数将精确等于它}`,192,284,{size:18,color:C.soft,alpha:fadeIn(cl,.8,.5)});
       // 四个步骤
       const st=[
         ['① 输入','独立类 g₁, …, gₘ ∈ L×','任意有限个 · 次数无关'],
@@ -216,12 +217,12 @@ window.STORY = {
       });
       // 结论条
       rect(160,496,1590,86,{fill:'rgba(46,90,102,.08)',stroke:C.teal,lw:1.4,alpha:fadeIn(cl,2.6,.5)});
-      txt2('sup_a s_X( Θ([t − a]) )  <  ∞      对每个 t ∈ K \\ k',192,552,
-        {size:34,weight:900,color:C.teal,f:NUMF,alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`\sup_a s_X\bigl(\Theta([t-a])\bigr)<\infty\qquad\text{对每个 }t\in K\setminus k`,192,552,
+        {size:29,color:C.teal,alpha:fadeIn(cl,2.8,.5)});
       // 底：走向 Thm 5.4
       cardFrame(160,604,1590,122,cl,3.1,{label:'TO CURVE SUBFIELDS · THEOREM 5.4'});
-      txt2('支撑除子无穷多且次数有界  ⇒  落在有限型族  ⇒  几乎处处 ℓ 次幂剩余  ⇒  关联簇下降  ⇒  ∃! P ⊂ L : Θ(V_E) = V_P',
-        192,678,{size:20,weight:700,alpha:fadeIn(cl,3.2,.5)});
+      mtex(String.raw`\text{支撑除子无穷多且次数有界}\Rightarrow\text{落在有限型族}\Rightarrow\text{几乎处处 }\ell\text{ 次幂剩余}\Rightarrow\text{关联簇下降}\Rightarrow \exists!\,P\subset L://Theta(V_E)=V_P`,
+        192,678,{size:17,alpha:fadeIn(cl,3.2,.5)});
       txt2('关键恒等式 M = L·P₀：合成域做精确下降，保住取范数会丢的模 ℓ 信息',192,706,{size:17,color:C.soft,alpha:fadeIn(cl,3.4,.5)});
     }},
     /* 第五幕 · 曲线子域与好子域 */
@@ -232,13 +233,13 @@ window.STORY = {
       rect(160,168,1590,190,{fill:'rgba(246,239,223,.92)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
       rect(160,168,5,190,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('THEOREM 5.4 · CORRESPONDENCE OF CURVE SUBFIELDS',192,206,{size:17,color:C.accent,weight:700,ls:2,alpha:fadeIn(cl,.4,.5)});
-      txt2('E ⊂ K  ↦  P ⊂ L  唯一，使   Θ(V_E) = V_P',192,262,{size:33,weight:900,f:NUMF,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`E\subset K\ \longmapsto\ P\subset L\ \text{唯一，使}\ \Theta(V_E)=V_P`,192,262,{size:28,alpha:fadeIn(cl,.6,.5)});
       txt2('给出曲线子域之间的一一对应（相对超越次数 1、常数上代数闭）',192,308,{size:20,color:C.soft,alpha:fadeIn(cl,.8,.5)});
       txt2('证明配件：Prop 4.4 的一致界 · Prop 4.3 + 引理 3.4 证 S 无穷 · 引理 5.3 关联下降 · 引理 5.2 交性给出唯一',192,340,{size:18,color:C.soft,alpha:fadeIn(cl,1.0,.5)});
       // 左下：真除子
       cardFrame(160,386,780,230,cl,1.4,{label:'RECOGNITION OF TRUE DIVISORS · PROP 6.1'});
-      txt2('v 是拟除子赋值（在 κ 上平凡）  ⇔  ∃ 曲线子域 E :',190,456,{size:21,weight:700,alpha:fadeIn(cl,1.5,.5)});
-      txt2('dim_Fℓ ( V_E ∩ D_v⊥ )  <  ∞',190,506,{size:33,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.7,.5)});
+      mtex(String.raw`v\text{ 是拟除子赋值（在 }\kappa\text{ 上平凡）}\iff \exists\ \text{曲线子域 }E:`,190,456,{size:19,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`\dim_{F_\ell}\bigl(V_E\cap D_v^\perp\bigr)<\infty`,190,506,{size:30,color:C.accent,alpha:fadeIn(cl,1.7,.5)});
       wrapLines('v 在 κ 上非平凡时，任何 E 中都可用 1 + c·x（c ∈ κ×）造出无穷维主单位子空间，有限维条件必失效。',700,19).forEach((s,i)=>
         txt(s,190,556+i*26,{size:18,color:C.soft,alpha:fadeIn(cl,1.9+i*.1,.45)}));
       // 右下：好子域
@@ -257,10 +258,10 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[6]);return;}
       const cl=lt-3.6;
       // 顶部流程四步
-      const st=[['引理 7.1','同时取值','爆破光滑点：ord_v(t_i − a_i) = 1'],
+      const st=[['引理 7.1','同时取值','爆破光滑点：例外赋值在每个坐标上都为 1'],
                 ['引理 7.3','搬运加法','加法律在常数上对齐'],
-                ['命题 7.4','对齐常数','σ: k ≅ l · B_t = H_t ∘ σ'],
-                ['定理 7.5','域同构','α: Kⁱ ≅ Lⁱ · α(t) = u_t']];
+                ['命题 7.4','对齐常数','σ: k ≅ l · 逐坐标经过 H_t ∘ σ'],
+                ['定理 7.5','域同构','α: Kⁱ ≅ Lⁱ · 每个好函数送到 u_t']];
       st.forEach((s,i)=>{
         const x=160+i*410,a=fadeIn(cl,.4+i*.3,.5);
         rect(x,180,378,150,{fill:i===3?'rgba(181,72,44,.07)':'rgba(246,239,223,.85)',stroke:i===3?C.accent:C.line,lw:i===3?1.6:1.1,alpha:a});
@@ -273,18 +274,18 @@ window.STORY = {
       cardFrame(160,360,780,236,cl,1.8,{label:'SIMULTANEOUS VALUES · LEMMA 7.1'});
       wrapLines('对每个好函数元组 t = (t₁, …, t_m)，存在稠密开集 U ⊂ X_t、U′ ⊂ Y_t，使坐标逐一映射把 U 送到 Y_t，反向亦然。',700,19).forEach((s,i)=>
         txt(s,190,432+i*26,{size:18,color:C.soft,alpha:fadeIn(cl,1.9+i*.1,.45)}));
-      txt2('爆破点 P 的例外除子 v：ord_v(t_i − t_i(P)) = 1  ∀i',190,516,{size:22,weight:700,f:NUMF,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`\text{爆破点 }P\text{ 的例外除子 }v:// \operatorname{ord}_v(t_i-t_i(P))=1\ \ \forall i`,190,516,{size:19,alpha:fadeIn(cl,2.2,.5)});
       txt2('一个赋值同时检测全部坐标',190,556,{size:20,color:C.teal,weight:700,alpha:fadeIn(cl,2.4,.5)});
       // 右卡：H_t 与 Möbius
       cardFrame(970,360,780,236,cl,2.6,{accent:true,label:'OFF A FINITE SET · PROPOSITION 7.4'});
-      txt2('B_t = H_t ∘ σ   (除外有限个点，σ(∞) = ∞)',1000,432,{size:23,weight:700,f:NUMF,alpha:fadeIn(cl,2.7,.5)});
-      wrapLines('H_t 属于 H_l：射影线性变换与 Frobenius 幂生成的群。平移子群给出 k 的域嵌入；两变量函数 R₁ 强迫它满射。',700,19).forEach((s,i)=>
+      mtex(String.raw`B_t=H_t\circ\sigma\quad(\text{除外有限个点，}\sigma(\infty)=\infty)`,1000,432,{size:21,alpha:fadeIn(cl,2.7,.5)});
+      wrapLines('属于同一变换群：射影线性变换与 Frobenius 幂生成的群。平移子群给出 k 的域嵌入；两变量函数 R₁ 强迫它满射。',700,19).forEach((s,i)=>
         txt(s,1000,476+i*26,{size:18,color:C.soft,alpha:fadeIn(cl,2.9+i*.1,.45)}));
       txt2('正特征：Frobenius 幂 [X : Y] ↦ [Xᵖ : Yᵖ] 是拓扑同胚',1000,556,{size:18,color:C.soft,alpha:fadeIn(cl,3.2,.5)});
       // 底
       rect(160,620,1590,92,{fill:'rgba(246,239,223,.86)',stroke:C.ink,lw:1.3,alpha:fadeIn(cl,3.5,.5)});
-      txt2('有限例外集在关系簇层面消失：σ(X_t(k)) = Z_t(l)  ⇒  保持一切代数关系',192,660,{size:24,weight:700,alpha:fadeIn(cl,3.6,.5)});
-      txt2('K 由好函数生成（引理 6.4–6.5）⇒ α 是完美闭包上的域同构，α|k = σ',192,694,{size:20,color:C.accent,weight:700,alpha:fadeIn(cl,3.8,.5)});
+      mtex(String.raw`\text{有限例外集在关系簇层面消失：}\sigma(X_t(k))=Z_t(l)\ \Rightarrow\ \text{保持一切代数关系}`,192,660,{size:21,alpha:fadeIn(cl,3.6,.5)});
+      mtex(String.raw`K\text{ 由好函数生成（引理 6.4–6.5）}\Rightarrow \alpha\text{ 是完美闭包上的域同构，}\alpha|_k=\sigma`,192,696,{size:18,color:C.accent,alpha:fadeIn(cl,3.8,.5)});
     }},
     /* 尾声 · 标量、Frobenius 与结论 */
     {t0:158,draw(lt){
@@ -292,22 +293,22 @@ window.STORY = {
       const cl=lt-3.6;
       // 顶部两命题
       cardFrame(160,168,780,246,cl,.3,{label:'THE SCALAR IS GLOBAL · PROPOSITION 8.3'});
-      txt2('Ψ 相容自同构，且 Ψ(V_E) = V_E 对每个好有理子域 E',190,238,{size:19,weight:700,alpha:fadeIn(cl,.5,.5)});
-      txt2('⇒   Ψ = a · id ,   唯一 a ∈ F_ℓ×',190,296,{size:29,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,.7,.5)});
+      mtex(String.raw`\Psi\text{ 相容自同构，且 }\Psi(V_E)=V_E\text{ 对每个好有理子域 }E`,190,238,{size:18,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`\Rightarrow\quad \Psi=a\cdot\mathrm{id},\quad\text{唯一 }a\in F_\ell^\times`,190,296,{size:27,color:C.accent,alpha:fadeIn(cl,.7,.5)});
       wrapLines('证明：Ψ* 置换真除子的惯性–分解对；固定每个 V_E 使置换只能是恒等。各点序线被乘以 a_x，而点序关系恰有对角核 ⇒ 所有 a_x 相等。',700,18).forEach((s,i)=>
         txt(s,190,344+i*26,{size:17,color:C.soft,alpha:fadeIn(cl,1.0+i*.12,.45)}));
       cardFrame(970,168,780,246,cl,1.4,{accent:true,label:'UNIQUENESS · PROPOSITION 8.4'});
-      txt2('β: Kⁱ ≅ Kⁱ，β|_k = id，且 β₁ 在 V_K 上为标量',1000,238,{size:19,weight:700,alpha:fadeIn(cl,1.5,.5)});
-      txt2('char 0 ⇒ β = id      char p ⇒ β = Frobⁿ',1000,290,{size:25,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.7,.5)});
+      mtex(String.raw`\beta\colon K^i\simeq K^i,\ \beta|_k=\mathrm{id}\text{，且 }\beta_1\text{ 在 }V_K\text{ 上为标量}`,1000,238,{size:17,alpha:fadeIn(cl,1.5,.5)});
+      mtex(String.raw`\operatorname{char}0\Rightarrow\beta=\mathrm{id}\qquad \operatorname{char}p\Rightarrow\beta=\mathrm{Frob}^{\,n}`,1000,290,{size:23,color:C.accent,alpha:fadeIn(cl,1.7,.5)});
       wrapLines('β 必须固定 {0, 1, ∞}：它保持每个有理点的无序对；三点固定把射影变换逼成纯 Frobenius 幂（或恒等）。',700,18).forEach((s,i)=>
         txt(s,1000,340+i*26,{size:17,color:C.soft,alpha:fadeIn(cl,1.9+i*.12,.45)}));
       // 结果条
       rect(160,438,1590,104,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.5,alpha:fadeIn(cl,2.4,.5)});
-      txt2('Θ  =  a · α₁   ⇒   定理 1.1：满射（定理 7.5 + 命题 8.3）与单射（命题 8.4）',960,496,
-        {size:27,weight:900,color:C.accent,align:'center',alpha:fadeIn(cl,2.5,.5)});
+      mtex(String.raw`\Theta=a\cdot\alpha_1\quad\Rightarrow\quad\text{定理 1.1：满射（定理 7.5 + 命题 8.3）与单射（命题 8.4）}`,960,496,
+        {size:22,color:C.accent,align:'center',alpha:fadeIn(cl,2.5,.5)});
       // 三个小卡
       cardFrame(160,566,510,160,cl,2.9,{label:'OUTCOME'});
-      txt2('V_F, W_F 与 m_F',190,636,{size:21,weight:700,alpha:fadeIn(cl,3.0,.5)});
+      mtex(String.raw`V_F,\ W_F\ \text{与}\ m_F`,190,636,{size:21,alpha:fadeIn(cl,3.0,.5)});
       txt2('构成函数域的完备不变量',190,666,{size:19,color:C.soft,alpha:fadeIn(cl,3.1,.5)});
       txt2('（模 ℓ · trdeg ≥ 2 · char ≠ ℓ）',190,694,{size:17,color:C.soft,alpha:fadeIn(cl,3.2,.5)});
       cardFrame(700,566,510,160,cl,3.1,{label:'LEAN FORMALIZATION'});

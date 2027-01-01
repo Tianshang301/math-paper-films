@@ -90,14 +90,14 @@ window.STORY = {
       const mp=fadeIn(lt,.8,.6);
       rect(580,572,760,58,{stroke:C.ink,lw:1.2,alpha:mp});
       txt2('007 · 数论 · 乘性函数相关 · 2026-09-24',960,611,{size:22,align:'center',alpha:mp});
-      txt2('普通平均下，λ(n) 与 λ(n+h) 不再相关',960,714,{size:29,color:C.soft,align:'center',alpha:fadeIn(lt,1.2,.6)});
+      mtex(String.raw`\text{普通平均下，}\lambda(n)\text{ 与 }\lambda(n+h)\text{ 不再相关}`,960,714,{size:27,color:C.soft,align:'center',alpha:fadeIn(lt,1.2,.6)});
     }},
     /* 第一幕 · 一个猜想 */
     {t0:12,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
       const cl=lt-3.6;
       cardFrame(160,170,760,236,cl,.3,{label:'LIOUVILLE'});
-      txt2('λ(n) = (−1)^Ω(n)',190,264,{size:46,weight:700,f:NUMF,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`\lambda(n)=(-1)^{\Omega(n)}`,190,264,{size:40,alpha:fadeIn(cl,.5,.5)});
       txt2('Ω(n)：n 的素因子个数，计重数',190,312,{size:20,color:C.soft,alpha:fadeIn(cl,.7,.5)});
       // λ 值格子 n=1..14
       const vals=[1,-1,-1,1,-1,1,-1,-1,1,1,-1,-1,-1,1];
@@ -110,18 +110,18 @@ window.STORY = {
         txt2(String(i+1),x+20,392,{size:13,color:C.soft,align:'center',alpha:a});
       });
       cardFrame(980,170,770,236,cl,.9,{accent:true,label:'THE QUESTION · FIXED h ≥ 1'});
-      txt2('λ(n) 与 λ(n + h) 是否越来越不相关？',1010,252,{size:27,weight:700,alpha:fadeIn(cl,1.1,.5)});
-      txt2('Σ_{n ≤ X} λ(n) λ(n + h)  =  o(X)',1010,322,{size:38,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`\lambda(n)\text{ 与 }\lambda(n+h)\text{ 是否越来越不相关？}`,1010,252,{size:23,alpha:fadeIn(cl,1.1,.5)});
+      mtex(String.raw`\sum_{n\le X}\lambda(n)\lambda(n+h)=o(X)`,1010,324,{size:32,color:C.accent,alpha:fadeIn(cl,1.4,.5)});
       txt2('奇偶相同  −  奇偶不同  →  0',1010,366,{size:19,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
       // 两种平均
       const y0=420;
       rect(160,y0,760,160,{fill:'rgba(246,239,223,.62)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,2.0,.5)});
       txt2('普通平均 · ORDINARY',190,y0+46,{size:18,color:C.ink,weight:700,ls:2,alpha:fadeIn(cl,2.1,.5)});
-      txt2('(1/X) · Σ_{n ≤ X}  a(n)',190,y0+104,{size:30,weight:700,f:NUMF,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`(1/X)\sum_{n\le X} a(n)`,190,y0+104,{size:28,alpha:fadeIn(cl,2.2,.5)});
       txt2('每个整数权重 1：直接看末端尺度',190,y0+140,{size:17,color:C.soft,alpha:fadeIn(cl,2.3,.5)});
       rect(960,y0,790,160,{fill:'rgba(246,239,223,.62)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,2.4,.5)});
       txt2('对数平均 · LOGARITHMIC',990,y0+46,{size:18,color:C.soft,weight:700,ls:2,alpha:fadeIn(cl,2.5,.5)});
-      txt2('(1/log X) · Σ_{n ≤ X}  a(n)/n',990,y0+104,{size:30,weight:700,color:C.soft,f:NUMF,alpha:fadeIn(cl,2.6,.5)});
+      mtex(String.raw`(1/\log X)\sum_{n\le X} a(n)/n`,990,y0+104,{size:28,color:C.soft,alpha:fadeIn(cl,2.6,.5)});
       txt2('把许多乘法尺度混在一起',990,y0+140,{size:17,color:C.soft,alpha:fadeIn(cl,2.7,.5)});
       txt2('部分求和：普通 ⇒ 对数；反过来不成立',960,y0+186,{size:19,color:C.soft,align:'center',alpha:fadeIn(cl,2.9,.5)});
       // Chowla 猜想条
@@ -152,19 +152,16 @@ window.STORY = {
       });
       // 右：距离与非伪装
       cardFrame(810,170,920,210,cl,.8,{label:'NON-PRETENTIOUS DISTANCE'});
-      txt2('D(f, χ·n^{it}; X)² = Σ_{p ≤ X}  (1 − Re(f(p)χ(p)p^{it})) / p',840,252,
-        {size:23,weight:700,f:NUMF,alpha:fadeIn(cl,1.0,.5)});
-      txt2('f：ℕ → D 乘性，D = { z ∈ ℂ : |z| ≤ 1 }',840,300,{size:19,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
-      txt2('一致非伪装：对每个固定特征 χ，inf_{|t| ≤ N} D(f, χ·n^{it}; N) → ∞',840,344,
-        {size:20,color:C.accent,weight:700,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`D(f,\chi\cdot n^{it};X)^2=\sum_{p\le X}\frac{1-\operatorname{Re}(f(p)\chi(p)p^{it})}{p}`,840,252,{size:21,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`f\colon\mathbf N\to\mathcal D\text{ 乘性，}\mathcal D=\{z\in\mathbf C:|z|\le 1\}`,840,302,{size:18,color:C.soft,alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`\text{一致非伪装：对每个固定特征 }\chi,\ \inf_{|t|\le N}D(f,\chi\cdot n^{it};N)\to\infty`,840,348,{size:19,color:C.accent,alpha:fadeIn(cl,1.4,.5)});
       cardFrame(810,404,920,190,cl,1.8,{accent:true,label:'THEOREM 1.2 · BINARY CORRECTED ELLIOTT'});
-      txt2('(1/N) Σ_{n ≤ N} f₁(n + h₁) f₂(n + h₂) → 0',840,486,
-        {size:31,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,2.0,.5)});
+      mtex(String.raw`\frac1N\sum_{n\le N} f_1(n+h_1)f_2(n+h_2)\to 0`,840,486,
+        {size:26,color:C.accent,alpha:fadeIn(cl,2.0,.5)});
       txt2('固定 h₁ ≠ h₂ · 至少一个因子一致非伪装 · 无定量速率',840,536,{size:19,color:C.soft,alpha:fadeIn(cl,2.2,.5)});
       // 下方说明
       rect(160,640,1590,76,{fill:'rgba(46,90,102,.07)',stroke:C.teal,lw:1.2,alpha:fadeIn(cl,2.6,.5)});
-      txt2('修正之处：Elliott 的原始条件只看一个 f，而对复值函数，不同尺度可以模仿不同的 n^{it} 扭曲',
-        960,688,{size:23,weight:700,color:C.teal,align:'center',alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`\text{修正之处：Elliott 的原始条件只看一个 }f\text{，而对复值函数，不同尺度可以模仿不同的 }n^{it}\text{ 扭曲}`,960,688,{size:21,color:C.teal,align:'center',alpha:fadeIn(cl,2.8,.5)});
     }},
     /* 第三幕 · 主定理 */
     {t0:56,draw(lt){
@@ -175,12 +172,9 @@ window.STORY = {
       rect(160,168,5,236,{fill:C.accent,alpha:fadeIn(cl,.3,.5)});
       txt2('THEOREM 1.1 · A LOGARITHMIC SAVING FOR AFFINE LIOUVILLE CORRELATIONS',192,208,
         {size:16,color:C.accent,weight:700,ls:1.6,alpha:fadeIn(cl,.4,.5)});
-      txt2('| Σ_{1≤n≤X} λ(a₁n + b₁) λ(a₂n + b₂) |   ≤   C_{a,b} · X / (log X)^c',192,288,
-        {size:36,weight:900,f:NUMF,alpha:fadeIn(cl,.6,.5)});
-      txt2('a₁, a₂ ≥ 1，b₁, b₂ ≥ 0，a₁b₂ − a₂b₁ ≠ 0· 任意实数 X ≥ 3 · c > 0 为绝对常数',
-        192,346,{size:21,color:C.soft,alpha:fadeIn(cl,.8,.5)});
-      txt2('取 a₁ = a₂ = 1，b₁ = 0，b₂ = h  ⇒  普通两点 Chowla 猜想',192,384,
-        {size:22,weight:700,color:C.accent,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`\Bigl|\sum_{1\le n\le X}\lambda(a_1n+b_1)\lambda(a_2n+b_2)\Bigr|\ \le\ C_{a,b}\cdot X/(\log X)^c`,192,288,{size:31,alpha:fadeIn(cl,.6,.5)});
+      mtex(String.raw`a_1,a_2\ge1,\ b_1,b_2\ge0,\ a_1b_2-a_2b_1\ne0\ \cdot\ \text{任意实数 }X\ge3\ \cdot\ c>0\text{ 为绝对常数}`,192,348,{size:19,color:C.soft,alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`\text{取 }a_1=a_2=1,\ b_1=0,\ b_2=h\ \Rightarrow\ \text{普通两点 Chowla 猜想}`,192,388,{size:21,color:C.accent,alpha:fadeIn(cl,1.0,.5)});
       // 三条注记
       const notes=[
         ['无互素条件','系数任意，不要求 a_i, b_j 互素','范围'],
@@ -197,15 +191,14 @@ window.STORY = {
       // Thm 1.2 摘要条
       rect(160,608,1590,116,{fill:'rgba(46,90,102,.07)',stroke:C.teal,lw:1.2,alpha:fadeIn(cl,2.4,.5)});
       txt2('THEOREM 1.2 · BINARY CORRECTED ELLIOTT',192,646,{size:15,color:C.teal,weight:700,ls:2,alpha:fadeIn(cl,2.5,.5)});
-      txt2('f₁, f₂：ℕ → D 乘性，至少一个一致非伪装  ⇒  (1/N) Σ f₁(n+h₁) f₂(n+h₂) → 0',192,698,
-        {size:26,weight:700,alpha:fadeIn(cl,2.7,.5)});
+      mtex(String.raw`f_1,f_2\colon\mathbf N\to\mathcal D\text{ 乘性，至少一个一致非伪装}\quad\Rightarrow\quad \frac1N\sum f_1(n+h_1)f_2(n+h_2)\to 0`,192,698,{size:22,alpha:fadeIn(cl,2.7,.5)});
     }},
     /* 第四幕 · 证明 I：图与素数供应 */
     {t0:82,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[4]);return;}
       const cl=lt-3.6;
       // 左上：伸缩图
-      txt2('乘法伸缩：n, n+h  ↔  dn, d(n+h)',170,200,{size:22,weight:700,alpha:fadeIn(cl,.3,.5)});
+      mtex(String.raw`\text{乘法伸缩：}n,\,n+h\ \leftrightarrow\ dn,\,d(n+h)`,170,200,{size:20,alpha:fadeIn(cl,.3,.5)});
       const ax=fadeIn(cl,.5,.6);
       // 顶点：画两行网格，纵向整数；用节点和边示意闭游走
       const layers=[[230,330],[230,430],[230,530]];
@@ -225,16 +218,14 @@ window.STORY = {
       cardFrame(840,170,900,196,cl,.8,{label:'PRIME SUPPLIES · J 组'});
       txt2('每一步：从 J 个互不相交的供应里各取一个素数',870,244,{size:22,weight:700,alpha:fadeIn(cl,1.0,.5)});
       txt2('每组倒数和 ≈ 大固定常数 W',870,288,{size:22,weight:700,color:C.accent,alpha:fadeIn(cl,1.2,.5)});
-      txt2('贡献因子  (1_{p|n} − 1/p)：均匀剩余下均值为零',870,332,{size:19,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`\text{贡献因子 }(1_{p\mid n}-1/p)\text{：均匀剩余下均值为零}`,870,332,{size:18,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
       cardFrame(840,388,900,180,cl,1.8,{label:'PADDING DIVISOR'});
       txt2('平方自由 padding 因子',870,458,{size:23,weight:700,alpha:fadeIn(cl,2.0,.5)});
       txt2('控制除子权重在短乘法区间里的集中',870,502,{size:19,color:C.soft,alpha:fadeIn(cl,2.1,.5)});
       // 下：平衡算式
       rect(160,592,1590,124,{fill:'rgba(181,72,44,.06)',stroke:C.accent,lw:1.2,alpha:fadeIn(cl,2.6,.5)});
-      txt2('供应质量 ≥ W^J      算子界 ≤ (C√W)^J      每区间 1/L · 共 L 个区间 → 抵消',
-        192,636,{size:22,weight:700,f:NUMF,alpha:fadeIn(cl,2.8,.5)});
-      txt2('W 足够大 ⇒ 随 J 指数衰减；J ∝ log log X  ⇒  (log X)^{-c}',
-        192,686,{size:23,weight:900,color:C.accent,alpha:fadeIn(cl,3.0,.5)});
+      mtex(String.raw`\text{供应质量}\ge W^J\qquad\text{算子界}\le (C\sqrt W)^J\qquad\text{每区间 }1/L\ \cdot\ \text{共 }L\text{ 个区间}\to\text{抵消}`,192,636,{size:20,alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`W\text{ 足够大}\Rightarrow\text{随 }J\text{ 指数衰减；}J\propto\log\log X\ \Rightarrow\ (\log X)^{-c}`,192,686,{size:22,color:C.accent,alpha:fadeIn(cl,3.0,.5)});
     }},
     /* 第五幕 · 两个难点 */
     {t0:108,draw(lt){
@@ -285,16 +276,16 @@ window.STORY = {
       const flow=['先固定图（尺度 B）','两带素数 ≤ e^B','有偏子列 → 短区间原始平均 ≥ c·B⁻¹','解析中心化误差 o(B⁻¹)  vs  图估计 O(B⁻¹⁻ᶜ*/²)  ⇒ 矛盾'];
       // 画成两条带：核心带 / 中心带
       const bx=170,by=176,bw=1180;
-      txt2('两带素数：不超过 e^B',bx,by-8,{size:21,weight:700,alpha:fadeIn(cl,.3,.5)});
+      mtex(String.raw`\text{两带素数：不超过 }e^B`,bx,by-8,{size:21,alpha:fadeIn(cl,.3,.5)});
       rect(bx,by,bw,86,{fill:'rgba(181,72,44,.10)',stroke:C.accent,lw:1.4,alpha:fadeIn(cl,.5,.5)});
       txt2('核心带 CORE',bx+24,by+36,{size:20,weight:700,color:C.accent,alpha:fadeIn(cl,.6,.5)});
       txt2('权重 > 1 · 限制除子大小与顶点上核心素数个数 ⇒ 提供衰减',bx+24,by+70,{size:18,color:C.soft,alpha:fadeIn(cl,.7,.5)});
       rect(bx,by+100,bw,86,{fill:'rgba(46,90,102,.09)',stroke:C.teal,lw:1.4,alpha:fadeIn(cl,.9,.5)});
       txt2('中心带 CENTER',bx+24,by+136,{size:20,weight:700,color:C.teal,alpha:fadeIn(cl,1.0,.5)});
-      txt2('权重 1 · 有符号因子 1_{p|n} − θ/p，θ 按顶点归一化选取',bx+24,by+170,{size:18,color:C.soft,alpha:fadeIn(cl,1.1,.5)});
+      mtex(String.raw`\text{权重 }1\ \cdot\ \text{有符号因子 }1_{p\mid n}-\theta/p\text{，}\theta\text{ 按顶点归一化选取}`,bx+24,by+170,{size:17,color:C.soft,alpha:fadeIn(cl,1.1,.5)});
       // 右侧：θ 说明
       cardFrame(1390,168,370,194,cl,1.2,{accent:true,label:'SIGNED FACTOR'});
-      txt2('1_{p|n} − θ/p',1418,250,{size:26,weight:900,f:NUMF,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`1_{p\mid n}-\theta/p`,1418,250,{size:24,alpha:fadeIn(cl,1.4,.5)});
       txt2('θ 按顶点归一化',1418,296,{size:16,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
       txt2('本身并非均值为零',1418,326,{size:16,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
       txt2('两端归一化因子让主项抵消',1418,356,{size:16,color:C.soft,alpha:fadeIn(cl,1.6,.5)});
@@ -316,8 +307,8 @@ window.STORY = {
       const cl=lt-3.6;
       // 两条结果
       const res=[
-        ['定理 1.1','普通两点 Chowla 猜想','|Σ λ(a₁n+b₁)λ(a₂n+b₂)| ≤ C·X/(log X)^c'],
-        ['定理 1.2','二元修正 Elliott 猜想','(1/N) Σ f₁(n+h₁)f₂(n+h₂) → 0，定性']
+        ['定理 1.1','普通两点 Chowla 猜想',String.raw`\bigl|\sum\lambda(a_1n+b_1)\lambda(a_2n+b_2)\bigr|\le C\cdot X/(\log X)^c`],
+        ['定理 1.2','二元修正 Elliott 猜想',String.raw`(1/N)\sum f_1(n+h_1)f_2(n+h_2)\to 0\text{，定性}`]
       ];
       res.forEach((r,i)=>{
         const x=160+i*810,a=fadeIn(cl,.3+i*.5,.5);
@@ -326,7 +317,7 @@ window.STORY = {
         rect(x,170,5,170,{fill:i===1?C.teal:C.accent,alpha:a});
         txt2(r[0],x+28,214,{size:17,weight:700,color:i===1?C.teal:C.accent,ls:2,alpha:a});
         txt2(r[1],x+28,262,{size:28,weight:900,alpha:a});
-        txt2(r[2],x+28,308,{size:18,color:C.soft,f:NUMF,alpha:a});
+        mtex(r[2],x+28,310,{size:17,color:C.soft,alpha:a});
       });
       // 三张卡：后续/形式化/边界
       cardFrame(160,372,500,252,cl,1.8,{label:'MORE IN THE PAPER'});

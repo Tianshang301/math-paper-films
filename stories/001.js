@@ -10,12 +10,12 @@ window.STORY = {
   hudMarks:[[0,'Hodge'],[12,'A → A₀'],[34,'q ∈ Q'],[58,'new divisors'],[82,'4 stages'],[108,'U = ?'],[134,'Lemma 5.4'],[156,'p = 2 ✓']],
   chapters:[
     {t:0,   tag:'序幕',  roman:'',   title:'',              en:'',                           meta:'',                            line1:''},
-    {t:12,  tag:'第一幕', roman:'I',  title:'问题',           en:'THE QUESTION',               meta:'A/Q → A₀/F̄_p · γ ∈ H²ʳ',      line1:'好约化之后，配对还是有理数吗'},
+    {t:12,  tag:'第一幕', roman:'I',  title:'问题',           en:'THE QUESTION',               meta:'A/Q → A₀/F̄ₚ · γ ∈ H²ʳ',      line1:'好约化之后，配对还是有理数吗'},
     {t:34,  tag:'第二幕', roman:'II', title:'主定理',         en:'THEOREM 1.1',                meta:'所有 ℓ ≠ p 与 crystalline',   line1:'同一个 q ∈ Q'},
     {t:58,  tag:'第三幕', roman:'III',title:'为什么难',       en:'WHY IT IS NOT TRIVIAL',      meta:'新除子 · 有理性 vs 代数性',   line1:'不能提升的除子，与 Tate 类理论'},
     {t:82,  tag:'第四幕', roman:'IV', title:'四步证明',       en:'FOUR STAGES',                meta:'CM 传输 → Weil 类 → 滤过 → 提升', line1:'从一般 Hodge 类到可计算的 Weil 类'},
     {t:108, tag:'第五幕', roman:'V',  title:'核心二分法',     en:'THE BALANCED-WEIL DICHOTOMY',meta:'Proposition 5.2',             line1:'U 中是否存在可逆元'},
-    {t:134, tag:'第六幕', roman:'VI', title:'提升与恒等式',   en:'LIFT & COEFFICIENT EXTRACTION', meta:'B/K · a_fl : Z₀ᵐ → B₀',     line1:'把 Betti Weil 类写成除子多项式'},
+    {t:134, tag:'第六幕', roman:'VI', title:'提升与恒等式',   en:'LIFT & COEFFICIENT EXTRACTION', meta:'B/K · a : Z₀ᵐ → B₀',     line1:'把 Betti Weil 类写成除子多项式'},
     {t:156, tag:'尾声',  roman:'VII',title:'结论与边界',     en:'CONCLUSION',                 meta:'含 p = 2 · 与 032 结合',      line1:'每个实现中同时表示'}
   ],
   beats:[[1,960,540,48],[12.3,960,540,56],[34.3,960,540,56],[58.3,960,540,48],
@@ -98,29 +98,29 @@ window.STORY = {
       const cl=lt-3.6;
       // 约化图
       rect(150,200,420,120,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,.3,.5)});
-      txt2('A / Q',360,250,{size:34,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.3,.5)});
+      mtex(String.raw`A/\mathbf Q`,360,250,{size:31,align:'center',alpha:fadeIn(cl,.3,.5)});
       txt2('d 维阿贝尔簇',360,288,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,.3,.5)});
       arrow(360,320,360,368,cl,.7,{color:C.accent});
       txt2('好约化 at w · p',380,352,{size:18,color:C.accent,alpha:fadeIn(cl,.9,.5)});
       rect(150,372,420,120,{fill:'rgba(246,239,223,.85)',stroke:C.accent,lw:1.6,alpha:fadeIn(cl,.8,.5)});
-      txt2('A₀ / F̄_p',360,422,{size:34,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.8,.5)});
-      txt2('F = F̄_p · K0 = Frac W(F) · Cw = Q̂w',360,462,{size:16,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`A_0/\overline{\mathbf F}_p`,360,422,{size:31,align:'center',alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`F=\overline{\mathbf F}_p\cdot K_0=\operatorname{Frac}W(F)\cdot C_w=\widehat{\mathbf Q}_w`,360,464,{size:14,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
       // 数据
       rect(640,200,1130,90,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,1.1,.5)});
-      txt2('γ ∈ H²ʳ(A(C), Q(r))',680,258,{size:32,weight:700,f:NUMF,alpha:fadeIn(cl,1.1,.5)});
+      mtex(String.raw`\gamma\in H^{2r}(A(\mathbf C),\mathbf Q(r))`,680,260,{size:30,alpha:fadeIn(cl,1.1,.5)});
       txt2('有理 Hodge 类 · 0 ≤ r ≤ d',1130,256,{size:19,color:C.soft,alpha:fadeIn(cl,1.1,.5)});
       rect(640,310,1130,90,{fill:'rgba(246,239,223,.85)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,1.4,.5)});
-      txt2('D₁, …, D_{d−r}  Cartier 除子 on A₀',680,368,{size:28,weight:700,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`D_1,\dots,D_{d-r}\ \ \text{Cartier 除子 on }A_0`,680,370,{size:26,alpha:fadeIn(cl,1.4,.5)});
       txt2('任意选取',1640,366,{size:19,color:C.soft,align:'right',alpha:fadeIn(cl,1.4,.5)});
       // 两种实现
-      const boxes=[['ℓ-adic 实现','H²ʳ(A₀, Qℓ(r))   ℓ ≠ p'],['crystalline 实现','H²ʳ_cris(A₀/W(F))[1/p](r) ⊗ Cw']];
+      const boxes=[['ℓ-adic 实现',String.raw`H^{2r}(A_0,\mathbf Q_\ell(r))\quad \ell\ne p`],['crystalline 实现',String.raw`H^{2r}_{\mathrm{cris}}(A_0/W(F))[1/p](r)\otimes C_w`]];
       boxes.forEach((b,i)=>{
         const x=150+i*830,a=fadeIn(cl,2.1+i*.4,.5);
         rect(x,506,790,100,{fill:'rgba(246,239,223,.8)',stroke:C.line,lw:1.2,alpha:a});
         txt2(b[0],x+30,548,{size:23,weight:700,color:C.accent,alpha:a});
-        txt2(b[1],x+30,584,{size:20,f:MONOF,color:C.soft,alpha:a});
+        mtex(b[1],x+30,584,{size:18,color:C.soft,alpha:a});
       });
-      txt2('同一个 q ∈ Q ？',960,686,{size:44,weight:900,color:C.accent,align:'center',alpha:fadeIn(cl,3.3,.5)});
+      mtex(String.raw`\text{同一个 }q\in\mathbf Q\ ?`,960,688,{size:42,color:C.accent,align:'center',alpha:fadeIn(cl,3.3,.5)});
       txt2('不需要跨约化位比较 · 只需固定数据的配对相同',960,744,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,3.7,.5)});
     }},
     /* 第二幕 · 主定理 */
@@ -128,11 +128,11 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[2]);return;}
       const cl=lt-3.6;
       cardFrame(160,170,1600,250,cl,.3,{accent:true,label:'THEOREM 1.1'});
-      txt2('Trₚ ( γ₀,ₚ · c₁,cris(D₁) ⋯ c₁,cris(D_{d−r}) )  =  q   ∈ Cw',200,290,
-        {size:34,weight:700,f:NUMF,alpha:fadeIn(cl,.5,.5)});
-      txt2('Trₗ ( γ₀,ₗ · c₁,ₗ(D₁) ⋯ c₁,ₗ(D_{d−r}) )  =  q   ∈ Qₗ      (ℓ ≠ p)',200,358,
-        {size:32,weight:700,f:NUMF,alpha:fadeIn(cl,1.0,.5)});
-      txt2('同一个 q ∈ Q · 对固定数据同时适用于所有实现',200,404,{size:20,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`\operatorname{Tr}_p\bigl(\gamma_{0,p}\cdot c_{1,\mathrm{cris}}(D_1)\cdots c_{1,\mathrm{cris}}(D_{d-r})\bigr)=q\in C_w`,200,290,
+        {size:29,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`\operatorname{Tr}_\ell\bigl(\gamma_{0,\ell}\cdot c_{1,\ell}(D_1)\cdots c_{1,\ell}(D_{d-r})\bigr)=q\in\mathbf Q_\ell\qquad(\ell\ne p)`,200,358,
+        {size:27,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`\text{同一个 }q\in\mathbf Q\text{ · 对固定数据同时适用于所有实现}`,200,406,{size:19,color:C.soft,alpha:fadeIn(cl,1.4,.5)});
       const cards=[
         ['迹与次数','取最高 Tate 扭曲；零圈类送到它的次数'],
         ['退化情形','r = d 时除子乘积规定为 1'],
@@ -174,10 +174,10 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[4]);return;}
       const cl=lt-3.6;
       const steps=[
-        ['①','传输到 CM 簇','γ₀ = (a_CM ∘ j)^* κ₀ · 每个实现中同时成立','Cor 3.4 · Kisin–Zhou 提升 · 有理交数比归一化'],
-        ['②','CM → 平衡 Weil 类','有理幂等因子 · 签名 (s, s) · Weil 类拉回张成','Lemma 6.1'],
-        ['③','二分：U 中可逆元','没有：所有配对 = 0　有：Weil 类是有理 Lefschetz 类','Proposition 5.2'],
-        ['④','提升与系数提取','Betti Weil 类 = 除子乘积的有理组合','Lemma 5.4 · 同一恒等式在所有实现特化']
+        ['①','传输到 CM 簇',String.raw`\gamma_0=(a_{\mathrm{CM}}\circ j)^*\kappa_0\quad\text{每个实现中同时成立}`,'Cor 3.4 · Kisin–Zhou 提升 · 有理交数比归一化'],
+        ['②','CM → 平衡 Weil 类',String.raw`\text{有理幂等因子 · 签名 }(s,s)\text{ · Weil 类拉回张成}`,'Lemma 6.1'],
+        ['③','二分：U 中可逆元',String.raw`\text{没有：所有配对}=0\quad\text{有：Weil 类是有理 Lefschetz 类}`,'Proposition 5.2'],
+        ['④','提升与系数提取',String.raw`\text{Betti Weil 类 = 除子乘积的有理组合}`,'Lemma 5.4 · 同一恒等式在所有实现特化']
       ];
       steps.forEach((s,i)=>{
         const x=160+(i%2)*820,y=180+Math.floor(i/2)*240,a=fadeIn(cl,.4+i*.5,.5);
@@ -185,7 +185,7 @@ window.STORY = {
         rect(x,y,5,200,{fill:C.accent,alpha:a});
         txt2(s[0],x+26,y+54,{size:30,color:C.accent,weight:700,f:NUMF,alpha:a});
         txt2(s[1],x+76,y+54,{size:28,weight:700,alpha:a});
-        txt2(s[2],x+26,y+108,{size:21,alpha:a});
+        mtex(s[2],x+26,y+108,{size:20,alpha:a});
         txt2(s[3],x+26,y+152,{size:18,color:C.soft,alpha:a});
       });
       txt2('目标始终是：对平衡 Weil 类证明「互补 Lefschetz 配对是有理数」',960,692,{size:23,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.0,.5)});
@@ -195,7 +195,7 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
       const cl=lt-3.6;
       rect(240,170,1440,96,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
-      txt2('U = { u ∈ End₀(Z₀) : u† = u,  u·e = ē·u  ∀e ∈ E }',960,232,{size:34,weight:700,align:'center',f:NUMF,alpha:fadeIn(cl,.4,.5)});
+      mtex(String.raw`U=\{\,u\in\operatorname{End}^0(Z_0):u^\dagger=u,\ u\,e=\bar e\,u\ \ \forall e\in E\,\}`,960,236,{size:29,align:'center',alpha:fadeIn(cl,.4,.5)});
       txt2('† = 约化上的 Rosati 对合   ·   Proposition 5.2 二分',960,300,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
       cardFrame(160,340,760,230,cl,1.2,{label:'CASE 1 · NO UNIT'});
       txt2('U 无可逆元',190,432,{size:32,weight:700,alpha:fadeIn(cl,1.4,.5)});
@@ -210,7 +210,7 @@ window.STORY = {
       rect(160,626,760,100,{fill:'rgba(241,232,215,.8)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,2.6,.5)});
       txt2('配对全零 ⇒ 定理成立（q = 0）',540,688,{size:22,weight:700,align:'center',alpha:fadeIn(cl,2.7,.5)});
       rect(990,626,760,100,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.6,alpha:fadeIn(cl,2.8,.5)});
-      txt2('u 给出除子 D_u（E-特征空间上非退化）',1370,668,{size:21,weight:700,align:'center',alpha:fadeIn(cl,2.9,.5)});
+      mtex(String.raw`\text{u 给出除子 }D_u\text{（}E\text{-特征空间上非退化）}`,1370,668,{size:21,align:'center',alpha:fadeIn(cl,2.9,.5)});
       txt2('Theorem 4.1：弱可容许平衡滤过，保持 E、u、极化',1370,702,{size:18,color:C.soft,align:'center',alpha:fadeIn(cl,3.1,.5)});
     }},
     /* 第六幕 · 提升与恒等式 */
@@ -218,12 +218,12 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[6]);return;}
       const cl=lt-3.6;
       rect(170,190,430,120,{fill:'rgba(246,239,223,.9)',stroke:C.line,lw:1.2,alpha:fadeIn(cl,.3,.5)});
-      txt2('Z₀ᵐ',385,254,{size:36,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.3,.5)});
+      mtex(String.raw`Z_0^m`,385,254,{size:34,align:'center',alpha:fadeIn(cl,.3,.5)});
       txt2('平衡 Weil 簇的约化',385,288,{size:17,color:C.soft,align:'center',alpha:fadeIn(cl,.3,.5)});
       arrow(600,250,740,250,cl,.8,{color:C.accent});
       txt2('a_fl 标记准同源',670,232,{size:18,color:C.accent,align:'center',alpha:fadeIn(cl,1.0,.5)});
       rect(750,190,500,120,{fill:'rgba(246,239,223,.9)',stroke:C.accent,lw:1.6,alpha:fadeIn(cl,.9,.5)});
-      txt2('B / K',1000,250,{size:34,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.9,.5)});
+      mtex(String.raw`B/K`,1000,250,{size:32,align:'center',alpha:fadeIn(cl,.9,.5)});
       txt2('K/K0 有限扩张 · 局部辅助阿贝尔簇',1000,286,{size:17,color:C.soft,align:'center',alpha:fadeIn(cl,.9,.5)});
       txt2('指定旗标 ⇒ 可滤对象',1300,232,{size:22,weight:700,alpha:fadeIn(cl,1.4,.5)});
       const filt=['第一直和项投影','代数 E-作用','传输除子 D_u'];

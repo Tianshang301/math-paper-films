@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>009 · 函数域重建 · 论文讲解</title>
 <link rel="stylesheet" href="../assets/paper.css">
+<link rel="stylesheet" href="../assets/katex/katex.min.css">
 </head>
 <body>
 <div class="wrap">
@@ -30,6 +31,7 @@
   <div class="frame">
     <div class="stage">
       <canvas id="cv" width="1920" height="1080"></canvas>
+      <div class="mathlayer" id="mathLayer"><div class="mathspace" id="mathSpace"></div></div>
     </div>
     <div class="controls">
       <button class="pbtn" id="btnPlay" title="播放 / 暂停（空格）">
@@ -99,6 +101,7 @@
   </footer>
 </div>
 <script src="../stories/009.js"></script>
+<script src="../assets/katex/katex.min.js"></script>
 <script src="../assets/engine.js"></script>
 <script src="../assets/player.js"></script>
 <script>window.__subMode='both';mountPlayer(window.STORY);</script>

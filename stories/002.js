@@ -10,11 +10,11 @@ window.STORY = {
   duration:180,
   hudTitle:'论文讲解 · 002',
   hudEn:'PAPER EXPLAINER · ARITHMETIC GEOMETRY',
-  hudMarks:[[0,'BSD'],[12,'s_q(E)'],[36,'0 or 1'],[60,'1965 — 2026'],[84,'X_p(E)'],[110,'R = Z_p[[t,u]]'],[134,'B/L ∈ R×'],[158,'X_p = 0']],
+  hudMarks:[[0,'BSD'],[12,'Selmer corank'],[36,'0 or 1'],[60,'1965 — 2026'],[84,'Xₚ(E)'],[110,'R = Zₚ[[t,u]]'],[134,'B/L ∈ Rˣ'],[158,'Xₚ = 0']],
   chapters:[
     {t:0,   tag:'序幕',  roman:'',   title:'',             en:'',                              meta:'',                          line1:''},
     {t:12,  tag:'第一幕', roman:'I',  title:'BSD 公式',     en:'THE FORMULA',                   meta:'首项系数 = 算术不变量之积',   line1:'秩之外，BSD 还预言了什么'},
-    {t:36,  tag:'第二幕', roman:'II', title:'主定理',       en:'THE MAIN THEOREM',              meta:'s_q(E) ∈ {0, 1}',            line1:'一个素数的余秩，锁定全部'},
+    {t:36,  tag:'第二幕', roman:'II', title:'主定理',       en:'THE MAIN THEOREM',              meta:'Selmer 余秩 ∈ {0, 1}',            line1:'一个素数的余秩，锁定全部'},
     {t:60,  tag:'第三幕', roman:'III',title:'难点与家族',   en:'WHY IT WAS HARD',               meta:'3 篇手稿 · 分工合作',        line1:'秩与有限性之外，还缺整性'},
     {t:84,  tag:'第四幕', roman:'IV', title:'算术差异',     en:'THE ARITHMETIC DISCREPANCY',    meta:'X_p = v_p(Q_E) − v_p(#Sha)',  line1:'两条输出，夹出 X_p = 0'},
     {t:110, tag:'第五幕', roman:'V',  title:'积分模型',     en:'INTEGRAL MODELS & KATO',        meta:'R = Z_p[[t, u₁, …, u_m]]',    line1:'把 Kato 模符号搬进上链图'},
@@ -98,40 +98,35 @@ window.STORY = {
       if(lt<3.6){chapterPlate(lt,STORY.chapters[1]);return;}
       const cl=lt-3.6;
       rect(160,170,1600,120,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
-      txt2('L⁽ʳ⁾(E, 1) / r!  =  Ω_E · Reg_E · #Sha(E/Q) · ∏ c_ℓ(E) / #E(Q)²_tors',960,243,
-        {size:35,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.4,.5)});
+      mtex(String.raw`\frac{L^{(r)}(E,1)}{r!}=\frac{\Omega_E\cdot\operatorname{Reg}_E\cdot\#\mathrm{Sha}(E/\mathbf Q)\cdot\prod_\ell c_\ell(E)}{\#E(\mathbf Q)_{\mathrm{tors}}^{\,2}}`,960,243,{size:33,align:'center',alpha:fadeIn(cl,.4,.5)});
       const chips=[
-        ['Ω_E','实周期','E(R) 上 Neron 微分之积分'],
-        ['Reg_E','调节子','有理点高度配对的行列式'],
-        ['#Sha','Tate–Shafarevich 群','局部处处平凡的主齐性空间'],
-        ['c_ℓ(E)','局部因子','导子素位处的分量群指数'],
-        ['#E(Q)_tors','有理挠点','自由部分之外的有限挠子群']
+        [String.raw`\Omega_E`,'实周期','E(R) 上 Neron 微分之积分'],
+        [String.raw`\operatorname{Reg}_E`,'调节子','有理点高度配对的行列式'],
+        [String.raw`\#\mathrm{Sha}`,'Tate–Shafarevich 群','局部处处平凡的主齐性空间'],
+        [String.raw`c_\ell(E)`,'局部因子','导子素位处的分量群指数'],
+        [String.raw`\#E(\mathbf Q)_{\mathrm{tors}}`,'有理挠点','自由部分之外的有限挠子群']
       ];
       chips.forEach((c,i)=>{
         const x=150+i*328,a=fadeIn(cl,.9+i*.22,.5);
         rect(x,330,300,150,{fill:'rgba(246,239,223,.78)',stroke:C.line,lw:1.2,alpha:a});
-        txt2(c[0],x+20,380,{size:25,weight:700,color:C.accent,alpha:a});
+        mtex(c[0],x+20,378,{size:22,color:C.accent,alpha:a});
         txt2(c[1],x+20,416,{size:18,alpha:a});
         const ls=wrapLines(c[2],260,16);
         ls.forEach((s,j)=>txt(s,x+20,450+j*22,{size:16,color:C.soft,alpha:a}));
       });
-      txt2('Selmer 群：0 → E(Q)⊗Q_q/Z_q → Sel_{q^∞}(E/Q) → Sha(E/Q)[q^∞] → 0',960,560,
-        {size:23,weight:700,align:'center',f:NUMF,alpha:fadeIn(cl,2.4,.5)});
-      txt2('其 Z_q-余秩 s_q(E) 同时度量 Mordell–Weil 秩与 Sha 中可被 q 无限整除的部分',960,612,
-        {size:21,color:C.soft,align:'center',alpha:fadeIn(cl,2.7,.5)});
-      txt2('L(E, s) 的对称中心在 s = 1；a(E) = ord L(E, s)，r(E) = rank E(Q)',960,700,
-        {size:21,color:C.soft,align:'center',alpha:fadeIn(cl,3.1,.5)});
+      mtex(String.raw`0\longrightarrow E(\mathbf Q)\otimes\mathbf Q_q/\mathbf Z_q\longrightarrow \operatorname{Sel}_{q^\infty}(E/\mathbf Q)\longrightarrow \mathrm{Sha}(E/\mathbf Q)[q^\infty]\longrightarrow 0`,960,560,{size:21,align:'center',alpha:fadeIn(cl,2.4,.5)});
+      mtex(String.raw`\text{其 }\mathbf Z_q\text{-余秩 }s_q(E)\text{ 同时度量 Mordell–Weil 秩与 Sha 中可被 }q\text{ 无限整除的部分}`,960,612,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,2.7,.5)});
+      mtex(String.raw`L(E,s)\text{ 的对称中心在 }s=1\text{；}a(E)=\operatorname{ord} L(E,s)\text{，}r(E)=\operatorname{rank} E(\mathbf Q)`,960,700,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,3.1,.5)});
     }},
     /* 第二幕 · 主定理 */
     {t0:36,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[2]);return;}
       const cl=lt-3.6;
       cardFrame(160,170,1600,250,cl,.3,{accent:true,label:'THEOREM 1.1'});
-      txt2('s_q(E) ∈ {0, 1}',200,286,{size:56,weight:900,color:C.accent,f:NUMF,alpha:fadeIn(cl,.5,.5)});
-      txt2('⇒',760,286,{size:52,weight:900,align:'center',alpha:fadeIn(cl,.8,.5)});
-      txt2('r(E) = a(E) = s_q(E)   ·   #Sha(E/Q) < ∞',860,282,{size:40,weight:700,alpha:fadeIn(cl,1.0,.5)});
-      txt2('L⁽ʳ⁾(E,1)/r! = Ω_E · Reg_E · #Sha(E/Q) · ∏_ℓ c_ℓ(E) / #E(Q)²_tors',200,372,
-        {size:27,align:'left',f:NUMF,alpha:fadeIn(cl,1.4,.5)});
+      mtex(String.raw`s_q(E)\in\{0,1\}`,200,286,{size:48,color:C.accent,alpha:fadeIn(cl,.5,.5)});
+      mtex(String.raw`\Rightarrow`,760,286,{size:44,align:'center',alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`r(E)=a(E)=s_q(E)\quad\cdot\quad \#\mathrm{Sha}(E/\mathbf Q)<\infty`,860,282,{size:33,alpha:fadeIn(cl,1.0,.5)});
+      mtex(String.raw`L^{(r)}(E,1)/r!=\Omega_E\cdot\operatorname{Reg}_E\cdot\#\mathrm{Sha}(E/\mathbf Q)\cdot{\textstyle\prod_\ell}\,c_\ell(E)\big/\#E(\mathbf Q)_{\mathrm{tors}}^{\,2}`,200,376,{size:22,alpha:fadeIn(cl,1.4,.5)});
       txt2('q 为任一素数；一旦成立，对每个素数都成立',200,412,{size:19,color:C.soft,alpha:fadeIn(cl,1.7,.5)});
       cardFrame(160,450,1600,300,cl,2.0,{label:'NO EXTRA HYPOTHESES'});
       const tags=['约化类型','有理挠','同源','复乘 CM','剩余伽罗瓦表示'];
@@ -181,25 +176,26 @@ window.STORY = {
     {t0:84,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[4]);return;}
       const cl=lt-3.6;
-      formulaCard(260,170,1400,130,'Q_E = [L⁽ʳ⁾(E,1)/r!] · #E(Q)²_tors / [Ω_E · Reg_E · ∏ c_ℓ(E)]','r = r(E) = a(E) · 分析侧与算术侧的比值',cl,.3,{mainSize:40});
+      formulaCard(260,170,1400,130,'','r = r(E) = a(E) · 分析侧与算术侧的比值',cl,.3);
+      mtex(String.raw`Q_E=\frac{\bigl[L^{(r)}(E,1)/r!\bigr]\cdot \#E(\mathbf Q)_{\mathrm{tors}}^{\,2}}{\Omega_E\cdot\operatorname{Reg}_E\cdot\prod_\ell c_\ell(E)}`,960,226,{size:25,align:'center',alpha:fadeIn(cl,.3,.6)});
       rect(360,330,1200,96,{fill:'rgba(181,72,44,.07)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,1.0,.5)});
-      num('X_p(E) = v_p(Q_E) − v_p(#Sha(E/Q))',960,394,42,{color:C.accent,alpha:fadeIn(cl,1.2,.5)});
-      txt2('目标：对每个奇素数 p 证明 X_p(E) = 0',960,466,{size:24,weight:700,align:'center',alpha:fadeIn(cl,1.6,.5)});
+      mtex(String.raw`X_p(E)=v_p(Q_E)-v_p(\#\mathrm{Sha}(E/\mathbf Q))`,960,394,{size:34,color:C.accent,align:'center',alpha:fadeIn(cl,1.2,.5)});
+      mtex(String.raw`\text{目标：对每个奇素数 }p\text{ 证明 }X_p(E)=0`,960,468,{size:23,align:'center',alpha:fadeIn(cl,1.6,.5)});
       cardFrame(160,510,760,210,cl,2.0,{label:'OUTPUT 1 · ONE-SIDED'});
-      txt2('X_p(E) ≥ 0',190,614,{size:40,weight:900,alpha:fadeIn(cl,2.2,.5)});
+      mtex(String.raw`X_p(E)\ge 0`,190,614,{size:36,alpha:fadeIn(cl,2.2,.5)});
       txt2('非复乘且 a(E) ≤ 1 · 只要求归一化坐标整，不要求是单位',190,668,{size:18,color:C.soft,alpha:fadeIn(cl,2.4,.5)});
       cardFrame(990,510,760,210,cl,2.4,{label:'OUTPUT 2 · PAIR IDENTITY'});
-      txt2('X_p(E) + X_p(E^D) = 0',1020,614,{size:38,weight:900,alpha:fadeIn(cl,2.6,.5)});
-      txt2('合适虚二次扭转 · a(E) + a(E^D) = 1 · 需要商是单位',1020,668,{size:18,color:C.soft,alpha:fadeIn(cl,2.8,.5)});
-      txt2('两条曲线各用一次输出 1  ⇒  X_p(E) = 0',960,752,{size:23,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,3.3,.5)});
+      mtex(String.raw`X_p(E)+X_p(E^D)=0`,1020,614,{size:34,alpha:fadeIn(cl,2.6,.5)});
+      mtex(String.raw`\text{合适虚二次扭转}\ \cdot\ a(E)+a(E^D)=1\ \cdot\ \text{需要商是单位}`,1020,668,{size:18,color:C.soft,alpha:fadeIn(cl,2.8,.5)});
+      mtex(String.raw`\text{两条曲线各用一次输出 1}\quad\Rightarrow\quad X_p(E)=0`,960,752,{size:23,color:C.accent,align:'center',alpha:fadeIn(cl,3.3,.5)});
     }},
     /* 第五幕 · 积分模型 */
     {t0:110,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[5]);return;}
       const cl=lt-3.6;
       rect(360,170,1200,100,{fill:'rgba(246,239,223,.9)',stroke:C.ink,lw:1.6,alpha:fadeIn(cl,.3,.5)});
-      txt2('R = Z_p[[ t, u₁, …, u_m ]]',960,238,{size:44,weight:900,align:'center',f:NUMF,alpha:fadeIn(cl,.4,.5)});
-      txt2('t：分圆 / 反分圆特征变量   ·   u_i：辅助素数处驯特征的极限',960,304,{size:20,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
+      mtex(String.raw`R=\mathbf Z_p[[\,t,u_1,\dots,u_m\,]]`,960,238,{size:38,align:'center',alpha:fadeIn(cl,.4,.5)});
+      mtex(String.raw`t\text{：分圆 / 反分圆特征变量}\quad u_i\text{：辅助素数处驯特征的极限}`,960,306,{size:19,color:C.soft,align:'center',alpha:fadeIn(cl,.8,.5)});
       const steps=[
         ['①','有限自由上链图模型','保留 T_pE、局部条件、配对与同伦'],
         ['②','Kato 模符号 → 行列式坐标','互补局部条件比较 ⇒ 坐标是整的'],
@@ -214,19 +210,21 @@ window.STORY = {
         const ls=wrapLines(s[2],450,18);
         ls.forEach((j,ii)=>txt(j,x+24,490+ii*26,{size:18,color:C.soft,alpha:a}));
       });
-      txt2('中心赋值 = X_p(E)',960,618,{size:40,weight:900,color:C.accent,align:'center',alpha:fadeIn(cl,3.2,.5)});
+      mtex(String.raw`\text{中心赋值}=X_p(E)`,960,618,{size:34,color:C.accent,align:'center',alpha:fadeIn(cl,3.2,.5)});
       txt2('这一步只给出单侧不等式；不要求坐标为单位的理由就在这里',960,674,{size:21,color:C.soft,align:'center',alpha:fadeIn(cl,3.6,.5)});
     }},
     /* 第六幕 · 配对与 Theta */
     {t0:134,draw(lt){
       if(lt<3.6){chapterPlate(lt,STORY.chapters[6]);return;}
       const cl=lt-3.6;
-      txt2('K = Q(√D)，p 分裂为 w·w̄',960,182,{size:28,weight:700,align:'center',alpha:fadeIn(cl,.2,.5)});
-      stepCard(160,220,760,190,'①','行列式级数 L_w , L_w̄','在一个素位施严格（零）条件，另一个施完全（无限制）局部条件',cl,.5);
-      stepCard(990,220,760,190,'②','解析级数 B_w , B_w̄','由有界 CM 测度构造；目标：U_w = B_w / L_w ∈ R×',cl,.9,{accent:true});
+      mtex(String.raw`K=\mathbf Q(\sqrt D),\quad p\text{ 分裂为 }w\cdot\bar w`,960,184,{size:25,align:'center',alpha:fadeIn(cl,.2,.5)});
+      stepCard(160,220,760,190,'①','','在一个素位施严格（零）条件，另一个施完全（无限制）局部条件',cl,.5);
+      mtex(String.raw`\text{行列式级数 }L_w,\ L_{\bar w}`,182,304,{size:25,alpha:fadeIn(cl,.5,.55)});
+      stepCard(990,220,760,190,'②','','由有界 CM 测度构造；目标：U_w = B_w / L_w ∈ R×',cl,.9,{accent:true});
+      mtex(String.raw`\text{解析级数 }B_w,\ B_{\bar w}`,1012,304,{size:25,alpha:fadeIn(cl,.9,.55)});
       arrow(920,315,990,315,cl,1.3);
       rect(340,450,1240,100,{fill:'rgba(246,239,223,.9)',stroke:C.accent,lw:1.8,alpha:fadeIn(cl,1.8,.5)});
-      num('U_w = B_w / L_w  ∈  R   而且   U_w ∈ R×',960,514,40,{color:C.accent,alpha:fadeIn(cl,2.0,.5)});
+      mtex(String.raw`U_w=B_w/L_w\in R\quad\text{而且}\quad U_w\in R^\times`,960,514,{size:34,color:C.accent,align:'center',alpha:fadeIn(cl,2.0,.5)});
       const tools=[
         ['剩余上同调','Weierstrass 除法给出 L_w | B_w'],
         ['线性无关','p ∤ B_w'],
@@ -240,7 +238,7 @@ window.STORY = {
         const ls=wrapLines(c[1],340,17);
         ls.forEach((j,ii)=>txt(j,x+22,660+ii*24,{size:17,color:C.soft,alpha:a}));
       });
-      txt2('商成为单位  ⇒  X_p(E) + X_p(E^D) = 0',960,764,{size:23,weight:700,color:C.accent,align:'center',alpha:fadeIn(cl,4.2,.5)});
+      mtex(String.raw`\text{商成为单位}\quad\Rightarrow\quad X_p(E)+X_p(E^D)=0`,960,764,{size:22,color:C.accent,align:'center',alpha:fadeIn(cl,4.2,.5)});
     }},
     /* 尾声 · 结论与推论 */
     {t0:158,draw(lt){
